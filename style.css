@@ -358,3 +358,77 @@ body{
 .avoid{box-shadow:inset 0 1px 0 #fff}
 @media (max-width:420px){.hero-logo{width:74px;height:74px}.hero h1{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== الهوية النهائية المعتمدة: زيتوني / أبيض / كريمي / عسلي / أخضر غامق ===== */
+:root{
+  --pri:#536652;          /* أخضر زيتوني — الهيدر والأساسي */
+  --pri2:#5f7360;
+  --deep:#176b38;         /* أخضر غامق — العناوين والتذييل */
+  --acc:#f2aa19;          /* أصفر عسلي — الأزرار والتمييز */
+  --acc-soft:#fdf3d9;
+  --bg:#f9f9f2;           /* كريمي فاتح */
+  --card:#ffffff;
+  --ink:#1f2a22;
+  --muted:#68715f;
+  --line:#e5e2d2;
+  --soft:#eef1e6;
+  --good:#176b38; --good-soft:#e8f3ea;
+  --bad:#a63f34; --bad-soft:#fbeceb;
+}
+body{
+  background:
+    radial-gradient(900px 480px at 100% -8%, #f2f5ea 0%, rgba(242,245,234,0) 62%),
+    radial-gradient(760px 420px at -8% 6%, #fdf6e2 0%, rgba(253,246,226,0) 58%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+#topbar{background:linear-gradient(135deg,#46563f 0%,#536652 55%,#5f7360 100%)}
+#nav{background:rgba(255,255,255,.9)}
+.nav-in a{color:#6b7563}
+.nav-in a.active{background:linear-gradient(180deg,#eef1e6,#e3e8d8);color:var(--pri)}
+.nav-in a:hover{color:var(--deep)}
+h1,h2,.card h3,.reader-title,.card-body .t,.brand-name{color:var(--deep)}
+.hero{background:linear-gradient(150deg,#3f4e39 0%,#536652 55%,#5f7360 100%)}
+.hero h1{color:#fff}
+.hero p{color:#e8eede}
+.hero::before{background:radial-gradient(circle at 30% 30%, rgba(242,170,25,.5), rgba(242,170,25,0) 65%)}
+.btn{
+  background:linear-gradient(180deg,#f7bb3c,#f2aa19);color:#2b2205;
+  box-shadow:0 2px 0 #b57c08,0 8px 18px rgba(242,170,25,.30), inset 0 1px 0 rgba(255,255,255,.45);
+  border:1px solid rgba(0,0,0,.05);font-weight:700;
+}
+.btn:active{box-shadow:0 1px 0 #b57c08,0 4px 10px rgba(242,170,25,.25)}
+.btn.light{background:linear-gradient(180deg,#ffffff,#f4f6ee);color:var(--deep);box-shadow:0 2px 0 #d8dcc9,0 8px 18px rgba(0,0,0,.16)}
+.btn.acc{background:linear-gradient(180deg,#f7bb3c,#f2aa19);color:#2b2205;box-shadow:0 2px 0 #b57c08,0 8px 18px rgba(242,170,25,.32), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:#fff;color:var(--deep);border:1.5px solid #dfe3d2;box-shadow:0 1px 2px rgba(31,42,34,.06)}
+.chip{background:#fff;border-color:#e2e5d5;color:#6b7563}
+.chip.on{background:linear-gradient(180deg,#1c7a40,#176b38);border-color:#176b38;color:#fff;box-shadow:0 2px 0 #0f4b26,0 6px 14px rgba(23,107,56,.22)}
+.card,.home-tile,.tool-form,.preview,.bank{border-color:#e6e3d3;box-shadow:0 1px 2px rgba(31,42,34,.05),0 6px 16px rgba(31,42,34,.05), inset 0 1px 0 #fff}
+.home-tile{background:linear-gradient(180deg,#ffffff 0%,#fbfaf2 100%)}
+.home-tile::after{background:radial-gradient(circle at 30% 30%, rgba(242,170,25,.20), rgba(242,170,25,0) 70%)}
+.home-tile .ht-ic,.card-emoji{background:linear-gradient(160deg,#f0f3e6,#e2e8d4);box-shadow:0 4px 10px rgba(83,102,82,.14), inset 0 1px 0 #fff}
+.pill{background:linear-gradient(180deg,#fdf3d9,#fbe9bd);color:#7a5510}
+.support-hero{background:linear-gradient(150deg,#46563f,#536652)}
+.say{border-color:var(--good);background:var(--good-soft)}
+.say .lbl{color:var(--good)}
+.avoid{background:var(--bad-soft);border-color:var(--bad)}
+.avoid .lbl{color:var(--bad)}
+.warn{background:var(--acc-soft);border-color:#f0dcb0}
+.warn .lbl{color:#8a5f12}
+.note{background:var(--soft);color:#33402f}
+ul.bullets li::before{background:var(--acc)}
+ol.steps li::before{background:var(--soft);color:var(--deep)}
+.star-table th{background:#f0f3e6;color:var(--deep)}
+.big-num{color:var(--deep)}
+.pv-time{color:#b57c08}
+.copy-btn{background:#f0f3e6;color:var(--deep)}
+details.faq summary{color:var(--deep)}
+details.faq summary::after{color:var(--acc)}
+#foot{background:linear-gradient(160deg,#176b38,#125730);border-top:none}
+#foot .foot-line,#foot .foot-links{color:#dcecdf}
+#foot .foot-links a{color:#ffe1a3}
+#foot .foot-copy{color:#b9d3bf}
+.search-wrap input{border-color:#e2e5d5}
+.search-wrap input:focus{border-color:var(--deep)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--deep)}
