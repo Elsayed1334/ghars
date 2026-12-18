@@ -1124,12 +1124,32 @@ function render(){
   });
 }
 
+/* ---------- theme ---------- */
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  var b = $('themeBtn');
+  if(b){
+    b.textContent = theme === 'dark' ? '☀️' : '🌙';
+    b.setAttribute('aria-label', state.lang === 'ar' ? (theme==='dark'?'الوضع النهاري':'الوضع الليلي') : (theme==='dark'?'Light mode':'Dark mode'));
+  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', theme === 'dark' ? '#0f1611' : '#536652');
+}
+function initTheme(){
+  var saved = localStorage.getItem('ghars_theme');
+  var q = (location.search.match(/theme=(dark|light)/)||[])[1];
+  var theme = saved || q || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  state.theme = theme;
+  applyTheme(theme);
+}
+
 /* ---------- language ---------- */
 function applyLang(){
   var l = state.lang;
   document.documentElement.lang = l;
   document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr';
   $('langBtn').textContent = l==='ar' ? 'EN' : 'AR';
+  if(typeof applyTheme === 'function' && state.theme) applyTheme(state.theme);
   $('brandSub').textContent = state.lang==='ar' ? 'دليل تربية الأطفال' : 'A parent\'s guide';
   ['home','ages','problems','tools','plan','articles','faq','support'].forEach(function(v){
     var a = $('nav'+v.charAt(0).toUpperCase()+v.slice(1));
@@ -1147,6 +1167,7 @@ function applyLang(){
 /* ---------- init ---------- */
 function init(){
   if(LANGS.indexOf(state.lang)<0) state.lang='ar';
+  initTheme();
   applyLang();
   render();
   $('langBtn').onclick = function(){
@@ -1155,6 +1176,12 @@ function init(){
     applyLang(); render();
   };
   window.addEventListener('hashchange', function(){ render(); });
+  var tb = $('themeBtn');
+  if(tb) tb.onclick = function(){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('ghars_theme', state.theme);
+    applyTheme(state.theme);
+  };
   $('year').textContent = new Date().getFullYear();
 }
 
