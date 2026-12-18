@@ -383,6 +383,9 @@ function viewTools(){
     + cardLink('#/habit','🔥', L().habit_t, L().habit_d)
     + cardLink('#/activities','🖨️', L().acts_t, L().acts_d)
     + cardLink('#/stories','📖', L().stories_t, L().stories_d)
+    + cardLink('#/newborn','🍼', state.lang==='ar'?'حديثي الولادة (٠–١٢ شهرًا)':'Newborns (0–12 months)', state.lang==='ar'?'الرضاعة، النوم الآمن، المغص، التطعيمات، وعلامات تحتاج طبيب.':'Feeding, safe sleep, colic, vaccinations, and when to call a doctor.')
+    + cardLink('#/age-calc','🎂', T(D.ageCalc).t, T(D.ageCalc).d)
+    + cardLink('#/growth','📏', T(D.growth).t, T(D.growth).d)
     + '</section>';
 }
 
@@ -858,6 +861,119 @@ function viewHabit(){
   return '<section class="view">'+head(L().habit_t,'#/tools')+'<p class="muted">'+esc(L().habit_d)+'</p>'+body+'</section>';
 }
 
+
+/* ---------- newborn & age calculator ---------- */
+function viewNewborn(){
+  var n = T(D.newborn);
+  return '<section class="view">'+head(n.t,'#/tools')+'<p class="muted">'+esc(n.d)+'</p>'
+    + n.secs.map(function(x){ return '<div class="card"><h3>'+esc(x.h)+'</h3><p style="margin:0;font-size:14.8px">'+esc(x.p)+'</p></div>'; }).join('')
+    + '<button class="btn ghost" onclick="window.print()">'+esc(L().print)+'</button></section>';
+}
+
+function g2h(gy,gm,gd){
+  var jd = Math.floor((1461*(gy+4800+Math.floor((gm-14)/12)))/4) + Math.floor((367*(gm-2-12*Math.floor((gm-14)/12)))/12)
+    - Math.floor((3*Math.floor((gy+4900+Math.floor((gm-14)/12))/100))/4) + gd - 32075;
+  var l = jd - 1948440 + 10632;
+  var n = Math.floor((l-1)/10631);
+  l = l - 10631*n + 354;
+  var j = Math.floor((10985-l)/5316)*Math.floor((50*l)/17719) + Math.floor(l/5670)*Math.floor((43*l)/15238);
+  l = l - Math.floor((30-j)/15)*Math.floor((17719*j)/50) - Math.floor(j/16)*Math.floor((15238*j)/43) + 29;
+  var m = Math.floor((24*l)/709);
+  var d = l - Math.floor((709*m)/24);
+  var y = 30*n + j - 30;
+  return {y:y, m:m, d:d};
+}
+
+function viewAgeCalc(){
+  var c = T(D.ageCalc);
+  var body = '<div class="tool-form">'
+    + '<div class="field"><label>'+esc(c.bd)+'</label><input id="acBd" type="date"></div>'
+    + '<button class="btn sm" id="acGo">'+esc(c.calc)+'</button></div><div id="acOut"></div>';
+  setTimeout(function(){
+    var bd=$('acBd'), go=$('acGo');
+    function run(){
+      if(!bd || !bd.value){ toast(state.lang==='ar'?'اختار تاريخ الميلاد':'Pick a date of birth'); return; }
+      var d0 = new Date(bd.value+'T00:00:00');
+      var now = new Date();
+      if(d0 > now){ toast(state.lang==='ar'?'التاريخ في المستقبل':'Date is in the future'); return; }
+      var y = now.getFullYear()-d0.getFullYear();
+      var m = now.getMonth()-d0.getMonth();
+      var d = now.getDate()-d0.getDate();
+      if(d<0){ m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if(m<0){ y--; m += 12; }
+      var total = Math.floor((now-d0)/86400000);
+      var next = new Date(now.getFullYear(), d0.getMonth(), d0.getDate());
+      if(next < now) next = new Date(now.getFullYear()+1, d0.getMonth(), d0.getDate());
+      var nd = Math.ceil((next-now)/86400000);
+      var h = g2h(d0.getFullYear(), d0.getMonth()+1, d0.getDate());
+      var hn = g2h(now.getFullYear(), now.getMonth()+1, now.getDate());
+      var hy = hn.y-h.y - ((hn.m<h.m || (hn.m===h.m && hn.d<h.d)) ? 1 : 0);
+      var html = '<div class="preview"><h3>'+esc(c.age)+'</h3>'
+        + '<div class="big-num">'+num(y)+' '+esc(c.years)+' · '+num(m)+' '+esc(c.months)+' · '+num(d)+' '+esc(c.days)+'</div>'
+        + '<div class="pv-item"><span class="pv-time">'+num(total)+'</span><span>'+esc(c.total)+'</span></div>'
+        + '<div class="pv-item"><span class="pv-time">'+num(nd)+'</span><span>'+esc(c.next)+'</span></div>'
+        + '<div class="pv-item"><span class="pv-time">'+num(hy)+'</span><span>'+esc(c.hijri)+'</span></div>'
+        + '<p class="muted small" style="margin-top:10px">'+esc(c.note)+'</p></div>';
+      $('acOut').innerHTML = html;
+    }
+    if(go) go.onclick = run;
+    if(bd) bd.onchange = run;
+  },0);
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
+}
+
+
+function viewGrowth(){
+  var c = T(D.growth);
+  var rows = [];
+  try{ rows = JSON.parse(localStorage.getItem('ghars_growth')||'[]'); }catch(e){ rows = []; }
+  function save(){ localStorage.setItem('ghars_growth', JSON.stringify(rows)); }
+  function tableHtml(){
+    if(!rows.length) return '<div class="note">'+esc(c.none)+'</div>';
+    var first = rows[0];
+    var body = rows.map(function(r,i){
+      var dh = (r.h && first.h) ? (Number(r.h)-Number(first.h)) : '';
+      var dw = (r.w && first.w) ? (Number(r.w)-Number(first.w)) : '';
+      return '<tr><td>'+esc(r.d)+'</td><td>'+esc(r.h||'-')+'</td><td>'+esc(r.w||'-')+'</td><td>'+esc(r.head||'-')+'</td>'
+        + '<td>'+(dh!==''?(dh>0?'+':'')+dh:'-')+'</td><td>'+(dw!==''?(dw>0?'+':'')+dw.toFixed(1):'-')+'</td>'
+        + '<td><button class="copy-btn gDel" data-i="'+i+'">'+esc(c.del)+'</button></td></tr>';
+    }).join('');
+    var head = '<tr><th>'+esc(c.date)+'</th><th>'+esc(c.height)+'</th><th>'+esc(c.weight)+'</th><th>'+esc(c.head)+'</th><th>'+esc(c.change)+'</th><th>'+esc(c.change)+'</th><th></th></tr>';
+    return '<table class="star-table">'+head+body+'</table>';
+  }
+  var body = '<div class="tool-form">'
+    + '<div class="field"><label>'+esc(c.date)+'</label><input id="gD" type="date"></div>'
+    + '<div class="check-grid">'
+    +   '<div class="field"><label>'+esc(c.height)+'</label><input id="gH" type="number" step="0.1" inputmode="decimal"></div>'
+    +   '<div class="field"><label>'+esc(c.weight)+'</label><input id="gW" type="number" step="0.1" inputmode="decimal"></div>'
+    + '</div>'
+    + '<div class="field"><label>'+esc(c.head)+'</label><input id="gHead" type="number" step="0.1" inputmode="decimal"></div>'
+    + '<div class="field"><label>'+esc(c.note)+'</label><input id="gN" type="text" maxlength="60"></div>'
+    + '<button class="btn sm" id="gAdd">'+esc(c.add)+'</button></div>'
+    + '<div class="preview"><h3>'+esc(c.table)+'</h3><div id="gTable">'+tableHtml()+'</div></div>'
+    + '<div class="note">'+esc(c.tip)+'</div>'
+    + '<button class="btn" id="gPrint">'+esc(c.print)+'</button>';
+  setTimeout(function(){
+    var d=$('gD'), h=$('gH'), w=$('gW'), hd=$('gHead'), n=$('gN'), add=$('gAdd'), pr=$('gPrint');
+    if(d && !d.value){ d.value = new Date().toISOString().slice(0,10); }
+    function redraw(){
+      $('gTable').innerHTML = tableHtml();
+      document.querySelectorAll('.gDel').forEach(function(b){
+        b.onclick = function(){ rows.splice(Number(b.getAttribute('data-i')),1); save(); redraw(); };
+      });
+    }
+    if(add) add.onclick = function(){
+      if(!h.value && !w.value && !hd.value){ toast(state.lang==='ar'?'اكتب قياس واحد على الأقل':'Enter at least one measurement'); return; }
+      rows.push({d:(d&&d.value)||new Date().toISOString().slice(0,10), h:h.value, w:w.value, head:hd.value, n:n.value});
+      rows.sort(function(a,b){ return a.d<b.d?-1:1; });
+      save(); h.value=''; w.value=''; hd.value=''; n.value=''; redraw();
+    };
+    if(pr) pr.onclick = function(){ printBlock('<div class="card"><h2>'+esc('غرس — '+c.table)+'</h2>'+tableHtml()+'</div>'); };
+    redraw();
+  },0);
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
+}
+
 /* ---------- router ---------- */
 function render(){
   var r = parseHash();
@@ -882,10 +998,13 @@ function render(){
     case 'activity': html = viewActivity(r.id); break;
     case 'stories': html = viewStories(); break;
     case 'habit': html = viewHabit(); break;
+    case 'newborn': html = viewNewborn(); break;
+    case 'age-calc': html = viewAgeCalc(); break;
+    case 'growth': html = viewGrowth(); break;
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');

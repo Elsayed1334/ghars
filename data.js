@@ -1042,3 +1042,49 @@ DATA.stories = [
  {ar:'حدوتة «النملة اللي مابتستسلمش» — عن المثابرة والثقة.', en:'"The ant that did not give up" — about persistence and confidence.'},
  {ar:'حدوتة «وقت الشاشة» — عن اللعب الحقيقي والوقت المنظم.', en:'"Screen time" — about real play and organised time.'}
 ];
+
+/* ===== حديثي الولادة ===== */
+DATA.newborn = {
+ ar:{
+  t:'حديثي الولادة (٠–١٢ شهرًا)',
+  d:'أهم ما تحتاجه في أول سنة: رضاعة كافية، نوم آمن، وتعرف متى تلجأ للطبيب فورًا.',
+  secs:[
+   {h:'الرضاعة', p:'الرضاعة الطبيعية عند الطلب: ٨–١٢ مرة في اليوم في الشهور الأولى، والرضعة ممكن تطول ١٠–٤٠ دقيقة. علامات كفاية الحليب: ٦ حفاضات مبللة أو أكتر يوميًا، وزن بيزيد، وطفل هادي بعد الرضعة. جشّئه بعد كل رضعة، ومتعطيهوش ماء أو عسل قبل ٦ شهور. لو بيرضع صناعي، اتبع تعليمات العلبة بدقة ومتعملش الحليب أكثف «عشان يشبع».'},
+   {h:'النوم الآمن', p:'حديث الولادة بينام ١٤–١٧ ساعة موزعة على اليوم. نومه على ظهره في سرير ثابت وقاعدة صلبة، بدون وسادة أو بطانية ثقيلة أو ألعاب، وفي نفس أوضة الوالدين أول ٦ شهور على الأقل. متستخدمش «منوم» أو أعشاب من غير استشارة طبيب.'},
+   {h:'المغص والبكاء', p:'البكاء المسائي المطول (٢–٣ ساعات) طبيعي ويبدأ من الأسبوع ٢–٣ ويخف عند ٣–٤ شهور. اللي بيساعد: حمل الطفل، تدليك البطن بحركة دائرية، صوت أبيض، ولفّه بقماش. اللي مش بيساعد: هزّه بعنف أو تركه يبكي ساعات. لو البكاء معاه حرارة أو قيء أخضر أو دم في الحفاض أو خمول، روح للطبيب فورًا.'},
+   {h:'التطعيمات', p:'جدول التطعيمات بيختلف من دولة لدولة، والمواعيد المهمة مسجلة في بطاقة التطعيم اللي بتستلمها من المستشفى. راجع البطاقة مع طبيب الأطفال في كل زيارة، وسجّل الموعد الجاي في التقويم. التطعيمات الأساسية مجانية ضمن الجدول الوطني في السعودية ومصر. متأجلش تطعيم بسبب زكام بسيط — اسأل الطبيب.'},
+   {h:'علامات تحتاج طبيب فورًا', p:'حرارة ٣٨ أو أكتر في أول ٣ شهور، صعوبة تنفس أو شفاه مزرقّة، رفض الرضاعة أو قلة تبول، اصفرار شديد أو منتشر، خمول شديد أو بكاء عالي النبرة بشكل غير معتاد، أو سقوط على الرأس.'}
+  ]},
+ en:{
+  t:'Newborns (0–12 months)',
+  d:'What matters most in the first year: enough feeding, safe sleep, and knowing when to call a doctor at once.',
+  secs:[
+   {h:'Feeding', p:'Breastfeed on demand: 8–12 feeds a day in the early months, and a feed can last 10–40 minutes. Signs of enough milk: six or more wet nappies a day, weight going up, and a settled baby after feeds. Burp after each feed, and give no water or honey before six months. With formula, follow the tin exactly and never make it stronger to "fill them up".'},
+   {h:'Safe sleep', p:'A newborn sleeps 14–17 hours across the day. Put them on their back on a firm mattress in a fixed cot, with no pillow, heavy blanket or toys, in the parents\' room for at least the first six months. No sleep aids or herbal remedies without a doctor.'},
+   {h:'Colic and crying', p:'Long evening crying (2–3 hours) is normal, starts around week 2–3 and eases by 3–4 months. What helps: holding, gentle circular tummy massage, white noise, swaddling. What does not: shaking or leaving them to cry for hours. If crying comes with fever, green vomit, blood in the nappy or unusual drowsiness, see a doctor at once.'},
+   {h:'Vaccinations', p:'Schedules differ by country, and the dates are recorded on the vaccination card you get from the hospital. Review it with your paediatrician at every visit and put the next date in your calendar. Core vaccines are free under the national schedule in Saudi Arabia and Egypt. Do not delay a vaccine for a mild cold; ask the doctor.'},
+   {h:'Call a doctor immediately', p:'A temperature of 38°C or more in the first three months, difficulty breathing or bluish lips, refusing feeds or fewer wet nappies, severe or spreading jaundice, unusual drowsiness or a high-pitched cry, or any fall onto the head.'}
+  ]}
+};
+
+DATA.ageCalc = {
+ ar:{t:'حاسبة عمر الطفل', d:'احسب عمر الطفل بالسنين والشهور والأيام، والعمر الهجري التقريبي، والموعد الجاي لعيد ميلاده.',
+     bd:'تاريخ الميلاد', calc:'احسب', age:'العمر', years:'سنة', months:'شهر', days:'يوم',
+     total:'إجمالي الأيام', next:'عيد الميلاد الجاي بعد', hijri:'العمر الهجري (تقريبي)',
+     note:'العمر الهجري تقريبي (± يوم) لأنه بيعتمد على تقويم حسابي، والتاريخ الفعلي بيتأكد برؤية الهلال.'},
+ en:{t:'Child age calculator', d:'Work out your child\'s age in years, months and days, the approximate Hijri age, and the next birthday countdown.',
+     bd:'Date of birth', calc:'Calculate', age:'Age', years:'years', months:'months', days:'days',
+     total:'Total days', next:'Next birthday in', hijri:'Hijri age (approximate)',
+     note:'The Hijri age is approximate (± a day) because it uses a calculated calendar; the actual date depends on the moon sighting.'}
+};
+
+DATA.growth = {
+ ar:{t:'تتبع النمو والقياسات', d:'سجّل الطول والوزن ومحيط الرأس كل شهر أو شهرين، وشوف الفرق. القياسات محفوظة على جهازك فقط.',
+   date:'التاريخ', height:'الطول (سم)', weight:'الوزن (كجم)', head:'محيط الرأس (سم)', note:'ملاحظة', add:'أضف قياس', del:'حذف',
+   none:'مفيش قياسات مسجلة بعد.', table:'القياسات المسجلة', change:'الفرق عن أول قياس', print:'🖨️ طباعة السجل',
+   tip:'القياسات لوحدها مش تشخيص: الطبيب هو اللي يقارنها بمنحنيات النمو حسب العمر والجنس. سجّل الأرقام وخدها معاك للزيارة.'},
+ en:{t:'Growth tracker', d:'Record height, weight and head circumference every month or two and see the change. Measurements stay on your device only.',
+   date:'Date', height:'Height (cm)', weight:'Weight (kg)', head:'Head (cm)', note:'Note', add:'Add measurement', del:'Delete',
+   none:'No measurements saved yet.', table:'Saved measurements', change:'Change since first', print:'🖨️ Print the log',
+   tip:'Measurements alone are not a diagnosis: your doctor compares them with growth charts for age and sex. Record the numbers and take them to the visit.'}
+};
