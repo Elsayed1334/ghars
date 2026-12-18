@@ -69,7 +69,15 @@ var UI = {
     ask_t:'اكتب مشكلتك', ask_d:'احكي الحالة بكلماتك، وهنطلع لك أقرب خطة من المكتبة مع أسئلة تساعدك توصف أدق.',
     ask_ph:'مثال: ابني ٤ سنين بيصرخ ويرمي نفسه على الأرض كل ما أقول لأ…', ask_btn:'شوف الحل',
     ask_best:'أقرب حل من المكتبة', ask_more:'حلول قريبة', ask_none:'مفيش تطابق واضح. جرّب كلمات أبسط أو اختار من قسم حلول المشاكل.',
-    ask_qs:'أسئلة تساعدك توصف الحالة', test_t:'اختبارات التقييم', test_d:'اختبارات قصيرة بنتيجة فورية. النتيجة إرشادية ومش تشخيص طبي.',
+    ask_qs:'أسئلة تساعدك توصف الحالة',
+    chat_t:'المساعد التربوي الذكي', chat_d:'اكتب سؤالك في تربية طفلك، والمساعد يرد بخطوات عملية قصيرة. الخدمة مجانية بحد يومي بسيط عشان تفضل متاحة للكل.',
+    chat_ph:'مثال: بنتي ٦ سنين بترفض المذاكرة وبتعيط كل يوم…', chat_send:'ابعت', chat_thinking:'المساعد بيكتب…',
+    chat_hello:'أهلًا. احكي لي اللي بيحصل مع طفلك وأنا أرد بخطوات عملية. لو فيه خطر على الطفل دلوقتي، اتصل بالطوارئ فورًا.',
+    chat_rest:'المساعد في استراحة', chat_rest_d:'المساعد الذكي مش متاح دلوقتي، بس المكتبة فيها حلول جاهزة لنفس الحالة:',
+    chat_limited:'وصلت لحد الأسئلة اليومي', chat_err_t:'حصل خطأ في الاتصال', chat_retry:'جرّب تاني',
+    chat_safety:'خطر دلوقتي على الطفل؟ (إيذاء نفس، عنف، اعتداء) اتصل بالطوارئ: السعودية ٩١١ ومركز الدعم النفسي ٩٣٧، مصر ١٢٣. المساعد مش بديل عن مختص.',
+    chat_privacy:'متكتبش اسم كامل أو عنوان أو رقم تليفون. المساعد مش بيشخّص ولا بيوصف أدوية، والردود إرشادية.',
+    test_t:'اختبارات التقييم', test_d:'اختبارات قصيرة بنتيجة فورية. النتيجة إرشادية ومش تشخيص طبي.',
     test_start:'ابدأ الاختبار', test_result:'النتيجة', test_again:'أعد الاختبار', test_score:'الدرجة',
     opt0:'نادرًا', opt1:'أحيانًا', opt2:'غالبًا',
     acts_t:'أنشطة ووسائل تعليمية', acts_d:'بطاقات ووسائل تطبعها وتقصها وتستخدمها في البيت. كلها مجانية وقابلة للطباعة.',
@@ -137,7 +145,15 @@ var UI = {
     ask_t:'Describe your problem', ask_d:'Describe the situation in your own words; we find the closest plan in the library plus questions that help you describe it better.',
     ask_ph:'Example: my 4-year-old screams and throws himself down whenever I say no…', ask_btn:'Find a solution',
     ask_best:'Closest plan in the library', ask_more:'Related plans', ask_none:'No clear match. Try simpler words or pick from the problem solver.',
-    ask_qs:'Questions that help you describe it', test_t:'Assessment tests', test_d:'Short tests with instant results. Guidance only, not a medical diagnosis.',
+    ask_qs:'Questions that help you describe it',
+    chat_t:'Parenting assistant', chat_d:'Ask about raising your child and get a short, practical answer. Free, with a small daily limit so it stays open to everyone.',
+    chat_ph:'Example: my 6-year-old refuses homework and cries every day…', chat_send:'Send', chat_thinking:'The assistant is writing…',
+    chat_hello:'Hello. Tell me what is happening with your child and I will answer with practical steps. If a child is in danger right now, call emergency services.',
+    chat_rest:'The assistant is resting', chat_rest_d:'The assistant is not available right now, but the library has ready plans for this:',
+    chat_limited:'You reached the daily limit', chat_err_t:'Connection problem', chat_retry:'Try again',
+    chat_safety:'Danger to the child now? (self-harm, violence, abuse) Call emergency services: Saudi Arabia 911 and the mental-health line 937, Egypt 123. The assistant is not a substitute for a professional.',
+    chat_privacy:'Do not type a full name, address or phone number. The assistant does not diagnose or prescribe; answers are guidance only.',
+    test_t:'Assessment tests', test_d:'Short tests with instant results. Guidance only, not a medical diagnosis.',
     test_start:'Start the test', test_result:'Result', test_again:'Retake', test_score:'Score',
     opt0:'Rarely', opt1:'Sometimes', opt2:'Often',
     acts_t:'Activities and printables', acts_d:'Cards and sheets to print, cut and use at home. All free and printable.',
@@ -210,6 +226,7 @@ function viewHome(){
     +   '<a class="home-tile" href="#/ages"><span class="ht-ic">🌱</span><span class="ht-t">'+esc(L().home_ages)+'</span><span class="ht-s">'+esc(L().home_ages_s)+'</span></a>'
     +   '<a class="home-tile" href="#/problems"><span class="ht-ic">🧩</span><span class="ht-t">'+esc(L().home_problems)+'</span><span class="ht-s">'+esc(L().home_problems_s)+'</span></a>'
     +   '<a class="home-tile" href="#/tools"><span class="ht-ic">🖨️</span><span class="ht-t">'+esc(L().home_tools)+'</span><span class="ht-s">'+esc(L().home_tools_s)+'</span></a>'
+    +   '<a class="home-tile" href="#/chat"><span class="ht-ic">🤖</span><span class="ht-t">'+esc(L().chat_t)+'</span><span class="ht-s">'+esc(L().chat_d)+'</span></a>'
     +   '<a class="home-tile" href="#/articles"><span class="ht-ic">📖</span><span class="ht-t">'+esc(L().home_articles)+'</span><span class="ht-s">'+esc(L().home_articles_s)+'</span></a>'
     +   '<a class="home-tile" href="#/plan"><span class="ht-ic">🗓️</span><span class="ht-t">'+esc(L().plan_t)+'</span><span class="ht-s">'+esc(L().plan_d)+'</span></a>'
     +   '<a class="home-tile" href="#/tests"><span class="ht-ic">📊</span><span class="ht-t">'+esc(L().test_t)+'</span><span class="ht-s">'+esc(L().test_d)+'</span></a>'
@@ -386,6 +403,7 @@ function viewTools(){
     + '<h2>'+esc(L().more_t)+'</h2>'
     + cardLink('#/plan','🗓️', L().plan_t, L().plan_d)
     + cardLink('#/ask','💬', L().ask_t, L().ask_d)
+    + cardLink('#/chat','🤖', L().chat_t, L().chat_d)
     + cardLink('#/tests','📊', L().test_t, L().test_d)
     + cardLink('#/habit','🔥', L().habit_t, L().habit_d)
     + cardLink('#/activities','🖨️', L().acts_t, L().acts_d)
@@ -757,6 +775,136 @@ function viewAsk(){
   return '<section class="view">'+head(L().ask_t,'#/tools')+'<p class="muted">'+esc(L().ask_d)+'</p>'+body+'</section>';
 }
 
+
+/* ---------- المساعد الذكي (chat) ---------- */
+var CHAT_API = 'https://ghars-assistant.elsayedi870.workers.dev/api/chat';
+var CHAT_SUG = {
+  ar:['ابني ٣ سنين بيعض لما يزعل','بنتي ٧ سنين مش عارفة تنظم وقت المذاكرة','ابني ١٢ سنة قافل باب أوضته ومش بيتكلم'],
+  en:['My 3-year-old bites when upset','My 7-year-old cannot organise homework time','My 12-year-old shuts the door and will not talk']
+};
+
+function chatPicks(text){
+  var words = String(text||'').toLowerCase().split(/[\s،,.!?؛:()]+/).filter(function(w){return w.length>2;});
+  var scored = D.problems.map(function(p){
+    var hay = (p.ar.t+' '+p.ar.s+' '+p.en.t+' '+p.en.s).toLowerCase();
+    var sc = 0; words.forEach(function(w){ if(hay.indexOf(w)>=0) sc++; });
+    return {p:p, s:sc};
+  }).sort(function(a,b){ return b.s-a.s; });
+  var picked = scored.filter(function(x){ return x.s>0; }).slice(0,3);
+  ['tantrums','screens','bedtime'].forEach(function(id){
+    if(picked.length>=3) return;
+    if(picked.some(function(x){ return x.p.id===id; })) return;
+    var p = D.problems.filter(function(x){ return x.id===id; })[0];
+    if(p) picked.push({p:p, s:0});
+  });
+  return picked.slice(0,3);
+}
+
+function chatFallbackHtml(title, note, text){
+  return '<div class="cf-t">'+esc(title)+'</div><p class="muted small">'+esc(note)+'</p>'
+    + chatPicks(text).map(function(x){ return cardLink('#/problem/'+x.p.id, x.p.emoji, T(x.p).t, T(x.p).s); }).join('');
+}
+
+function chatBubbleHtml(m){
+  if(m.role === 'fallback'){
+    return '<div class="bubble bot fallback">'+chatFallbackHtml(m.title, m.note, m.text)+'</div>';
+  }
+  var mine = m.role === 'user';
+  return '<div class="bubble '+(mine?'me':'bot')+'">'+esc(m.text).replace(/\n/g,'<br>')+'</div>';
+}
+
+function viewChat(){
+  state.chat = state.chat || [];
+  var sugs = CHAT_SUG[state.lang].map(function(q){
+    return '<button class="chip chat-sug" type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>';
+  }).join('');
+  var body = '<div class="note chat-safety">'+esc(L().chat_safety)+'</div>'
+    + '<div class="chat-wrap">'
+    +   '<div class="chat-msgs" id="chatMsgs"></div>'
+    +   '<div class="chat-sugs" id="chatSugs">'+sugs+'</div>'
+    +   '<div class="chat-input"><textarea id="chatInput" rows="2" placeholder="'+esc(L().chat_ph)+'"></textarea>'
+    +   '<button class="btn sm" id="chatSend">'+esc(L().chat_send)+'</button></div>'
+    +   '<p class="muted small chat-privacy">'+esc(L().chat_privacy)+'</p>'
+    + '</div>';
+  setTimeout(initChat, 0);
+  return '<section class="view">'+head(L().chat_t, '#/tools')+'<p class="muted">'+esc(L().chat_d)+'</p>'+body+'</section>';
+}
+
+function initChat(){
+  var box = $('chatMsgs'), ta = $('chatInput'), btn = $('chatSend'), sugs = $('chatSugs');
+  if(!box || !ta || !btn) return;
+
+  function paint(){
+    var out = '';
+    if(!state.chat.length){
+      out += '<div class="chat-hello">'+esc(L().chat_hello)+'</div>';
+    }
+    out += state.chat.map(chatBubbleHtml).join('');
+    box.innerHTML = out;
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function busy(on){
+    state.chatBusy = on;
+    btn.disabled = !!on;
+    ta.disabled = !!on;
+  }
+
+  function send(text){
+    text = String(text || '').trim();
+    if(!text || state.chatBusy) return;
+    if(text.length > 1200) text = text.slice(0, 1200);
+    state.chat.push({ role:'user', text:text });
+    ta.value = '';
+    paint();
+    busy(true);
+    box.innerHTML += '<div class="bubble bot typing">'+esc(L().chat_thinking)+'</div>';
+    box.scrollTop = box.scrollHeight;
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 30000);
+    var hist = state.chat.slice(-7, -1).map(function(m){
+      return { role: m.role === 'user' ? 'user' : 'model', text: m.text || '' };
+    }).filter(function(m){ return m.text; });
+
+    fetch(CHAT_API, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({ message:text, lang:state.lang, history:hist }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return { error:'bad_reply' }; });
+    }).then(function(d){
+      clearTimeout(timer);
+      if(d && d.reply){
+        state.chat.push({ role:'model', text:d.reply });
+      } else if(d && d.limited){
+        state.chat.push({ role:'fallback', title:L().chat_limited, note:L().chat_rest_d, text:text });
+      } else {
+        state.chat.push({ role:'fallback', title:L().chat_rest, note:L().chat_rest_d, text:text });
+      }
+    }).catch(function(){
+      clearTimeout(timer);
+      state.chat.push({ role:'fallback', title:L().chat_err_t, note:L().chat_rest_d, text:text });
+    }).then(function(){
+      busy(false);
+      paint();
+      ta.focus();
+    });
+  }
+
+  btn.onclick = function(){ send(ta.value); };
+  ta.onkeydown = function(e){
+    if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(ta.value); }
+  };
+  if(sugs){
+    sugs.querySelectorAll('.chat-sug').forEach(function(c){
+      c.onclick = function(){ ta.value = c.getAttribute('data-q'); send(ta.value); };
+    });
+  }
+  paint();
+}
+
 function viewTests(){
   return '<section class="view">'+head(L().test_t,'#/tools')+'<p class="muted">'+esc(L().test_d)+'</p>'
     + D.tests.map(function(t){ return cardLink('#/test/'+t.id, t.emoji, T(t).t, T(t).d); }).join('')
@@ -1088,6 +1236,7 @@ function render(){
     case 'support': html = viewSupport(); break;
     case 'plan': html = viewPlan(); break;
     case 'ask': html = viewAsk(); break;
+    case 'chat': html = viewChat(); break;
     case 'tests': html = viewTests(); break;
     case 'test': html = viewTest(r.id); break;
     case 'activities': html = viewActivities(); break;
@@ -1103,7 +1252,7 @@ function render(){
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school','islam'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school','islam','chat'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');
