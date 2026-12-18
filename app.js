@@ -1286,7 +1286,7 @@ function applyTheme(theme){
     b.setAttribute('aria-label', state.lang === 'ar' ? (theme==='dark'?'الوضع النهاري':'الوضع الليلي') : (theme==='dark'?'Light mode':'Dark mode'));
   }
   var meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute('content', theme === 'dark' ? '#0f1611' : '#536652');
+  if(meta) meta.setAttribute('content', theme === 'dark' ? '#08130c' : '#0b5f28');
 }
 function initTheme(){
   var saved = localStorage.getItem('ghars_theme');
