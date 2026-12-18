@@ -999,7 +999,7 @@ function viewSchool(){
   try{ saved = JSON.parse(localStorage.getItem('ghars_tt')||'{}'); }catch(e){ saved = {}; }
   var periods = 7;
   var tt = '<table class="star-table"><tr><th>'+esc(c.day)+'</th>';
-  for(var i=1;i<=periods;i++) tt += '<th>'+esc(c.period)+' '+num(i)+'</th>';
+  for(var i=1;i<=periods;i++) tt += '<th>'+num(i)+'</th>';
   tt += '</tr>';
   days.forEach(function(d){
     tt += '<tr><td class="task">'+esc(d)+'</td>';
@@ -1010,7 +1010,7 @@ function viewSchool(){
     tt += '</tr>';
   });
   tt += '</table>';
-  var hw = '<table class="star-table"><tr><th>'+esc(state.lang==='ar'?'المادة':'Subject')+'</th>'+days.map(function(d){return '<th>'+esc(d)+'</th>';}).join('')+'</tr>'
+  var hw = '<table class="star-table"><tr><th>'+esc(state.lang==='ar'?'المادة':'Subject')+'</th>'+L().weekShort.map(function(d){return '<th>'+esc(d)+'</th>';}).join('')+'</tr>'
     + (state.lang==='ar'?['عربي','إنجليزي','رياضيات','علوم','دراسات','قرآن']:['Arabic','English','Maths','Science','Social','Quran'])
       .map(function(sub){ return '<tr><td class="task">'+esc(sub)+'</td>'+days.map(function(){return '<td>☐</td>';}).join('')+'</tr>'; }).join('')
     + '</table>';
