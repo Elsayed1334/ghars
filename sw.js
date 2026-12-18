@@ -1,4 +1,4 @@
-const C='ghars-v2';
+const C='ghars-v3';
 const ASSETS=['./','./index.html','./style.css','./app.js','./data.js','./img/icon-192.png','./fonts/cairo-400.woff2','./fonts/cairo-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
