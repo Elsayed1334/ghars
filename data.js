@@ -1183,7 +1183,7 @@ DATA.islam = {
   steps:['Make wudu and face the qibla','Opening takbir: "Allahu akbar"','Recite al-Fatiha and a short surah','Bow: "Subhana rabbi al-azeem"','Rise: "Sami Allahu liman hamidah"','Prostrate twice: "Subhana rabbi al-ala"','Tashahhud then the closing salam'],
   byAge:[{a:'4–6',p:'Watches, copies and hears the call to prayer. Never forced. Let them "help" on the prayer mat.'},{a:'7–9',p:'Starts praying with you, even one unit. Reward effort with words and attention, not money every time.'},{a:'10+',p:'Responsible for the five prayers, with a clear written agreement. Never let a disagreement reach hitting.'}],
   adhkarT:'Easy daily remembrances for children',
-  adhkar:['"Bismillah" before eating, "alhamdulillah" after','"Bismillah" when entering the home','"A'udhu bi kalimatillah" before sleep','"Allahumma inni as'aluka al-afiyah" when leaving','The short morning and evening remembrances with the adhan','"SubhanAllah, alhamdulillah, Allahu akbar" in free time'],
+  adhkar:['"Bismillah" before eating, "alhamdulillah" after','"Bismillah" when entering the home',"A'udhu bi kalimatillah before sleep","Allahumma inni as'aluka al-afiyah when leaving",'The short morning and evening remembrances with the adhan','"SubhanAllah, alhamdulillah, Allahu akbar" in free time'],
   linkT:'The Nour Allah app', linkD:'Quran with tafsir, prayer times, qibla, remembrances and a zakat calculator, free.',
   open:'Open the Nour Allah app ↗',
   tips:['Example beats words: if they see you pray, they learn faster.','Keep prayer a time of love, not conflict.','Tie it to praise: "look how you prayed like the grown-ups".','Stories of the prophets build love before obligation.']}
