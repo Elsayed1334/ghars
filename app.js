@@ -649,7 +649,7 @@ function applyLang(){
   document.documentElement.lang = l;
   document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr';
   $('langBtn').textContent = l==='ar' ? 'EN' : 'AR';
-  $('brandSub').textContent = L().tagline;
+  $('brandSub').textContent = state.lang==='ar' ? 'دليل تربية الأطفال' : 'A parent\'s guide';
   ['home','ages','problems','tools','articles','faq','support'].forEach(function(v){
     var a = $('nav'+v.charAt(0).toUpperCase()+v.slice(1));
     if(a) a.textContent = L()['nav_'+v];

@@ -9,11 +9,11 @@
   --r:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;
-  padding-bottom:10px;
+  padding-bottom:10px;overflow-x:hidden;
 }
 img{max-width:100%}
 a{color:var(--pri2);text-decoration:none}
@@ -29,7 +29,8 @@ button{font-family:inherit}
 .brand-logo{width:42px;height:42px;flex:0 0 auto;border-radius:11px;background:#fff;object-fit:cover}
 .brand-txt{display:flex;flex-direction:column;line-height:1.25}
 .brand-name{font-size:19px;font-weight:700;color:#fff}
-.brand-sub{font-size:11.5px;color:#bfe3da}
+.brand-sub{font-size:11.5px;color:#cfeade;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-en{font-size:12px;font-weight:700;letter-spacing:.5px;color:#d9f0e5;margin-inline-start:4px}
 .top-actions{display:flex;align-items:center;gap:8px}
 .lang-btn{
   background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);
@@ -55,7 +56,7 @@ button{font-family:inherit}
 /* ---------- layout ---------- */
 main{max-width:900px;margin:0 auto;padding:16px 14px 30px;min-height:60vh}
 .view{animation:fade .18s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes fade{from{transform:translateY(4px)}to{transform:none}}
 h1{font-size:25px;line-height:1.4;font-weight:700;color:var(--pri);margin-bottom:8px}
 h2{font-size:19px;font-weight:700;color:var(--pri);margin:22px 0 10px}
 h3{font-size:16px;font-weight:700;margin:0 0 6px}
@@ -173,26 +174,28 @@ ol.steps li::before{
 .tool-form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
-.field input,.field select,.field textarea{
+.field input,.field select,.field textarea{min-width:0;
   width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);
   border-radius:11px;background:#fff;color:var(--ink);
 }
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pri2)}
 .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.check-item{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px;cursor:pointer}
+.check-item{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px;cursor:pointer;min-width:0;word-break:break-word;line-height:1.5}
 .check-item input{width:18px;height:18px;accent-color:var(--pri);flex:0 0 auto}
 .result-box{background:var(--soft);border-radius:12px;padding:14px;margin-top:6px}
 .big-num{font-size:30px;font-weight:700;color:var(--pri);line-height:1.2}
 
 /* routine / chart preview */
-.preview{background:#fff;border:1px dashed #c9d8d3;border-radius:14px;padding:16px;margin-bottom:14px}
+.preview{background:#fff;border:1px dashed #c9d8d3;border-radius:14px;padding:14px;margin-bottom:14px;overflow-x:auto}
 .preview h3{color:var(--pri);margin-bottom:10px}
 .pv-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
 .pv-item:last-child{border-bottom:none}
 .pv-time{font-weight:700;color:var(--acc);min-width:62px}
-.star-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
-.star-table th,.star-table td{border:1px solid var(--line);padding:6px;text-align:center}
+.star-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;table-layout:fixed}
+.star-table th,.star-table td{border:1px solid var(--line);padding:5px 3px;text-align:center;word-break:break-word;overflow-wrap:anywhere}
 .star-table th{background:var(--soft);color:var(--pri);font-size:12.5px}
+.star-table th:first-child,.star-table td.task{width:34%;text-align:start}
+.star-table td{height:36px}
 .star-table td.task{text-align:start;font-size:13px}
 .contract{font-size:14.5px;line-height:1.9}
 .contract .line{border-bottom:1px solid var(--line);display:inline-block;min-width:120px}
@@ -256,7 +259,9 @@ details.faq .ans{margin-top:9px;font-size:14.5px;color:#33413f}
   .home-tile{min-height:118px;padding:14px 12px}
   .nav-in{padding:6px 8px}
 }
-@media (max-width:380px){
+@media (max-width:420px){
   .home-grid{grid-template-columns:1fr}
   .check-grid{grid-template-columns:1fr}
+  .brand-sub{max-width:150px}
+  .star-table{font-size:11.5px}
 }
