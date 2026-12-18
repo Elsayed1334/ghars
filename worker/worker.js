@@ -75,7 +75,7 @@ export default {
       return json({ error: 'origin_not_allowed' }, 403, origin);
     }
     if (!env.GEMINI_API_KEY) {
-      return json({ error: 'assistant_not_configured', limited: true }, 503, origin);
+      return json({ error: 'assistant_not_configured' }, 503, origin);
     }
 
     let body;

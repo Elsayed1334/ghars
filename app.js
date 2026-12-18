@@ -790,7 +790,7 @@ function chatPicks(text){
     var sc = 0; words.forEach(function(w){ if(hay.indexOf(w)>=0) sc++; });
     return {p:p, s:sc};
   }).sort(function(a,b){ return b.s-a.s; });
-  var picked = scored.filter(function(x){ return x.s>0; }).slice(0,3);
+  var picked = scored.filter(function(x){ return x.s>=2; }).slice(0,3);
   ['tantrums','screens','bedtime'].forEach(function(id){
     if(picked.length>=3) return;
     if(picked.some(function(x){ return x.p.id===id; })) return;
@@ -878,6 +878,8 @@ function initChat(){
       clearTimeout(timer);
       if(d && d.reply){
         state.chat.push({ role:'model', text:d.reply });
+      } else if(d && (d.error === 'assistant_not_configured' || d.error === 'origin_not_allowed' || d.error === 'not_found')){
+        state.chat.push({ role:'fallback', title:L().chat_rest, note:L().chat_rest_d, text:text });
       } else if(d && d.limited){
         state.chat.push({ role:'fallback', title:L().chat_limited, note:L().chat_rest_d, text:text });
       } else {
