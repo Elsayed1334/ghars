@@ -667,3 +667,9 @@ html[data-theme="dark"] .note{background:#14261a;color:#cfe6d3}
 html[data-theme="dark"] ol.steps li::before{background:#14261a;color:#a8e8bf}
 html[data-theme="dark"] .star-table th{background:#14261a;color:#a8e8bf}
 html[data-theme="dark"] .bubble.me{background:linear-gradient(180deg,#1fa94b,#128a3c)}
+
+/* أيقونات الإيموجي: خط إيموجي صريح عشان تترندر على كل الأجهزة */
+.card-emoji,.home-tile .ht-ic,.ht-ic,.card-row .card-emoji,.age-emoji,.tool-emoji{
+  font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","EmojiOne Color","Android Emoji",sans-serif;
+  font-variant-emoji:emoji;line-height:1;text-align:center;
+}
