@@ -314,6 +314,8 @@ function viewFaq(){
 }
 
 /* ---------- support ---------- */
+var PAYONEER = null; /* يُملأ بعد تأكيد بيانات استقبال Payoneer من وكيل «مشهد»: {email:'', account:'', currency:'USD'} */
+
 var BANK = {
   name_ar:'السيد ابراهيم السيد اسماعيل', name_en:'Mr Ibrahim Elsayed Ismail',
   bank_ar:'مصرف الراجحي', bank_en:'Al Rajhi Bank',
@@ -338,6 +340,11 @@ function viewSupport(){
     +   row(L().iban, BANK.iban, false)
     +   row(L().swift, BANK.swift, false)
     + '</div>'
+    + (PAYONEER && PAYONEER.email ? (
+        '<div class="bank"><h3 style="margin-bottom:10px">'+esc(state.lang==='ar'?'الدفع عبر Payoneer (بالدولار)':'Pay via Payoneer (USD)')+'</h3>'
+        + row(state.lang==='ar'?'إيميل استقبال Payoneer':'Payoneer receiving email', PAYONEER.email, false)
+        + (PAYONEER.account ? row(state.lang==='ar'?'رقم الحساب':'Account number', PAYONEER.account, false) : '')
+        + '</div>') : '')
     + '<p class="muted small">'+esc(L().thanks)+'</p>'
     + '</section>';
 }
