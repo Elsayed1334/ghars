@@ -1088,3 +1088,78 @@ DATA.growth = {
    none:'No measurements saved yet.', table:'Saved measurements', change:'Change since first', print:'🖨️ Print the log',
    tip:'Measurements alone are not a diagnosis: your doctor compares them with growth charts for age and sex. Record the numbers and take them to the visit.'}
 };
+
+DATA.rewards = {
+ ar:{t:'جدول المكافآت والعقوبات المناسب لكل عمر', d:'المكافأة بتعلّم السلوك الصح، والعقاب بيعلم الخوف بس. الجدول ده بيقول إيه المناسب لكل سن.',
+  cols:{age:'السن', rewards:'مكافآت مناسبة', conseq:'عقوبات/نتائج منطقية', avoid:'تجنّب'},
+  bands:[
+   {age:'٢–٤ سنوات', rewards:['مدح فوري محدد + تصفيق','ستيكر على اليد','٥ دقايق لعبة مفضلة','اختيار الأكلة أو الحكاية','حضن وكلمة «ساعدتني»'],
+    conseq:['إيقاف النشاط مؤقتًا («هنقفل التلفزيون ٥ دقايق»)','إصلاح الضرر سوا (لمّ اللي اتكسر)','حرمان مؤقت من اللعبة اللي اتستخدمت غلط','وقت هادي في مكان محدد دقيقة لكل سنة من عمره'],
+    avoid:['الضرب أو الصراخ','حرمان من الأكل أو النوم','تهديدات مش هتنفذها']},
+   {age:'٥–٧ سنوات', rewards:['نظام نجوم أسبوعي مع مكافأة نهاية الأسبوع','اختيار نشاط العيلة','وقت خاص مع بابا أو ماما','شارة/شهادة مطبوعة','تأخير وقت النوم ١٥ دقيقة'],
+    conseq:['خصم نجمة عند تكرار السلوك','إعادة الترتيب/التنظيف','إيقاف الشاشة لبقية اليوم','الاعتذار وإصلاح الضرر'],
+    avoid:['التهديد بالإهمال أو «هسيبك»','المقارنة بالأخوات','عقاب جماعي']},
+   {age:'٨–١٠ سنوات', rewards:['نقاط تُستبدل بحاجة صغيرة','يوم خاص مع الوالد','اختيار عشاء العيلة','وقت إضافي للهواية','مسؤولية جديدة (ثقة)'],
+    conseq:['خصم نقاط متفق عليها مقدمًا','إصلاح الضرر بفلوس المصروف أو بالشغل','حرمان من نشاط مرتبط بالسلوك','جلسة حل مشكلة مكتوبة'],
+    avoid:['العقاب البدني','الفضيحة قدام الأصحاب','سحب الموبايل بشكل عشوائي']},
+   {age:'١١–١٣ سنة', rewards:['وقت شاشة إضافي متفق عليه','خروج مع صديق','اختيار فيلم العيلة','مصروف إضافي مقابل مسؤولية','خصوصية أكبر (باب مقفول)'],
+    conseq:['خصم امتياز متفق عليه','إعادة المهمة بشكل صحيح','تقييد الخروج أسبوع','تعويض بالعمل المنزلي'],
+    avoid:['التفتيش كعقاب','السخرية قدام الناس','التهديد بالطرد من البيت']},
+   {age:'١٤–١٨ سنة', rewards:['استقلال أكبر (وقت رجوع أوسع)','مصروف مقابل مهام حقيقية','اختيار نشاط/رحلة','ثقة في قرار شخصي','دعم لهواية'],
+    conseq:['نتائج منطقية متفق عليها مكتوبة','تعويض مالي عن ضرر','تقييد مؤقت للامتيازات','جلسة حوار مع طرف محايد لو الخلاف كبير'],
+    avoid:['العنف أو الإهانة','سحب كل الامتيازات دفعة واحدة','المقارنة بالآخرين']}
+  ],
+  rules:['المكافأة تكون فورية للصغار، ومتفق عليها كتابة للكبار.','النتيجة المنطقية مرتبطة بالسلوك (كسر حاجة = إصلاحها).','متعاقبش وقت الغضب — استنى لما تهدى.','العقاب مبيبقاش أبدًا على الأكل أو النوم أو الحب.','امدح السلوك الصح ٣ مرات على كل مرة تعاقب فيها.']},
+ en:{t:'Age-by-age rewards and consequences', d:'Rewards teach the right behaviour; punishment only teaches fear. Here is what fits each age.',
+  cols:{age:'Age', rewards:'Suitable rewards', conseq:'Logical consequences', avoid:'Avoid'},
+  bands:[
+   {age:'2–4 years', rewards:['Immediate specific praise plus clapping','A sticker on the hand','Five minutes of a favourite game','Choosing the meal or the story','A hug and "you helped me"'],
+    conseq:['Pause the activity briefly ("TV off for five minutes")','Repair together (wipe up what broke)','Temporary loss of the toy that was misused','Quiet time, one minute per year of age'],
+    avoid:['Hitting or shouting','Withholding food or sleep','Threats you will not carry out']},
+   {age:'5–7 years', rewards:['A weekly star chart with a weekend reward','Choosing a family outing','Special time with mum or dad','A printed badge or certificate','Fifteen extra minutes at bedtime'],
+    conseq:['Losing a star for a repeated behaviour','Redo the tidying or cleaning','Screens off for the rest of the day','Apologise and repair the harm'],
+    avoid:['Threatening to leave them','Comparing with siblings','Group punishment']},
+   {age:'8–10 years', rewards:['Points exchanged for a small item','A special day with a parent','Choosing family dinner','Extra hobby time','A new responsibility (trust)'],
+    conseq:['Agreed point deduction','Repair from pocket money or chores','Loss of an activity tied to the behaviour','A written problem-solving session'],
+    avoid:['Physical punishment','Shaming in front of friends','Randomly taking the phone']},
+   {age:'11–13 years', rewards:['Agreed extra screen time','Going out with a friend','Choosing the family film','Extra allowance for responsibility','More privacy (a closed door)'],
+    conseq:['An agreed privilege removed','Redo the task properly','One week of restricted going out','Compensate with housework'],
+    avoid:['Searching as punishment','Mocking in front of others','Threatening to throw them out']},
+   {age:'14–18 years', rewards:['More independence (a later curfew)','Allowance for real jobs','Choosing an activity or trip','Trust in a personal decision','Support for a hobby'],
+    conseq:['Written, agreed logical outcomes','Financial compensation for damage','Temporary restriction of privileges','A conversation with a neutral adult if the conflict is big'],
+    avoid:['Violence or humiliation','Removing every privilege at once','Comparing with others']}
+  ],
+  rules:['Rewards are immediate for young children and agreed in writing for teens.','A logical consequence matches the behaviour (break it, fix it).','Never punish in anger; wait until you are calm.','Never use food, sleep or love as punishment.','Praise the right behaviour three times for every one consequence.']}
+};
+
+DATA.school = {
+ ar:{t:'أدوات المدرسة', d:'جدول الحصص، متابعة الواجبات، شنطة المدرسة، وقوالب رسائل للمعلم — كلها قابلة للطباعة.',
+  tt:'جدول الحصص', ttD:'اكتب المواد مرة واحدة، والجدول محفوظ على جهازك وقابل للطباعة.',
+  day:'اليوم', period:'الحصة', save:'حفظ', print:'🖨️ طباعة',
+  hw:'متابعة الواجبات الأسبوعية', hwD:'جدول أسبوعي للمواد: الطفل يعلّم ✓ لما يخلص الواجب.',
+  bag:'شنطة المدرسة — قائمة كل يوم', bagD:'قائمة ثابتة يعلّم عليها الطفل قبل النوم.',
+  bagItems:['الكتب والكشاكيل','المقلمة (قلم/رصاص/أستيكة/مسطرة)','زجاجة مية','ساندوتش/سناك','الزي الرياضي (لو عنده حصة)','واجبات اليوم','مبلغ مصروف (لو متفق)','مناديل'],
+  tpl:'قوالب رسائل للمعلم والمدرسة', tplD:'انسخ الرسالة وعدّل الأسماء والتواريخ.',
+  subj:'الموضوع', copy:'نسخ الرسالة'},
+ en:{t:'School tools', d:'Timetable, homework tracker, school bag checklist and message templates for teachers, all printable.',
+  tt:'Class timetable', ttD:'Type the subjects once; the timetable is saved on your device and ready to print.',
+  day:'Day', period:'Period', save:'Save', print:'🖨️ Print',
+  hw:'Weekly homework tracker', hwD:'A weekly grid by subject: the child ticks ✓ when homework is done.',
+  bag:'School bag — daily checklist', bagD:'A fixed list the child ticks before bed.',
+  bagItems:['Books and notebooks','Pencil case (pen/pencil/eraser/ruler)','Water bottle','Sandwich/snack','PE kit (if there is a PE lesson)','Today\'s homework','Agreed pocket money','Tissues'],
+  tpl:'Messages to the teacher and school', tplD:'Copy the message and change the names and dates.',
+  subj:'Subject', copy:'Copy message'}
+};
+
+DATA.templates = [
+ {ar:{s:'طلب مقابلة مع معلم الفصل', b:'السلام عليكم أستاذ/ة [الاسم]،\nأنا والد/والدة [اسم الطالب] في الصف [الصف]. أرجو تحديد موعد مناسب لمقابلة قصيرة (١٥ دقيقة) لمناقشة [الموضوع: مستوى القراءة / السلوك / الحضور].\nأفضّل [اليوم والوقت]. شاكر لكم تعاونكم.\n[الاسم] — [رقم الجوال]'},
+  en:{s:'Request a meeting with the class teacher', b:'Dear [teacher name],\nI am the parent of [student name] in class [class]. Could we arrange a short 15-minute meeting to discuss [reading progress / behaviour / attendance]?\nI am available [day and time]. Thank you for your support.\n[Name] — [phone]'}},
+ {ar:{s:'إبلاغ عن غياب', b:'السلام عليكم،\nأبلغكم بغياب ابني/ابنتي [الاسم] في الصف [الصف] يوم [التاريخ] بسبب [مرض/ظرف عائلي].\nسأتابع معه الدروس الفائتة، وأرجو إبلاغي بالواجبات المطلوبة.\nشكرًا لكم.\n[الاسم] — [رقم الجوال]'},
+  en:{s:'Reporting an absence', b:'Hello,\nI am writing to report that my child [name] in class [class] will be absent on [date] due to [illness / family reason].\nI will help them catch up; please let me know the homework.\nThank you.\n[Name] — [phone]'}},
+ {ar:{s:'استفسار عن مستوى الطالب', b:'السلام عليكم أستاذ/ة [الاسم]،\nأرجو إفادتي بمستوى [اسم الطالب] في [المادة]، ونقاط القوة والضعف، وما يمكنني متابعته في البيت.\nوهل هناك اختبارات قادمة تحتاج تحضيرًا خاصًا؟\nشاكر لكم.\n[الاسم] — [رقم الجوال]'},
+  en:{s:'Asking about academic progress', b:'Dear [teacher name],\nCould you tell me how [student] is doing in [subject], their strengths and gaps, and what I can follow up at home?\nAre there upcoming assessments needing special preparation?\nThank you.\n[Name] — [phone]'}},
+ {ar:{s:'الإبلاغ عن مشكلة تنمّر أو خلاف', b:'السلام عليكم إدارة المدرسة / أستاذ/ة [الاسم]،\nأرغب في إبلاغكم عن [وصف مختصر للموقف] الذي حدث مع [اسم الطالب] في [التاريخ] في [المكان].\nأرجو معرفة الإجراءات المتبعة والمتابعة معنا كتابيًا.\nنحن حريصون على سلامة كل الطلاب.\n[الاسم] — [رقم الجوال]'},
+  en:{s:'Reporting bullying or a conflict', b:'Dear school leadership / [teacher],\nI want to report [brief description] involving [student] on [date] at [place].\nPlease let me know what action will be taken and follow up with us in writing.\nWe care about every student\'s safety.\n[Name] — [phone]'}},
+ {ar:{s:'طلب دعم تعليمي إضافي', b:'السلام عليكم أستاذ/ة [الاسم]،\nلاحظت صعوبة عند [اسم الطالب] في [القراءة/الكتابة/الحساب]. أرجو تقييم المستوى واقتراح خطة دعم داخل الفصل، وهل تحتاجون تقريرًا من مختص؟\nمستعد للتعاون بأي خطوات في البيت.\n[الاسم] — [رقم الجوال]'},
+  en:{s:'Requesting extra learning support', b:'Dear [teacher name],\nI have noticed [student] struggling with [reading / writing / maths]. Could you assess the level and suggest in-class support, and let me know if a specialist report would help?\nI am ready to do my part at home.\n[Name] — [phone]'}}
+];

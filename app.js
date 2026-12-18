@@ -386,6 +386,8 @@ function viewTools(){
     + cardLink('#/newborn','🍼', state.lang==='ar'?'حديثي الولادة (٠–١٢ شهرًا)':'Newborns (0–12 months)', state.lang==='ar'?'الرضاعة، النوم الآمن، المغص، التطعيمات، وعلامات تحتاج طبيب.':'Feeding, safe sleep, colic, vaccinations, and when to call a doctor.')
     + cardLink('#/age-calc','🎂', T(D.ageCalc).t, T(D.ageCalc).d)
     + cardLink('#/growth','📏', T(D.growth).t, T(D.growth).d)
+    + cardLink('#/rewards','🏅', T(D.rewards).t, T(D.rewards).d)
+    + cardLink('#/school','🎒', T(D.school).t, T(D.school).d)
     + '</section>';
 }
 
@@ -974,6 +976,78 @@ function viewGrowth(){
   return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
 }
 
+
+/* ---------- rewards & school ---------- */
+function viewRewards(){
+  var c = T(D.rewards);
+  var body = c.bands.map(function(b){
+    return '<div class="card"><h3>'+esc(b.age)+'</h3>'
+      + '<p style="margin:6px 0 2px"><strong style="color:var(--good)">'+esc(c.cols.rewards)+'</strong></p>'+bullets(b.rewards)
+      + '<p style="margin:6px 0 2px"><strong style="color:var(--pri)">'+esc(c.cols.conseq)+'</strong></p>'+bullets(b.conseq)
+      + '<p style="margin:6px 0 2px"><strong style="color:var(--bad)">'+esc(c.cols.avoid)+'</strong></p>'+bullets(b.avoid)
+      + '</div>';
+  }).join('');
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body
+    + '<div class="note"><strong>'+esc(state.lang==='ar'?'قواعد سريعة':'Quick rules')+'</strong>'+bullets(c.rules)+'</div>'
+    + '<button class="btn ghost" onclick="window.print()">'+esc(L().print)+'</button></section>';
+}
+
+function viewSchool(){
+  var c = T(D.school);
+  var days = L().week;
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('ghars_tt')||'{}'); }catch(e){ saved = {}; }
+  var periods = 7;
+  var tt = '<table class="star-table"><tr><th>'+esc(c.day)+'</th>';
+  for(var i=1;i<=periods;i++) tt += '<th>'+esc(c.period)+' '+num(i)+'</th>';
+  tt += '</tr>';
+  days.forEach(function(d){
+    tt += '<tr><td class="task">'+esc(d)+'</td>';
+    for(var i=1;i<=periods;i++){
+      var k = d+'-'+i;
+      tt += '<td><input class="ttIn" data-k="'+esc(k)+'" value="'+esc(saved[k]||'')+'" style="width:100%;border:none;background:transparent;font-family:inherit;font-size:12px;text-align:center;padding:2px"></td>';
+    }
+    tt += '</tr>';
+  });
+  tt += '</table>';
+  var hw = '<table class="star-table"><tr><th>'+esc(state.lang==='ar'?'المادة':'Subject')+'</th>'+days.map(function(d){return '<th>'+esc(d)+'</th>';}).join('')+'</tr>'
+    + (state.lang==='ar'?['عربي','إنجليزي','رياضيات','علوم','دراسات','قرآن']:['Arabic','English','Maths','Science','Social','Quran'])
+      .map(function(sub){ return '<tr><td class="task">'+esc(sub)+'</td>'+days.map(function(){return '<td>☐</td>';}).join('')+'</tr>'; }).join('')
+    + '</table>';
+  var bag = '<div class="check-grid">'+c.bagItems.map(function(x){ return '<label class="check-item"><input type="checkbox">'+esc(x)+'</label>'; }).join('')+'</div>';
+  var tpls = D.templates.map(function(t,i){
+    var x = T(t);
+    return '<div class="card"><h3>'+esc(x.s)+'</h3><p style="white-space:pre-line;font-size:14px;margin:6px 0">'+esc(x.b)+'</p>'
+      + '<button class="copy-btn tCopy" data-i="'+i+'">'+esc(c.copy)+'</button></div>';
+  }).join('');
+
+  var body = '<h2>'+esc(c.tt)+'</h2><p class="muted small">'+esc(c.ttD)+'</p><div class="preview">'+tt+'</div>'
+    + '<button class="btn" id="ttPrint">'+esc(c.print)+'</button>'
+    + '<h2>'+esc(c.hw)+'</h2><p class="muted small">'+esc(c.hwD)+'</p><div class="preview">'+hw+'</div>'
+    + '<button class="btn ghost" id="hwPrint">'+esc(c.print)+'</button>'
+    + '<h2>'+esc(c.bag)+'</h2><p class="muted small">'+esc(c.bagD)+'</p><div class="card">'+bag+'</div>'
+    + '<h2>'+esc(c.tpl)+'</h2><p class="muted small">'+esc(c.tplD)+'</p>'+tpls;
+  setTimeout(function(){
+    document.querySelectorAll('.ttIn').forEach(function(inp){
+      inp.onchange = function(){
+        var all = {};
+        document.querySelectorAll('.ttIn').forEach(function(x){ if(x.value) all[x.getAttribute('data-k')] = x.value; });
+        localStorage.setItem('ghars_tt', JSON.stringify(all));
+      };
+    });
+    document.querySelectorAll('.tCopy').forEach(function(b){
+      b.onclick = function(){
+        var x = T(D.templates[Number(b.getAttribute('data-i'))]);
+        if(navigator.clipboard) navigator.clipboard.writeText(x.b).then(function(){ toast(L().copied); });
+      };
+    });
+    var t=$('ttPrint'), h=$('hwPrint');
+    if(t) t.onclick = function(){ printBlock('<div class="card"><h2>'+esc('غرس — '+c.tt)+'</h2>'+tt+'</div>'); };
+    if(h) h.onclick = function(){ printBlock('<div class="card"><h2>'+esc('غرس — '+c.hw)+'</h2>'+hw+'</div>'); };
+  },0);
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
+}
+
 /* ---------- router ---------- */
 function render(){
   var r = parseHash();
@@ -1001,10 +1075,12 @@ function render(){
     case 'newborn': html = viewNewborn(); break;
     case 'age-calc': html = viewAgeCalc(); break;
     case 'growth': html = viewGrowth(); break;
+    case 'rewards': html = viewRewards(); break;
+    case 'school': html = viewSchool(); break;
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');
