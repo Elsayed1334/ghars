@@ -388,6 +388,7 @@ function viewTools(){
     + cardLink('#/growth','📏', T(D.growth).t, T(D.growth).d)
     + cardLink('#/rewards','🏅', T(D.rewards).t, T(D.rewards).d)
     + cardLink('#/school','🎒', T(D.school).t, T(D.school).d)
+    + cardLink('#/islam','🕌', T(D.islam).t, T(D.islam).d)
     + '</section>';
 }
 
@@ -1048,6 +1049,20 @@ function viewSchool(){
   return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
 }
 
+
+function viewIslam(){
+  var c = T(D.islam);
+  var body = '<h2>'+esc(c.prayer)+'</h2><div class="note">'+esc(c.prayerIntro)+'</div>'
+    + '<div class="card"><h3>'+esc(state.lang==='ar'?'الوضوء':'Wudu')+'</h3>'+steps(c.wudu)+'</div>'
+    + '<div class="card"><h3>'+esc(state.lang==='ar'?'خطوات الصلاة':'Prayer steps')+'</h3>'+steps(c.steps)+'</div>'
+    + c.byAge.map(function(b){ return '<div class="card"><h3>'+esc(b.a)+'</h3><p style="margin:0">'+esc(b.p)+'</p></div>'; }).join('')
+    + '<h2>'+esc(c.adhkarT)+'</h2>'+bullets(c.adhkar)
+    + '<div class="card"><h3>'+esc(c.linkT)+'</h3><p class="muted small">'+esc(c.linkD)+'</p>'
+    + '<a class="btn" href="https://elsayed1334.github.io/nour-allah/" target="_blank" rel="noopener">'+esc(c.open)+'</a></div>'
+    + '<div class="note">'+bullets(c.tips)+'</div>';
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
+}
+
 /* ---------- router ---------- */
 function render(){
   var r = parseHash();
@@ -1077,10 +1092,11 @@ function render(){
     case 'growth': html = viewGrowth(); break;
     case 'rewards': html = viewRewards(); break;
     case 'school': html = viewSchool(); break;
+    case 'islam': html = viewIslam(); break;
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school','islam'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');

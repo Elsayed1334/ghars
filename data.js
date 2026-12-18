@@ -1163,3 +1163,28 @@ DATA.templates = [
  {ar:{s:'طلب دعم تعليمي إضافي', b:'السلام عليكم أستاذ/ة [الاسم]،\nلاحظت صعوبة عند [اسم الطالب] في [القراءة/الكتابة/الحساب]. أرجو تقييم المستوى واقتراح خطة دعم داخل الفصل، وهل تحتاجون تقريرًا من مختص؟\nمستعد للتعاون بأي خطوات في البيت.\n[الاسم] — [رقم الجوال]'},
   en:{s:'Requesting extra learning support', b:'Dear [teacher name],\nI have noticed [student] struggling with [reading / writing / maths]. Could you assess the level and suggest in-class support, and let me know if a specialist report would help?\nI am ready to do my part at home.\n[Name] — [phone]'}}
 ];
+
+DATA.islam = {
+ ar:{t:'مسار التربية في الإسلام', d:'تعليم الصلاة والأذكار للأطفال خطوة بخطوة، مع روابط لتطبيق نور الله.',
+  prayer:'تعليم الصلاة خطوة بخطوة',
+  prayerIntro:'القاعدة النبوية: «مروا أبناءكم بالصلاة لسبع، واضربوهم عليها لعشر». يعني: تعليم بالحب من ٧، والتزام أوضح عند ١٠ — من غير عنف.',
+  wudu:['النية وغسل الكفين','المضمضة والاستنشاق','غسل الوجه ٣ مرات','غسل اليدين للمرفقين','مسح الرأس والأذنين','غسل الرجلين للكعبين'],
+  steps:['الوضوء واستقبال القبلة','تكبيرة الإحرام: «الله أكبر»','قراءة الفاتحة ثم سورة قصيرة','الركوع: «سبحان ربي العظيم»','الرفع: «سمع الله لمن حمده»','السجود: «سبحان ربي الأعلى» (سجدتان)','التشهد ثم التسليم'],
+  byAge:[{a:'٤–٦',p:'يتفرج ويقلد ويسمع الأذان. ممنوع الإجبار. اجعله «يساعد» في السجادة.'},{a:'٧–٩',p:'يبدأ يصلي معاك، ولو ركعة واحدة. كافئ الالتزام بالكلام والاهتمام، مش بالفلوس كل مرة.'},{a:'١٠+',p:'مسؤول عن الصلوات الخمس، والاتفاق يكون واضح ومكتوب. متسيبش الخلاف يوصل للضرب أبدًا.'}],
+  adhkarT:'أذكار يومية سهلة للأطفال',
+  adhkar:['«بسم الله» قبل الأكل، و«الحمد لله» بعده','«بسم الله الرحمن الرحيم» قبل الدخول للبيت','«أعوذ بكلمات الله التامات من شر ما خلق» قبل النوم','«اللهم إني أسألك العافية» عند الخروج','أذكار الصباح والمساء المختصرة مع الأذان','«سبحان الله، الحمد لله، الله أكبر» في وقت الفراغ'],
+  linkT:'تطبيق نور الله', linkD:'فيه القرآن بالتفسير، مواقيت الصلاة، القبلة، الأذكار، وحاسبة الزكاة — مجاني.',
+  open:'افتح تطبيق نور الله ↗',
+  tips:['القدوة أقوى من الكلام: لو شافك بتصلي، هيتعلم أسرع.','خلي الصلاة وقت محبة مش وقت خناق.','اربطها بالمدح: «شوفت إزاي صليت زي الكبار».','قصص الأنبياء والسيرة بتبني الحب قبل التكليف.']},
+ en:{t:'Raising children in Islam', d:'Teaching prayer and daily remembrances step by step, with links to the Nour Allah app.',
+  prayer:'Teaching prayer step by step',
+  prayerIntro:'The prophetic guidance: instruct children to pray at seven and be firm about it at ten — teaching with love from seven, clear commitment by ten, with no violence.',
+  wudu:['Intention and washing the hands','Rinsing the mouth and nose','Washing the face three times','Washing the arms to the elbows','Wiping the head and ears','Washing the feet to the ankles'],
+  steps:['Make wudu and face the qibla','Opening takbir: "Allahu akbar"','Recite al-Fatiha and a short surah','Bow: "Subhana rabbi al-azeem"','Rise: "Sami Allahu liman hamidah"','Prostrate twice: "Subhana rabbi al-ala"','Tashahhud then the closing salam'],
+  byAge:[{a:'4–6',p:'Watches, copies and hears the call to prayer. Never forced. Let them "help" on the prayer mat.'},{a:'7–9',p:'Starts praying with you, even one unit. Reward effort with words and attention, not money every time.'},{a:'10+',p:'Responsible for the five prayers, with a clear written agreement. Never let a disagreement reach hitting.'}],
+  adhkarT:'Easy daily remembrances for children',
+  adhkar:['"Bismillah" before eating, "alhamdulillah" after','"Bismillah" when entering the home','"A'udhu bi kalimatillah" before sleep','"Allahumma inni as'aluka al-afiyah" when leaving','The short morning and evening remembrances with the adhan','"SubhanAllah, alhamdulillah, Allahu akbar" in free time'],
+  linkT:'The Nour Allah app', linkD:'Quran with tafsir, prayer times, qibla, remembrances and a zakat calculator, free.',
+  open:'Open the Nour Allah app ↗',
+  tips:['Example beats words: if they see you pray, they learn faster.','Keep prayer a time of love, not conflict.','Tie it to praise: "look how you prayed like the grown-ups".','Stories of the prophets build love before obligation.']}
+};
