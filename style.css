@@ -260,8 +260,10 @@ details.faq .ans{margin-top:9px;font-size:14.5px;color:#33413f}
   .nav-in{padding:6px 8px}
 }
 @media (max-width:420px){
-  .home-grid{grid-template-columns:1fr}
   .check-grid{grid-template-columns:1fr}
   .brand-sub{max-width:150px}
   .star-table{font-size:11.5px}
+}
+@media (max-width:360px){
+  .home-grid{grid-template-columns:1fr}
 }

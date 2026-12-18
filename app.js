@@ -58,6 +58,7 @@ var UI = {
     school_hours:'ساعات أيام الدراسة', weekend_hours:'ساعات الأجازة', wake:'وقت الاستيقاظ', age:'السن',
     hours:'ساعات', bedtime_at:'ينام الساعة', range:'المدى المناسب',
     week:['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],
+    weekShort:['س','ح','ن','ث','ر','خ','ج'],
     check_result:'النتيجة', sign:'توقيع', child_sign:'توقيع الطفل', parent_sign:'توقيع الوالد/الوالدة',
     date:'التاريخ', agree:'أوافق على الالتزام بالاتفاق',
     footer_note:'غرس GHARS — موقع مجاني لكل أب وأم. المحتوى تعليمي عام ولا يغني عن استشارة طبيب أو أخصائي نفسي.',
@@ -109,6 +110,7 @@ var UI = {
     school_hours:'School-day hours', weekend_hours:'Weekend hours', wake:'Wake-up time', age:'Age',
     hours:'hours', bedtime_at:'Bedtime', range:'Suitable range',
     week:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],
+    weekShort:['Sa','Su','Mo','Tu','We','Th','Fr'],
     check_result:'Result', sign:'Signature', child_sign:'Child signature', parent_sign:'Parent signature',
     date:'Date', agree:'I agree to keep this agreement',
     footer_note:'Ghars GHARS — a free site for every parent. Educational content only; it does not replace a doctor or psychologist.',
@@ -467,7 +469,7 @@ function bindChart(){
     st.chartName = ($('cName')||{}).value || '';
     var checked = Array.prototype.slice.call(document.querySelectorAll('.cTask')).filter(function(c){return c.checked;}).map(function(c){return c.value;});
     st.chartTasks = checked.length ? checked : TASKS[state.lang].chores.slice(0,4);
-    var week = L().week;
+    var week = L().weekShort;
     var head = '<tr><th style="text-align:start">'+esc(L().choose_tasks)+'</th>' + week.map(function(d){return '<th>'+esc(d)+'</th>';}).join('') + '</tr>';
     var rows = st.chartTasks.map(function(t){
       return '<tr><td class="task">'+esc(t)+'</td>' + week.map(function(){return '<td>☆</td>';}).join('') + '</tr>';
