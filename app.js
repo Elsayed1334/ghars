@@ -16,7 +16,7 @@ var UI = {
     nav_home:'الرئيسية', nav_ages:'مراحل العمر', nav_problems:'حلول المشاكل', nav_tools:'أدوات',
     nav_articles:'مقالات', nav_faq:'أسئلة شائعة', nav_support:'دعم الموقع',
     tagline:'نزرع المعرفة وننمي القيم ونصنع المستقبل',
-    hero_t:'تربية الأطفال… خطوة بخطوة',
+    hero_t:'تربية الأطفال خطوة بخطوة',
     hero_s:'كل اللي محتاجه الأب والأم: مراحل نمو الطفل، وحلول عملية لأكتر من ٣٠ مشكلة (العناد، النوم، الشاشات، الدراسة، المراهقة)، وأدوات تطبعها وتستخدمها في البيت.',
     hero_b1:'ابحث عن مشكلة', hero_b2:'ابدأ بمرحلة العمر', hero_b3:'شوف الأدوات',
     search_ph:'اكتب مشكلة… مثال: العناد، النوم، الشاشات',
@@ -62,7 +62,23 @@ var UI = {
     check_result:'النتيجة', sign:'توقيع', child_sign:'توقيع الطفل', parent_sign:'توقيع الوالد/الوالدة',
     date:'التاريخ', agree:'أوافق على الالتزام بالاتفاق',
     footer_note:'غرس GHARS — موقع مجاني لكل أب وأم. المحتوى تعليمي عام ولا يغني عن استشارة طبيب أو أخصائي نفسي.',
-    yes:'أيوه', no:'لأ', min:'دقيقة', read:'دقايق قراءة'
+    yes:'أيوه', no:'لأ', min:'دقيقة', read:'دقايق قراءة',
+    nav_plan:'خطتي', plan_t:'خطة أسبوع مخصصة', plan_d:'ادخل سن الطفل واختار المشكلة، وهيطلع لك خطة ٧ أيام بحلول وأنشطة، جاهزة للطباعة.',
+    plan_age:'سن الطفل', plan_prob:'المشكلة', plan_build:'اعمل الخطة', plan_week:'خطة الأسبوع',
+    day:'يوم', plan_print:'🖨️ طباعة الخطة', plan_empty:'اختار السن والمشكلة واضغط «اعمل الخطة».',
+    ask_t:'اكتب مشكلتك', ask_d:'احكي الحالة بكلماتك، وهنطلع لك أقرب خطة من المكتبة مع أسئلة تساعدك توصف أدق.',
+    ask_ph:'مثال: ابني ٤ سنين بيصرخ ويرمي نفسه على الأرض كل ما أقول لأ…', ask_btn:'شوف الحل',
+    ask_best:'أقرب حل من المكتبة', ask_more:'حلول قريبة', ask_none:'مفيش تطابق واضح. جرّب كلمات أبسط أو اختار من قسم حلول المشاكل.',
+    ask_qs:'أسئلة تساعدك توصف الحالة', test_t:'اختبارات التقييم', test_d:'اختبارات قصيرة بنتيجة فورية. النتيجة إرشادية ومش تشخيص طبي.',
+    test_start:'ابدأ الاختبار', test_result:'النتيجة', test_again:'أعد الاختبار', test_score:'الدرجة',
+    opt0:'نادرًا', opt1:'أحيانًا', opt2:'غالبًا',
+    acts_t:'أنشطة ووسائل تعليمية', acts_d:'بطاقات ووسائل تطبعها وتقصها وتستخدمها في البيت. كلها مجانية وقابلة للطباعة.',
+    act_print:'🖨️ طباعة', act_cut:'اقطع على الخطوط',
+    stories_t:'قصص تربوية للأطفال', stories_d:'قصص مصورة بصوت من موقع «مملكة الحواديت»، كل قصة بتربّي قيمة.',
+    stories_open:'افتح مكتبة الحواديت', stories_moral:'القيمة',
+    habit_t:'مسار ٢١ يوم', habit_d:'اختار عادة واحدة وحدد ٢١ يوم عليها. علامة كل يوم، والتقدم محفوظ على جهازك.',
+    habit_pick:'اختار العادة', habit_done:'تم', habit_progress:'التقدم', habit_reset:'ابدأ من جديد',
+    more_t:'المزيد', more_d:'اختبارات، خطة أسبوع، مسار ٢١ يوم، أنشطة، وقصص.'
   },
   en: {
     nav_home:'Home', nav_ages:'Ages & stages', nav_problems:'Problem solver', nav_tools:'Tools',
@@ -114,7 +130,23 @@ var UI = {
     check_result:'Result', sign:'Signature', child_sign:'Child signature', parent_sign:'Parent signature',
     date:'Date', agree:'I agree to keep this agreement',
     footer_note:'Ghars GHARS — a free site for every parent. Educational content only; it does not replace a doctor or psychologist.',
-    yes:'Yes', no:'No', min:'min', read:'min read'
+    yes:'Yes', no:'No', min:'min', read:'min read',
+    nav_plan:'My plan', plan_t:'Personal weekly plan', plan_d:'Enter your child\'s age and pick a problem to get a 7-day plan with actions and activities, ready to print.',
+    plan_age:'Child age', plan_prob:'Problem', plan_build:'Build the plan', plan_week:'Week plan',
+    day:'Day', plan_print:'🖨️ Print plan', plan_empty:'Pick an age and a problem, then press Build the plan.',
+    ask_t:'Describe your problem', ask_d:'Describe the situation in your own words; we find the closest plan in the library plus questions that help you describe it better.',
+    ask_ph:'Example: my 4-year-old screams and throws himself down whenever I say no…', ask_btn:'Find a solution',
+    ask_best:'Closest plan in the library', ask_more:'Related plans', ask_none:'No clear match. Try simpler words or pick from the problem solver.',
+    ask_qs:'Questions that help you describe it', test_t:'Assessment tests', test_d:'Short tests with instant results. Guidance only, not a medical diagnosis.',
+    test_start:'Start the test', test_result:'Result', test_again:'Retake', test_score:'Score',
+    opt0:'Rarely', opt1:'Sometimes', opt2:'Often',
+    acts_t:'Activities and printables', acts_d:'Cards and sheets to print, cut and use at home. All free and printable.',
+    act_print:'🖨️ Print', act_cut:'Cut along the lines',
+    stories_t:'Parenting stories for children', stories_d:'Illustrated, voiced stories from Mamlakat al-Hawadit, each one teaching a value.',
+    stories_open:'Open the stories library', stories_moral:'Value',
+    habit_t:'21-day track', habit_d:'Pick one habit and commit for 21 days. One tick a day, progress saved on your device.',
+    habit_pick:'Pick the habit', habit_done:'done', habit_progress:'Progress', habit_reset:'Start over',
+    more_t:'More', more_d:'Tests, weekly plan, 21-day track, activities and stories.'
   }
 };
 
@@ -140,7 +172,7 @@ function parseHash(){
 }
 
 function setNav(view){
-  ['home','ages','problems','tools','articles','faq','support'].forEach(function(v){
+  ['home','ages','problems','tools','plan','articles','faq','support'].forEach(function(v){
     var a = $('nav'+v.charAt(0).toUpperCase()+v.slice(1));
     if(a) a.classList.toggle('active', v===view);
   });
@@ -169,8 +201,9 @@ function viewHome(){
   }).join('');
   return '<section class="view">'
     + '<div class="hero">'
-    +   '<h1>'+esc(L().hero_t)+'</h1><p>'+esc(L().hero_s)+'</p>'
-    +   '<div class="search-wrap" style="margin-bottom:14px"><input id="heroSearch" type="search" placeholder="'+esc(L().search_ph)+'" aria-label="'+esc(L().search_ph)+'"><span class="s-ic">🔍</span></div>'
+    +   '<div class="hero-inner"><img class="hero-logo" src="img/logo-hero.png" width="96" height="96" alt="غرس" loading="eager" decoding="async">'
+    +     '<div class="hero-txt"><h1>'+esc(L().hero_t)+'</h1><p>'+esc(L().hero_s)+'</p></div></div>'
+    +   '<div class="search-wrap"><input id="heroSearch" type="search" placeholder="'+esc(L().search_ph)+'" aria-label="'+esc(L().search_ph)+'"><span class="s-ic">🔍</span></div>'
     +   '<div class="hero-cta"><a class="btn light" href="#/problems">'+esc(L().hero_b1)+'</a><a class="btn acc" href="#/ages">'+esc(L().hero_b2)+'</a></div>'
     + '</div>'
     + '<div class="home-grid">'
@@ -178,6 +211,8 @@ function viewHome(){
     +   '<a class="home-tile" href="#/problems"><span class="ht-ic">🧩</span><span class="ht-t">'+esc(L().home_problems)+'</span><span class="ht-s">'+esc(L().home_problems_s)+'</span></a>'
     +   '<a class="home-tile" href="#/tools"><span class="ht-ic">🖨️</span><span class="ht-t">'+esc(L().home_tools)+'</span><span class="ht-s">'+esc(L().home_tools_s)+'</span></a>'
     +   '<a class="home-tile" href="#/articles"><span class="ht-ic">📖</span><span class="ht-t">'+esc(L().home_articles)+'</span><span class="ht-s">'+esc(L().home_articles_s)+'</span></a>'
+    +   '<a class="home-tile" href="#/plan"><span class="ht-ic">🗓️</span><span class="ht-t">'+esc(L().plan_t)+'</span><span class="ht-s">'+esc(L().plan_d)+'</span></a>'
+    +   '<a class="home-tile" href="#/tests"><span class="ht-ic">📊</span><span class="ht-t">'+esc(L().test_t)+'</span><span class="ht-s">'+esc(L().test_d)+'</span></a>'
     + '</div>'
     + '<div class="card" style="background:var(--acc-soft);border-color:#f2dfb4"><div class="card-row"><div class="card-emoji" style="background:#fff">💡</div><div class="card-body"><div class="t" style="color:#8a5a12">'+esc(L().tip_title)+'</div><div class="s" style="color:#6b4a12">'+esc(T(tip))+'</div></div></div></div>'
     + '<h2>'+esc(L().quick_title)+'</h2>' + qs
@@ -340,7 +375,15 @@ function viewTools(){
   return '<section class="view">'+'<h1>'+esc(L().nav_tools)+'</h1><p class="muted">'+esc(L().tools_intro)+'</p>'
     + TOOLS.map(function(t){
         return cardLink('#/tool/'+t.id, t.emoji, L()[t.key+'_t'], L()[t.key+'_d']);
-      }).join('') + '</section>';
+      }).join('')
+    + '<h2>'+esc(L().more_t)+'</h2>'
+    + cardLink('#/plan','🗓️', L().plan_t, L().plan_d)
+    + cardLink('#/ask','💬', L().ask_t, L().ask_d)
+    + cardLink('#/tests','📊', L().test_t, L().test_d)
+    + cardLink('#/habit','🔥', L().habit_t, L().habit_d)
+    + cardLink('#/activities','🖨️', L().acts_t, L().acts_d)
+    + cardLink('#/stories','📖', L().stories_t, L().stories_d)
+    + '</section>';
 }
 
 function toolShell(id, title, desc, body, extra){
@@ -605,6 +648,216 @@ function bindCheck(){
   build();
 }
 
+
+/* ---------- plan / ask / tests / activities / stories / habit ---------- */
+function ageStage(age){
+  age = Number(age)||0;
+  return D.ages.filter(function(a){ return age>=a.range[0] && age<=a.range[1]; })[0] || D.ages[0];
+}
+
+function viewPlan(){
+  var st = state.tool;
+  st.planAge = st.planAge || 4;
+  st.planProb = st.planProb || D.problems[0].id;
+  var opts = D.problems.map(function(p){
+    return '<option value="'+p.id+'" '+(st.planProb===p.id?'selected':'')+'>'+esc(T(p).t)+'</option>';
+  }).join('');
+  var body = '<div class="tool-form">'
+    + '<div class="field"><label>'+esc(L().plan_age)+'</label><input id="pAge" type="number" min="0" max="18" value="'+esc(st.planAge)+'"></div>'
+    + '<div class="field"><label>'+esc(L().plan_prob)+'</label><select id="pProb">'+opts+'</select></div>'
+    + '<button class="btn sm" id="pBuild">'+esc(L().plan_build)+'</button></div>'
+    + '<div id="planOut"></div>';
+  setTimeout(function(){
+    var age=$('pAge'), prob=$('pProb'), b=$('pBuild');
+    function build(){
+      st.planAge = age.value; st.planProb = prob.value;
+      var p = D.problems.filter(function(x){return x.id===st.planProb;})[0] || D.problems[0];
+      var stage = ageStage(st.planAge);
+      var x = T(p), sx = T(stage);
+      var week = L().week;
+      var cards = '';
+      for(var i=0;i<7;i++){
+        var step = x.plan[i % x.plan.length];
+        var act = sx.play[i % sx.play.length];
+        var tip = T(D.tips[(i*3) % D.tips.length]);
+        cards += '<div class="card" style="margin-bottom:10px"><h3>'+esc(week[i])+'</h3>'
+          + '<p style="margin:6px 0"><strong>'+esc(L().plan)+':</strong> '+esc(step)+'</p>'
+          + '<p style="margin:6px 0"><strong>'+esc(L().play)+':</strong> '+esc(act)+'</p>'
+          + '<p style="margin:6px 0;color:var(--muted);font-size:13.5px">💡 '+esc(tip)+'</p></div>';
+      }
+      var html = '<div class="preview"><h3>'+esc(L().plan_week + ' — ' + x.t)+'</h3>'
+        + '<p class="muted small">'+esc(state.lang==='ar'?stage.ageAr:stage.ageEn)+' · '+esc(sx.title)+'</p>'
+        + cards + '</div>';
+      $('planOut').innerHTML = html + '<button class="btn" id="planPrint">'+esc(L().plan_print)+'</button>';
+      $('planPrint').onclick = function(){
+        printBlock('<div class="card"><h2>'+esc('غرس — ' + L().plan_week)+'</h2><p>'+esc(x.t)+' — '+esc(state.lang==='ar'?stage.ageAr:stage.ageEn)+'</p>'+cards+'</div>');
+      };
+    }
+    if(age&&prob) { age.onchange=build; prob.onchange=build; }
+    if(b) b.onclick = build;
+    build();
+  },0);
+  return '<section class="view">'+head(L().plan_t,'#/tools')+'<p class="muted">'+esc(L().plan_d)+'</p>'+body+'</section>';
+}
+
+var ASK_QS = {
+  ar:['من إمتى المشكلة؟ وهل بتحصل كل يوم ولا في مواقف معينة؟','إيه اللي بيحصل قبلها بالظبط؟ (جوع، تعب، انتقال من نشاط، حد معين)','إيه اللي بيوقفها أو بيخففها؟','إيه اللي جربته قبل كده ونجح أو فشل؟','هل نفس المشكلة بتحصل في المدرسة أو مع ناس تانية؟','السن بالظبط، وهل في تغيير كبير حصل في البيت؟'],
+  en:['How long has this been going on, and is it daily or in specific situations?','What happens right before it? (hunger, tiredness, a transition, a particular person)','What stops it or makes it milder?','What have you tried, and what worked or failed?','Does the same happen at school or with other people?','The exact age, and has anything big changed at home?']
+};
+
+function viewAsk(){
+  var st = state.tool;
+  st.askText = st.askText || '';
+  var body = '<div class="tool-form">'
+    + '<div class="field"><label>'+esc(L().ask_d)+'</label><textarea id="askText" rows="4" placeholder="'+esc(L().ask_ph)+'">'+esc(st.askText)+'</textarea></div>'
+    + '<button class="btn sm" id="askBtn">'+esc(L().ask_btn)+'</button></div><div id="askOut"></div>';
+  setTimeout(function(){
+    var ta=$('askText'), b=$('askBtn');
+    function run(){
+      st.askText = ta.value;
+      var words = ta.value.toLowerCase().split(/[\s،,.!?؛:()]+/).filter(function(w){return w.length>2;});
+      var scored = D.problems.map(function(p){
+        var hay = (p.ar.t+' '+p.ar.s+' '+p.ar.plan.join(' ')+' '+p.en.t+' '+p.en.s+' '+p.en.plan.join(' ')+' '+p.ar.why.join(' ')+' '+p.en.why.join(' ')).toLowerCase();
+        var score = 0;
+        words.forEach(function(w){ if(hay.indexOf(w)>=0) score++; });
+        return {p:p, s:score};
+      }).sort(function(a,b){return b.s-a.s;});
+      var top = scored[0], next = scored.slice(1,4).filter(function(x){return x.s>0;});
+      var out = '';
+      if(top && top.s>0){
+        var p = top.p, x = T(p);
+        out += '<h3>'+esc(L().ask_best)+'</h3>' + cardLink('#/problem/'+p.id, p.emoji, x.t, x.s);
+        out += '<div class="card"><div class="avoid"><div class="lbl">'+esc(L().why)+'</div>'+bullets(x.why)+'</div>'
+             + '<div class="say"><div class="lbl">'+esc(L().plan)+'</div>'+steps(x.plan)+'</div></div>';
+      } else {
+        out += '<div class="note">'+esc(L().ask_none)+'</div>';
+      }
+      if(next.length){
+        out += '<h3>'+esc(L().ask_more)+'</h3>' + next.map(function(n){ return cardLink('#/problem/'+n.p.id, n.p.emoji, T(n.p).t, T(n.p).s); }).join('');
+      }
+      out += '<div class="card"><h3>'+esc(L().ask_qs)+'</h3>'+bullets(ASK_QS[state.lang])+'</div>';
+      $('askOut').innerHTML = out;
+    }
+    if(b) b.onclick = run;
+    if(st.askText) run();
+  },0);
+  return '<section class="view">'+head(L().ask_t,'#/tools')+'<p class="muted">'+esc(L().ask_d)+'</p>'+body+'</section>';
+}
+
+function viewTests(){
+  return '<section class="view">'+head(L().test_t,'#/tools')+'<p class="muted">'+esc(L().test_d)+'</p>'
+    + D.tests.map(function(t){ return cardLink('#/test/'+t.id, t.emoji, T(t).t, T(t).d); }).join('')
+    + '</section>';
+}
+
+function viewTest(id){
+  var t = D.tests.filter(function(x){return x.id===id;})[0];
+  if(!t) return viewTests();
+  var x = T(t);
+  var body = '<div class="tool-form">' + x.questions.map(function(q,i){
+      return '<div class="field"><label>'+esc(q)+'</label><div class="chips" style="padding-bottom:0">'
+        + '<button class="chip tOpt" data-i="'+i+'" data-v="0">'+esc(L().opt0)+'</button>'
+        + '<button class="chip tOpt" data-i="'+i+'" data-v="1">'+esc(L().opt1)+'</button>'
+        + '<button class="chip tOpt" data-i="'+i+'" data-v="2">'+esc(L().opt2)+'</button>'
+        + '</div></div>';
+    }).join('') + '<button class="btn" id="tCalc">'+esc(L().test_result)+'</button></div><div id="tOut"></div>';
+  setTimeout(function(){
+    var ans = {};
+    document.querySelectorAll('.tOpt').forEach(function(b){
+      b.onclick = function(){
+        var i=b.getAttribute('data-i');
+        ans[i] = Number(b.getAttribute('data-v'));
+        document.querySelectorAll('.tOpt[data-i="'+i+'"]').forEach(function(o){ o.classList.remove('on'); });
+        b.classList.add('on');
+      };
+    });
+    var c=$('tCalc');
+    if(c) c.onclick = function(){
+      var score = 0, answered = 0;
+      Object.keys(ans).forEach(function(k){ score += ans[k]; answered++; });
+      if(answered < x.questions.length){ toast(state.lang==='ar'?'جاوب على كل الأسئلة':'Answer every question'); return; }
+      var band = x.bands.filter(function(b){ return score>=b.min && score<=b.max; })[0] || x.bands[x.bands.length-1];
+      $('tOut').innerHTML = '<div class="preview"><h3>'+esc(L().test_result)+'</h3>'
+        + '<div class="big-num">'+num(score)+' / '+num(x.questions.length*2)+'</div>'
+        + '<p>'+esc(state.lang==='ar'?band.ar:band.en)+'</p></div>'
+        + '<button class="btn ghost" onclick="location.reload()">'+esc(L().test_again)+'</button>';
+      window.scrollTo(0, document.body.scrollHeight);
+    };
+  },0);
+  return '<section class="view">'+head(x.t,'#/tests')+'<p class="muted">'+esc(x.d)+'</p>'+body+'</section>';
+}
+
+function viewActivities(){
+  return '<section class="view">'+head(L().acts_t,'#/tools')+'<p class="muted">'+esc(L().acts_d)+'</p>'
+    + D.activities.map(function(a){ return cardLink('#/activity/'+a.id, a.emoji, T(a).t, T(a).d); }).join('')
+    + '</section>';
+}
+
+function viewActivity(id){
+  var a = D.activities.filter(function(x){return x.id===id;})[0];
+  if(!a) return viewActivities();
+  var x = T(a);
+  var cards = x.cards.map(function(c){ return '<div class="card" style="margin:0;text-align:center;padding:14px 8px;font-size:14px;line-height:1.6">'+esc(c)+'</div>'; }).join('');
+  var grid = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0">'+cards+'</div>';
+  var body = '<div class="preview"><p>'+esc(x.intro)+'</p>'+grid+'<p class="muted small">✂️ '+esc(L().act_cut)+'</p></div>'
+    + '<button class="btn" id="actPrint">'+esc(L().act_print)+'</button>';
+  setTimeout(function(){
+    var b=$('actPrint');
+    if(b) b.onclick = function(){ printBlock('<div class="card"><h2>'+esc('غرس — '+x.t)+'</h2><p>'+esc(x.intro)+'</p>'+grid+'</div>'); };
+  },0);
+  return '<section class="view">'+head(x.t,'#/activities')+'<p class="muted">'+esc(x.d)+'</p>'+body+'</section>';
+}
+
+function viewStories(){
+  var url='https://elsayed1334.github.io/mamlakat-alhawadit/';
+  return '<section class="view">'+head(L().stories_t,'#/tools')+'<p class="muted">'+esc(L().stories_d)+'</p>'
+    + '<div class="card"><h3>'+esc(L().stories_open)+'</h3><p class="muted small">'+esc(state.lang==='ar'?'مملكة الحواديت — قصص مصورة بالعربي مع قراءة صوتية.':'Mamlakat al-Hawadit — illustrated Arabic stories with voice narration.')+'</p>'
+    + '<a class="btn" href="'+url+'" target="_blank" rel="noopener">'+esc(L().stories_open)+' ↗</a></div>'
+    + D.stories.map(function(s){ return '<div class="card"><div class="card-row"><div class="card-emoji">📖</div><div class="card-body"><div class="s">'+esc(T(s))+'</div></div></div></div>'; }).join('')
+    + '</section>';
+}
+
+function viewHabit(){
+  var st = state.tool;
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('ghars_habit')||'{}'); }catch(e){ saved = {}; }
+  st.habitId = saved.id || 'sleep';
+  var done = saved.days || [];
+  var h = D.habits.filter(function(x){return x.id===st.habitId;})[0] || D.habits[0];
+  function grid(){
+    var cells='';
+    for(var i=0;i<21;i++){
+      var on = done.indexOf(i)>=0;
+      cells += '<button class="chip hCell '+(on?'on':'')+'" data-i="'+i+'" style="min-width:44px;height:44px;padding:0">'+(on?'✓':num(i+1))+'</button>';
+    }
+    return '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">'+cells+'</div>';
+  }
+  var body = '<div class="tool-form"><div class="field"><label>'+esc(L().habit_pick)+'</label><select id="hSel">'
+    + D.habits.map(function(x){ return '<option value="'+x.id+'" '+(x.id===st.habitId?'selected':'')+'>'+x.emoji+' '+esc(state.lang==='ar'?x.ar:x.en)+'</option>'; }).join('')
+    + '</select></div></div>'
+    + '<div class="preview"><h3>'+esc(L().habit_progress)+'</h3><div class="big-num" id="hProg">'+num(done.length)+' / '+num(21)+'</div>'+grid()+'</div>'
+    + '<button class="btn ghost" id="hReset">'+esc(L().habit_reset)+'</button>';
+  setTimeout(function(){
+    var sel=$('hSel');
+    if(sel) sel.onchange = function(){ done=[]; st.habitId=sel.value; save(); render(); };
+    function save(){ localStorage.setItem('ghars_habit', JSON.stringify({id:st.habitId, days:done})); }
+    document.querySelectorAll('.hCell').forEach(function(b){
+      b.onclick = function(){
+        var i = Number(b.getAttribute('data-i'));
+        var k = done.indexOf(i);
+        if(k>=0) done.splice(k,1); else done.push(i);
+        save();
+        var pr=$('hProg'); if(pr) pr.textContent = num(done.length)+' / '+num(21);
+        b.classList.toggle('on');
+        b.textContent = done.indexOf(i)>=0 ? '✓' : num(i+1);
+      };
+    });
+    var r=$('hReset');
+    if(r) r.onclick = function(){ done=[]; save(); render(); };
+  },0);
+  return '<section class="view">'+head(L().habit_t,'#/tools')+'<p class="muted">'+esc(L().habit_d)+'</p>'+body+'</section>';
+}
+
 /* ---------- router ---------- */
 function render(){
   var r = parseHash();
@@ -621,10 +874,18 @@ function render(){
     case 'article': html = viewArticle(r.id); break;
     case 'faq': html = viewFaq(); break;
     case 'support': html = viewSupport(); break;
+    case 'plan': html = viewPlan(); break;
+    case 'ask': html = viewAsk(); break;
+    case 'tests': html = viewTests(); break;
+    case 'test': html = viewTest(r.id); break;
+    case 'activities': html = viewActivities(); break;
+    case 'activity': html = viewActivity(r.id); break;
+    case 'stories': html = viewStories(); break;
+    case 'habit': html = viewHabit(); break;
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':r.view==='tool'?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');
@@ -652,7 +913,7 @@ function applyLang(){
   document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr';
   $('langBtn').textContent = l==='ar' ? 'EN' : 'AR';
   $('brandSub').textContent = state.lang==='ar' ? 'دليل تربية الأطفال' : 'A parent\'s guide';
-  ['home','ages','problems','tools','articles','faq','support'].forEach(function(v){
+  ['home','ages','problems','tools','plan','articles','faq','support'].forEach(function(v){
     var a = $('nav'+v.charAt(0).toUpperCase()+v.slice(1));
     if(a) a.textContent = L()['nav_'+v];
   });

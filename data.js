@@ -939,3 +939,106 @@ DATA.faq = [
  {ar:{q:'أقدر أشارك المحتوى مع مدرسة أو مجموعة؟', a:'أيوه، شارك اللينك بحرية. المحتوى للاستخدام الشخصي والتعليمي، ويفضّل ذكر المصدر عند النقل.'},
   en:{q:'Can I share the content with a school or group?', a:'Yes, share the link freely. The content is for personal and educational use; please credit the source when reposting.'}}
 ];
+
+/* ===== خطة الأسبوع والمسار والاختبارات والأنشطة والقصص ===== */
+DATA.habits = [
+  {id:'sleep', emoji:'🌙', ar:'النوم في الوقت', en:'Sleeping on time'},
+  {id:'study', emoji:'📚', ar:'المذاكرة يوميًا', en:'Daily study'},
+  {id:'screens', emoji:'📱', ar:'تقليل الشاشات', en:'Less screen time'},
+  {id:'food', emoji:'🥗', ar:'أكل صحي', en:'Healthy eating'},
+  {id:'calm', emoji:'🧘', ar:'الكلام بهدوء', en:'Talking calmly'},
+  {id:'help', emoji:'🏠', ar:'مساعدة في البيت', en:'Helping at home'}
+];
+
+DATA.tests = [
+{
+ id:'behaviour', emoji:'🧩',
+ ar:{t:'تقييم السلوك العام', d:'١٢ سؤالًا تعطيك صورة سريعة عن سلوك طفلك في آخر أسبوعين. النتيجة إرشادية ومش تشخيص.',
+ questions:['بيصرخ أو يغضب بسرعة على أقل حاجة','بيرفض الأوامر البسيطة بشكل يومي','بيضرب أو يأذي أخواته أو أصدقاءه','بيكذب أو يخفي الحقائق','بيكسر أو يخرّب حاجات بشكل متعمد','صعب عليه يستنى دوره أو يصبر','بيتجاهل الكلام لحد ما الصوت يعلى','بيقفل على الشاشة ويغضب لما تطلب منه يقفل','بيعيط قبل المدرسة أو قبل النوم','بينسحب من اللعب مع الأطفال','بيرفض الأكل أو يعمل مشكلة على الطربيزة','بيحتاج تشجيع كبير عشان يجرب حاجة جديدة'],
+ bands:[{min:0,max:6,ar:'السلوك في المدى الطبيعي. كمّل الروتين والمدح المحدد.',en:'Behaviour is within the normal range. Keep the routine and specific praise.'},{min:7,max:14,ar:'في علامات تحتاج خطة واضحة. ابدأ بأسوأ ٣ سلوكيات فقط، وطبّق خطة صفحة المشكلة المناسبة أسبوعين.',en:'There are signs that need a clear plan. Start with the worst three behaviours only and apply the matching problem plan for two weeks.'},{min:15,max:24,ar:'الضغط عالي ومحتاج تدخل منظم. ابدأ بأداة «سجل السلوك» أسبوع، ولو استمر بعد ٤ أسابيع استشر مختصًا.',en:'Pressure is high and needs structured help. Start with the weekly behaviour log, and if it continues after four weeks see a professional.'}]},
+ en:{t:'General behaviour check', d:'12 questions giving a quick picture of your child over the last two weeks. The result is guidance, not a diagnosis.',
+ questions:['Shouts or gets angry at the smallest thing','Refuses simple instructions daily','Hits or hurts siblings or friends','Lies or hides the truth','Breaks things on purpose','Finds it hard to wait their turn or be patient','Ignores you until your voice rises','Stays on screens and gets angry when asked to stop','Cries before school or before bed','Withdraws from playing with other children','Refuses food or creates trouble at the table','Needs a lot of encouragement to try something new'],
+ bands:[{min:0,max:6,ar:'السلوك في المدى الطبيعي. كمّل الروتين والمدح المحدد.',en:'Behaviour is within the normal range. Keep the routine and specific praise.'},{min:7,max:14,ar:'في علامات تحتاج خطة واضحة. ابدأ بأسوأ ٣ سلوكيات فقط، وطبّق خطة صفحة المشكلة المناسبة أسبوعين.',en:'There are signs that need a clear plan. Start with the worst three behaviours only and apply the matching problem plan for two weeks.'},{min:15,max:24,ar:'الضغط عالي ومحتاج تدخل منظم. ابدأ بأداة «سجل السلوك» أسبوع، ولو استمر بعد ٤ أسابيع استشر مختصًا.',en:'Pressure is high and needs structured help. Start with the weekly behaviour log, and if it continues after four weeks see a professional.'}]}
+},
+{
+ id:'screens', emoji:'📱',
+ ar:{t:'تقييم وقت الشاشات', d:'٨ أسئلة عن علاقة طفلك بالشاشات. النتيجة تقول لك هل تحتاج عقد شاشات مكتوب.',
+ questions:['بيستخدم الشاشة أكتر من ساعتين في يوم المدرسة','بيطلب الموبايل أول حاجة الصبح','بيغضب أو يعيط لما تقفل الشاشة','بيخبي وقت استخدامه أو بيكذب فيه','بيستخدم الشاشة قبل النوم','بيقصر في الواجب أو المدرسة بسببها','مش بيلاقي حاجة يعملها غير الشاشة','بيقلق أو يتوتر لو الموبايل مش معاه'],
+ bands:[{min:0,max:4,ar:'الوضع تحت السيطرة. حافظ على الأوقات الممنوعة (قبل النوم والأكل).',en:'Things are under control. Keep the off-limits times (before bed, meals).'},{min:5,max:9,ar:'محتاج اتفاق مكتوب وبدائل. ابدأ بأداة «عقد الشاشات» ومؤقت مسموع.',en:'You need a written agreement and alternatives. Start with the screen contract tool and a visible timer.'},{min:10,max:16,ar:'الاستخدام بيتحكم في اليوم. طبّق العقد + بديل رياضي/اجتماعي، ولو الغضب شديد استشر مختصًا.',en:'Use is running the day. Apply the contract plus a sport or social alternative, and if anger is severe see a professional.'}]},
+ en:{t:'Screen-time check', d:'Eight questions about your child\'s relationship with screens. The result tells you whether you need a written screen contract.',
+ questions:['Uses screens more than two hours on a school day','Asks for the phone first thing in the morning','Gets angry or cries when the screen goes off','Hides or lies about usage time','Uses screens before bed','Falls behind on homework or school because of it','Finds nothing else to do but screens','Gets anxious when the phone is not with them'],
+ bands:[{min:0,max:4,ar:'الوضع تحت السيطرة. حافظ على الأوقات الممنوعة (قبل النوم والأكل).',en:'Things are under control. Keep the off-limits times (before bed, meals).'},{min:5,max:9,ar:'محتاج اتفاق مكتوب وبدائل. ابدأ بأداة «عقد الشاشات» ومؤقت مسموع.',en:'You need a written agreement and alternatives. Start with the screen contract tool and a visible timer.'},{min:10,max:16,ar:'الاستخدام بيتحكم في اليوم. طبّق العقد + بديل رياضي/اجتماعي، ولو الغضب شديد استشر مختصًا.',en:'Use is running the day. Apply the contract plus a sport or social alternative, and if anger is severe see a professional.'}]}
+},
+{
+ id:'sleep', emoji:'🌙',
+ ar:{t:'تقييم النوم', d:'٨ أسئلة عن نوم طفلك. النتيجة تساعدك تبدأ من أهم خطوة.',
+ questions:['بياخد أكتر من ٣٠ دقيقة عشان ينام','بيصحى بالليل أكتر من مرة','بيجي على سريركم كل ليلة','بيصحى متعب ومزاجه سيء','نومه أقل من الساعات الموصى بها لسنه','بيستخدم شاشة قبل النوم','بينام في وقت مختلف كل يوم','بيشخر أو بيتنفس من بقه أثناء النوم'],
+ bands:[{min:0,max:3,ar:'نومه كويس. حافظ على نفس الروتين والوقت.',en:'Sleep is fine. Keep the same routine and time.'},{min:4,max:8,ar:'في مشكلة نوم واضحة. ابدأ بـ«مولّد الروتين» + وقت نوم ثابت + إيقاف الشاشة قبل النوم بساعة.',en:'There is a clear sleep problem. Start with the routine builder, a fixed bedtime, and no screens an hour before bed.'},{min:9,max:16,ar:'مشكلة نوم مؤثرة. طبّق الروتين أسبوعين، ولو الشخير أو التنفس من الفم موجود راجع طبيب أطفال.',en:'A significant sleep problem. Apply the routine for two weeks, and if snoring or mouth breathing is present see a paediatrician.'}]},
+ en:{t:'Sleep check', d:'Eight questions about your child\'s sleep. The result helps you start with the most important step.',
+ questions:['Takes more than 30 minutes to fall asleep','Wakes more than once at night','Ends up in your bed every night','Wakes up tired and in a bad mood','Sleeps less than the recommended hours for their age','Uses screens before bed','Falls asleep at a different time every day','Snores or breathes through the mouth during sleep'],
+ bands:[{min:0,max:3,ar:'نومه كويس. حافظ على نفس الروتين والوقت.',en:'Sleep is fine. Keep the same routine and time.'},{min:4,max:8,ar:'في مشكلة نوم واضحة. ابدأ بـ«مولّد الروتين» + وقت نوم ثابت + إيقاف الشاشة قبل النوم بساعة.',en:'There is a clear sleep problem. Start with the routine builder, a fixed bedtime, and no screens an hour before bed.'},{min:9,max:16,ar:'مشكلة نوم مؤثرة. طبّق الروتين أسبوعين، ولو الشخير أو التنفس من الفم موجود راجع طبيب أطفال.',en:'A significant sleep problem. Apply the routine for two weeks, and if snoring or mouth breathing is present see a paediatrician.'}]}
+}
+];
+
+DATA.activities = [
+{id:'feelings', emoji:'😊',
+ ar:{t:'بطاقات المشاعر', d:'١٢ بطاقة مشاعر بالوجوه. اطبعها، قصّها، واسأل طفلك «إنت حاسس إيه دلوقتي؟» كل يوم.',
+ intro:'الطفل اللي بيعرف يسمّي مشاعره بيقل غضبه. اطبع البطاقات واستخدموها كل يوم قبل النوم أو بعد المدرسة.',
+ cards:['😀 فرحان','😢 زعلان','😡 غضبان','😨 خايف','😴 تعبان','🤢 مش مرتاح','😳 متكسف','🤗 محتاج حضن','😤 متضايق','🥰 بحبك','😔 وحيد','🤩 متحمس']},
+ en:{t:'Feelings cards', d:'12 feeling cards with faces. Print, cut, and ask your child "how do you feel now?" every day.',
+ intro:'A child who can name feelings has fewer meltdowns. Print the cards and use them daily before bed or after school.',
+ cards:['😀 Happy','😢 Sad','😡 Angry','😨 Scared','😴 Tired','🤢 Uncomfortable','😳 Embarrassed','🤗 Need a hug','😤 Annoyed','🥰 I love you','😔 Lonely','🤩 Excited']}},
+{id:'routine-cards', emoji:'🖼️',
+ ar:{t:'بطاقات الروتين المصورة', d:'بطاقات لكل خطوة في الصباح وقبل النوم. علّقها بالترتيب عشان الطفل يتبعها لوحده.',
+ intro:'الطفل اللي بيشوف الخطوة الجاية بيقاوم أقل. اطبع، قص، وعلّق بالترتيب على الحائط أو باب الأوضة.',
+ cards:['⏰ أصحى','🚿 أغسل وشي','🪥 أفرّش سناني','👕 ألبس','🥣 أفطر','🎒 أجهّز الشنطة','🚪 أخرج','🍽️ أتعشى','🛁 أستحم','📖 حدوتة','🌙 أنام']},
+ en:{t:'Picture routine cards', d:'A card for each step of the morning and bedtime. Hang them in order so the child follows alone.',
+ intro:'A child who sees the next step resists less. Print, cut, and hang them in order on the wall or bedroom door.',
+ cards:['⏰ Wake up','🚿 Wash my face','🪥 Brush my teeth','👕 Get dressed','🥣 Breakfast','🎒 Pack my bag','🚪 Leave','🍽️ Dinner','🛁 Bath','📖 Story','🌙 Sleep']}},
+{id:'what-if', emoji:'🃏',
+ ar:{t:'لعبة «لو حصل… هعمل…»', d:'١٢ موقف تدريبي. اسحب بطاقة واسأل طفلك: هتعمل إيه؟ ده تدريب على القرار قبل ما يحصل.',
+ intro:'الطفل بيتصرف بالتدريب مش بالمحاضرة. العبوا ٣ بطاقات كل يوم قبل النوم.',
+ cards:['حد غريب كلمك في الشارع','توهت في السوق','حد ضربك في المدرسة','صاحبك طلب منك تكذب على ماما','حسيت إنك عايز تضرب أخوك','حد أخذ حاجتك بدون إذن','غلطت وكسرت حاجة','حد سخر من شكل','صاحبك بيقول ألفاظ وحشة','خفت من حاجة في أوضة لوحدك','مش فاهم الواجب','حسيت إنك مش عايز تروح المدرسة']},
+ en:{t:'"If this happens… I will…" game', d:'12 practice situations. Draw a card and ask your child what they would do: decision practice before it happens.',
+ intro:'Children act from practice, not lectures. Play three cards a night before bed.',
+ cards:['A stranger spoke to you in the street','You got lost in the market','Someone hit you at school','A friend asked you to lie to mum','You felt like hitting your brother','Someone took your things without asking','You made a mistake and broke something','Someone mocked how you look','A friend uses bad words','You got scared alone in a room','You do not understand the homework','You feel you do not want to go to school']}},
+{id:'praise', emoji:'💛',
+ ar:{t:'بطاقات المدح', d:'١٢ جملة مدح محددة. اطبعها وعلّقها في المطبخ كتذكير لنفسك.',
+ intro:'المدح المحدد بيبني ثقة حقيقية. اطبع البطاقات واقرأ واحدة كل صباح.',
+ cards:['شكرًا إنك ساعدت من غير ما أطلب','جربت تاني لحد ما نجحت','استنيت دورك بصبر','حكيت لي الحقيقة','رتبت حاجتك لوحدك','كلامك كان هادي وقت الغضب','اعتذرت، ده شجاعة','حاولت في حاجة صعبة','ساعدت أخوك','خلّصت اللي بدأته','سألت سؤال ذكي','اخترت صح']},
+ en:{t:'Praise cards', d:'12 specific praise sentences. Print and pin them in the kitchen as a reminder for yourself.',
+ intro:'Specific praise builds real confidence. Print the cards and read one each morning.',
+ cards:['Thank you for helping without being asked','You tried again until it worked','You waited your turn patiently','You told me the truth','You tidied your things yourself','Your voice was calm when you were angry','You apologised, that is courage','You tried something hard','You helped your brother','You finished what you started','You asked a clever question','You chose well']}},
+{id:'calm', emoji:'🌬️',
+ ar:{t:'عجلة الخيارات الهادية', d:'٦ خيارات يختار منها الطفل وقت الغضب بدل الصراخ. اطبعها وعلّقها في مكان واضح.',
+ intro:'وقت النوبة الدماغ مش قادر يفكر. العجلة بتديله اختيار جاهز: نفس عميق، مية، حضن، مكان هادي، ضغط المخدة، رسم.',
+ cards:['🌬️ نفس عميق ٥ مرات','💧 أشرب مية','🤗 حضن','🪑 أقعد في مكان هادي','🛏️ أضغط المخدة','✏️ أرسم اللي حاسس بيه']},
+ en:{t:'Calm choices wheel', d:'Six choices a child can pick in anger instead of shouting. Print and pin it somewhere visible.',
+ intro:'In a meltdown the thinking brain is offline. The wheel gives a ready choice: deep breaths, water, a hug, a quiet spot, squeezing a pillow, drawing.',
+ cards:['🌬️ Five deep breaths','💧 Drink water','🤗 A hug','🪑 Sit somewhere quiet','🛏️ Squeeze a pillow','✏️ Draw how I feel']}},
+{id:'dinner', emoji:'🍽️',
+ ar:{t:'بطاقات أسئلة العشاء', d:'٢٠ سؤالًا يفتح كلام العيلة على الطربيزة بدل الصمت والموبايل.',
+ intro:'أحسن الكلام بيطلع في الأكل. اطبع البطاقات وحطها في علبة على الطربيزة، وكل يوم واحد يسحب.',
+ cards:['إيه أحلى حاجة حصلت النهاردة؟','إيه أصعب حاجة؟','لو عندك قوة خارقة هتعمل إيه؟','مين صاحبك المفضل وليه؟','إيه الحاجة اللي نفسك تتعلمها؟','لو سافرت أي مكان، هتروح فين؟','إيه اللي بيخليك تضحك؟','إيه أحلى أكلة عندك؟','حاجة عملتها النهاردة وافتخرت بيها؟','لو بقيت مدرس، هتعلّم إيه؟','إيه الحاجة اللي بتخاف منها؟','مين الشخص اللي بتحبه أكتر في العيلة؟','إيه أحسن حاجة في مدرستك؟','لو عندك ١٠٠ ريال، هتعمل بيهم إيه؟','إيه الحاجة اللي نفسك تغيرها في البيت؟','مين بيساعدك لما تكون زعلان؟','إيه أحلى مكان بتحب تقعد فيه؟','إيه الحاجة اللي عايز تتعلمها مني؟','لو بقيت كبير، هتشتغل إيه؟','إيه اللي نفسك أعمل معاك أكتر؟']},
+ en:{t:'Dinner question cards', d:'20 questions that open family talk at the table instead of silence and phones.',
+ intro:'The best talk happens over food. Print the cards, put them in a box on the table, and draw one each day.',
+ cards:['What was the best part of today?','What was the hardest part?','If you had a superpower, what would you do?','Who is your best friend and why?','What do you want to learn?','If you could travel anywhere, where?','What makes you laugh?','What is your favourite food?','Something you did today you are proud of?','If you were a teacher, what would you teach?','What are you afraid of?','Who do you love most in the family?','What is the best thing about your school?','If you had 100 riyals, what would you do?','What would you change at home?','Who helps you when you are sad?','What is your favourite place to sit?','What do you want to learn from me?','What job would you like when you grow up?','What do you want us to do together more?']}},
+{id:'sibling-deal', emoji:'🤝',
+ ar:{t:'اتفاق الأخوات', d:'ورقة اتفاق بين الأخوات: ٥ قواعد + توقيعات. بتحوّل الخناق لمشروع مشترك.',
+ intro:'اكتبوا القواعد سوا، وكل واحد يوقّع. علّقوها في أوضتهم.',
+ cards:['بنطلب الإذن قبل ما ناخد حاجة مش بتاعتنا','بنحل الخلاف بالكلام مش بالإيد','بنشارك في الألعاب بالتناوب','بنقول «تعبان/مش مرتاح» بدل ما نزعق','بنعتذر لما نغلط ونسامح بسرعة']},
+ en:{t:'Siblings agreement', d:'A written deal between siblings: five rules plus signatures. It turns fighting into a shared project.',
+ intro:'Write the rules together and each child signs. Pin it in their room.',
+ cards:['We ask before taking something that is not ours','We settle fights with words, not hands','We take turns in games','We say "I am tired or upset" instead of shouting','We apologise when wrong and forgive quickly']}}
+];
+
+DATA.stories = [
+ {ar:'حدوتة «الولد اللي اتعلم يقول لأ» — عن الرفض بأدب وحدود الشخصية.', en:'"The boy who learned to say no" — about polite refusal and personal limits.'},
+ {ar:'حدوتة «الصندوق اللي فيه غضب» — عن التعبير عن الغضب بدون أذى.', en:'"The box full of anger" — expressing anger without hurting anyone.'},
+ {ar:'حدوتة «أختي الصغيرة» — عن الغيرة من المولود الجديد.', en:'"My little sister" — about jealousy of a new baby.'},
+ {ar:'حدوتة «أول يوم مدرسة» — عن الخوف من الجديد.', en:'"First day at school" — about fear of the new.'},
+ {ar:'حدوتة «الكلمة الطيبة» — عن أثر الكلام على الآخرين.', en:'"The kind word" — about how words affect others.'},
+ {ar:'حدوتة «الصدق أرحم» — عن الكذب والخوف من العقاب.', en:'"Honesty is kinder" — about lying and fear of punishment.'},
+ {ar:'حدوتة «النملة اللي مابتستسلمش» — عن المثابرة والثقة.', en:'"The ant that did not give up" — about persistence and confidence.'},
+ {ar:'حدوتة «وقت الشاشة» — عن اللعب الحقيقي والوقت المنظم.', en:'"Screen time" — about real play and organised time.'}
+];
