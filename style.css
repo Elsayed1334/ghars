@@ -522,3 +522,13 @@ html[data-theme="dark"] .result-box{background:#1b2a20}
 html[data-theme="dark"] .bank-row .v{color:#e9f0e6}
 html[data-theme="dark"] .muted,html[data-theme="dark"] .small{color:#a6b3a0}
 html[data-theme="dark"] .brand-sub{color:#bcd6b4}
+
+/* بطاقة نصيحة اليوم */
+.tipcard{background:linear-gradient(180deg,#fffdf6,#fdf5df);border-color:#f0dcb0}
+.tipcard .card-body .t{color:#8a5f12}
+.tipcard .card-body .s{color:#6b4a12}
+.tipcard .card-emoji{background:#fff;box-shadow:0 4px 10px rgba(242,170,25,.18), inset 0 1px 0 #fff}
+html[data-theme="dark"] .tipcard{background:linear-gradient(180deg,#2a2413,#221d10);border-color:#4a3d1c}
+html[data-theme="dark"] .tipcard .card-body .t{color:#f0c766}
+html[data-theme="dark"] .tipcard .card-body .s{color:#e8ddc0}
+html[data-theme="dark"] .tipcard .card-emoji{background:#3a3118;box-shadow:none}

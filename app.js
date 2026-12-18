@@ -214,7 +214,7 @@ function viewHome(){
     +   '<a class="home-tile" href="#/plan"><span class="ht-ic">🗓️</span><span class="ht-t">'+esc(L().plan_t)+'</span><span class="ht-s">'+esc(L().plan_d)+'</span></a>'
     +   '<a class="home-tile" href="#/tests"><span class="ht-ic">📊</span><span class="ht-t">'+esc(L().test_t)+'</span><span class="ht-s">'+esc(L().test_d)+'</span></a>'
     + '</div>'
-    + '<div class="card" style="background:var(--acc-soft);border-color:#f2dfb4"><div class="card-row"><div class="card-emoji" style="background:#fff">💡</div><div class="card-body"><div class="t" style="color:#8a5a12">'+esc(L().tip_title)+'</div><div class="s" style="color:#6b4a12">'+esc(T(tip))+'</div></div></div></div>'
+    + '<div class="card tipcard"><div class="card-row"><div class="card-emoji tip-ic">💡</div><div class="card-body"><div class="t">'+esc(L().tip_title)+'</div><div class="s">'+esc(T(tip))+'</div></div></div></div>'
     + '<h2>'+esc(L().quick_title)+'</h2>' + qs
     + '</section>';
 }
