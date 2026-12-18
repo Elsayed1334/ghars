@@ -105,33 +105,44 @@ export default {
       .map(m => ({ role: m.role, parts: [{ text: String(m.text).slice(0, MAX_CHARS) }] }));
     contents.push({ role: 'user', parts: [{ text }] });
 
-    const model = env.GEMINI_MODEL || 'gemini-2.0-flash';
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const primary = env.GEMINI_MODEL || 'gemini-3.8-flash';
+    const models = [primary, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
+      .filter((m, idx, arr) => m && arr.indexOf(m) === idx);
 
-    let res, data;
-    try {
-      res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.GEMINI_API_KEY
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: lang === 'en' ? SYSTEM_EN : SYSTEM_AR }] },
-          contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 700, topP: 0.9 },
-          safetySettings: [
-            { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
-            { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
-          ]
-        })
-      });
-      data = await res.json();
-    } catch (e) {
-      return json({ error: 'upstream_unreachable' }, 502, origin);
+    const payload = {
+      systemInstruction: { parts: [{ text: lang === 'en' ? SYSTEM_EN : SYSTEM_AR }] },
+      contents,
+      generationConfig: { temperature: 0.4, maxOutputTokens: 700, topP: 0.9 },
+      safetySettings: [
+        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' }
+      ]
+    };
+
+    let res = null, data = null;
+    for (const m of models) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+      try {
+        res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(9000)
+        });
+        data = await res.json();
+      } catch (e) {
+        res = null; data = null;
+        continue;
+      }
+      if (res.ok) break;
+      const st = res.status;
+      // لو الموديل مش متاح أو زحمة، جرّب اللي بعده
+      if (st !== 429 && st !== 500 && st !== 503) break;
     }
+
+    if (!res) return json({ error: 'upstream_unreachable' }, 502, origin);
 
     if (!res.ok) {
       const msg = (data && data.error && data.error.message) || 'gemini_error';
