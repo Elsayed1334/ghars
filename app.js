@@ -254,6 +254,8 @@ function viewAge(id){
     + '<div class="avoid"><div class="lbl">'+esc(L().avoid)+'</div>'+bullets(x.avoid)+'</div>'
     + '<h2>'+esc(L().play)+'</h2>'+bullets(x.play)
     + '<div class="warn"><div class="lbl">'+esc(L().flags)+'</div>'+bullets(x.flags)+'</div>'
+    + shareBar(x.title)
+    + stageProblems(a)
     + '</section>';
 }
 
@@ -414,6 +416,18 @@ function viewTools(){
     + cardLink('#/rewards','🏅', T(D.rewards).t, T(D.rewards).d)
     + cardLink('#/school','🎒', T(D.school).t, T(D.school).d)
     + cardLink('#/islam','🕌', T(D.islam).t, T(D.islam).d)
+    + cardLink('#/style','🧭', T(D.styleQuiz).t, T(D.styleQuiz).d)
+    + cardLink('#/athkar','📿', state.lang==='ar'?'أدعية وأذكار بصوت':'Prayers and remembrances with audio', state.lang==='ar'?'أذكار الصباح والمساء والنوم، مع زر استماع لكل ذكر.':'Morning, evening and bedtime remembrances, each with a listen button.')
+    + cardLink('#/vaccines','💉', T(D.vaccines).t, T(D.vaccines).d)
+    + cardLink('#/emergency','🚨', T(D.emergency).t, T(D.emergency).d)
+    + cardLink('#/mothers','🤰', T(D.mothers).t, T(D.mothers).d)
+    + cardLink('#/teen-tech','📱', T(D.teenTech).t, T(D.teenTech).d)
+    + cardLink('#/awkward','🙈', T(D.awkward).t, T(D.awkward).d)
+    + cardLink('#/father','👨', T(D.father).t, T(D.father).d)
+    + cardLink('#/prophets','📜', T(D.prophets).t, T(D.prophets).d)
+    + cardLink('#/podcast','🎧', T(D.podcast).t, T(D.podcast).d)
+    + cardLink('#/challenge','🎯', T(D.challenge).t, T(D.challenge).d)
+    + cardLink('#/plan30','📅', T(D.plan30).t, T(D.plan30).d)
     + '</section>';
 }
 
@@ -1251,10 +1265,22 @@ function render(){
     case 'rewards': html = viewRewards(); break;
     case 'school': html = viewSchool(); break;
     case 'islam': html = viewIslam(); break;
+    case 'style': html = viewStyleQuiz(); break;
+    case 'athkar': html = viewAthkar(); break;
+    case 'vaccines': html = viewVaccines(); break;
+    case 'emergency': html = viewEmergency(); break;
+    case 'mothers': html = viewMothers(); break;
+    case 'teen-tech': html = viewTeenTech(); break;
+    case 'awkward': html = viewAwkward(); break;
+    case 'father': html = viewFather(); break;
+    case 'prophets': html = viewProphets(); break;
+    case 'podcast': html = viewPodcast(); break;
+    case 'challenge': html = viewChallenge(); break;
+    case 'plan30': html = viewPlan30(); break;
     default: html = viewHome();
   }
   $('main').innerHTML = html;
-  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school','islam','chat'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
+  setNav(r.view==='age'?'ages':r.view==='problem'?'problems':['tool','test','activity','stories','habit','newborn','age-calc','growth','rewards','school','islam','chat','style','athkar','vaccines','emergency','mothers','teen-tech','awkward','father','prophets','podcast','challenge','plan30'].indexOf(r.view)>=0?'tools':r.view==='article'?'articles':r.view);
   window.scrollTo(0,0);
   // search bindings
   var hs = $('heroSearch');
@@ -1265,6 +1291,12 @@ function render(){
   }
   document.querySelectorAll('.chip[data-cat]').forEach(function(c){
     c.onclick = function(){ state.cat = c.getAttribute('data-cat'); render(); };
+  });
+  document.querySelectorAll('.speak-btn').forEach(function(b){
+    b.onclick = function(){ speakText(b.getAttribute('data-speak')); };
+  });
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.onclick = function(){ shareWhats(b.getAttribute('data-share')); };
   });
   document.querySelectorAll('.copy-btn').forEach(function(b){
     b.onclick = function(){
@@ -1339,4 +1371,297 @@ function init(){
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+
+/* ================= إضافات: مشاركة وPDF وصوت ================= */
+var SITE_URL = 'https://ghars.itqan-ifrs.com/';
+
+function printView(){
+  var v = document.querySelector('#main .view');
+  if(!v){ window.print(); return; }
+  printBlock('<div class="card">'+v.innerHTML+'</div>');
+}
+function shareWhats(title){
+  var url = SITE_URL + (location.hash || '');
+  var txt = title + '\n' + url + '\n' + (state.lang==='ar' ? 'غرس — دليل تربية الأطفال' : 'Ghars — a parent\'s guide');
+  window.open('https://wa.me/?text='+encodeURIComponent(txt), '_blank', 'noopener');
+}
+function shareBar(title){
+  var ar = state.lang==='ar';
+  return '<div class="share-row">'
+    + '<button class="btn ghost sm" data-share="'+esc(title)+'">📲 '+esc(ar?'مشاركة واتساب':'Share on WhatsApp')+'</button>'
+    + '<button class="btn ghost sm" onclick="printView()">📄 '+esc(ar?'تحميل PDF':'Save as PDF')+'</button>'
+    + '</div>';
+}
+function speakText(t){
+  if(!('speechSynthesis' in window)){ toast(state.lang==='ar'?'الصوت مش مدعوم في المتصفح ده':'Audio is not supported in this browser'); return; }
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = state.lang==='ar' ? 'ar-SA' : 'en-US';
+  u.rate = 0.92; u.pitch = 1;
+  window.speechSynthesis.speak(u);
+}
+function speakBtn(text, label){
+  return '<button class="btn ghost sm speak-btn" data-speak="'+esc(text)+'">🔊 '+esc(label)+'</button>';
+}
+
+/* ================= مرحلة العمر: مشاكل متوقعة ================= */
+var STAGE_PROBLEMS = {
+  'a0-2':['tantrums','bedtime','picky-eating','not-listening','habits'],
+  'a3-5':['tantrums','defiance','screens','night-fears','shyness','public-meltdown'],
+  'a6-9':['lying','homework','school-refusal','bullying-me','confidence','bedwetting','screens'],
+  'a10-13':['homework','peer-pressure','screens','swearing','stealing','sadness'],
+  'a14-18':['teen-withdraw','teen-phone','vaping','self-harm','peer-pressure','sadness']
+};
+function stageProblems(a){
+  var ids = STAGE_PROBLEMS[a.id] || [];
+  var ar = state.lang==='ar';
+  var list = ids.map(function(id){
+    var p = D.problems.filter(function(x){return x.id===id;})[0];
+    return p ? cardLink('#/problem/'+p.id, p.emoji, T(p).t, T(p).s) : '';
+  }).join('');
+  if(!list) return '';
+  return '<h2>'+esc(ar?'مشاكل متوقعة في السن ده وحلولها':'Expected problems at this age, with solutions')+'</h2>'+list;
+}
+
+/* ================= اختبار أسلوب التربية ================= */
+function viewStyleQuiz(){
+  var q = T(D.styleQuiz);
+  var ar = state.lang==='ar';
+  var body = '<div class="tool-form">' + q.qs.map(function(item,i){
+      return '<div class="field"><label>'+num(i+1)+'. '+esc(item.q)+'</label><div class="chips" style="padding-bottom:0">'
+        + '<button class="chip sOpt" data-i="'+i+'" data-v="A">'+esc(q.optA)+'</button>'
+        + '<button class="chip sOpt" data-i="'+i+'" data-v="B">'+esc(q.optB)+'</button>'
+        + '<button class="chip sOpt" data-i="'+i+'" data-v="C">'+esc(q.optC)+'</button>'
+        + '</div></div>';
+    }).join('') + '<button class="btn" id="sCalc">'+esc(ar?'شوف نتيجتي':'See my result')+'</button></div><div id="sOut"></div>';
+  setTimeout(function(){
+    var ans = {};
+    document.querySelectorAll('.sOpt').forEach(function(b){
+      b.onclick = function(){
+        var i = b.getAttribute('data-i');
+        ans[i] = b.getAttribute('data-v');
+        document.querySelectorAll('.sOpt[data-i="'+i+'"]').forEach(function(o){ o.classList.remove('on'); });
+        b.classList.add('on');
+      };
+    });
+    var c = $('sCalc');
+    if(c) c.onclick = function(){
+      if(Object.keys(ans).length < q.qs.length){ toast(ar?'جاوب على كل المواقف':'Answer every situation'); return; }
+      var count = {A:0,B:0,C:0};
+      Object.keys(ans).forEach(function(k){ count[ans[k]]++; });
+      var best = 'B';
+      ['A','B','C'].forEach(function(k){ if(count[k] > count[best]) best = k; });
+      var st = q.styles[best];
+      var mix = 'A: '+num(count.A)+' · B: '+num(count.B)+' · C: '+num(count.C);
+      $('sOut').innerHTML = '<div class="preview"><h3>'+esc(st.t)+'</h3>'
+        + '<p>'+esc(st.d)+'</p>'
+        + '<p class="muted small">'+esc(mix)+'</p>'
+        + '<h3>'+esc(ar?'خطتك لأسبوع واحد':'Your one-week plan')+'</h3>'+steps(st.do)
+        + '</div>'
+        + '<div class="share-row"><button class="btn ghost sm" onclick="location.reload()">'+esc(ar?'أعد الاختبار':'Retake')+'</button></div>';
+      window.scrollTo(0, document.body.scrollHeight);
+    };
+  },0);
+  return '<section class="view">'+head(q.t,'#/tools')+'<p class="muted">'+esc(q.d)+'</p>'+body+'</section>';
+}
+
+/* ================= أذكار بصوت ================= */
+function viewAthkar(){
+  var ar = state.lang==='ar';
+  var body = D.athkarSets.map(function(set){
+    var x = T(set);
+    var items = x.items.map(function(it){
+      return '<div class="ath-item"><div class="ath-t">'+esc(it.t)+'</div><div class="ath-b">'+esc(it.b)+'</div>'
+        + speakBtn(it.t+'. '+it.b, ar?'استمع':'Listen')+'</div>';
+    }).join('');
+    return '<h2>'+set.emoji+' '+esc(x.t)+'</h2><p class="muted small">'+esc(x.d)+'</p>'+items;
+  }).join('');
+  return '<section class="view">'+head(ar?'أدعية وأذكار للأطفال':'Prayers and remembrances for children','#/tools')
+    + '<p class="muted">'+esc(ar?'اقرأها بصوت مع طفلك، أو دوس «استمع» يقراها لك. الأذكار بالتشكيل لتسهيل القراءة.':'Read them aloud with your child, or tap "Listen". The Arabic text is vowel-marked to make reading easier.')+'</p>'
+    + shareBar(ar?'أذكار الأطفال — غرس':'Remembrances for children — Ghars')
+    + body + '</section>';
+}
+
+/* ================= التطعيمات ================= */
+function viewVaccines(){
+  var v = T(D.vaccines);
+  var ar = state.lang==='ar';
+  var body = '<div class="tool-form"><div class="field"><label>'+esc(v.birthLbl)+'</label>'
+    + '<input type="date" id="vacBirth"></div>'
+    + '<button class="btn sm" id="vacCalc">'+esc(v.calc)+'</button></div><div id="vacOut"></div>'
+    + '<button class="btn" onclick="printView()">'+esc(v.print)+'</button>'
+    + '<div class="warn"><div class="lbl">⚠️</div>'+esc(v.warn)+'</div>'
+    + '<h2>'+esc(ar?'نصايح':'Tips')+'</h2>'+bullets(v.tips);
+  setTimeout(function(){
+    var b = $('vacCalc');
+    if(b) b.onclick = function(){
+      var val = $('vacBirth').value;
+      if(!val){ toast(ar?'اكتب تاريخ الميلاد':'Enter the date of birth'); return; }
+      var birth = new Date(val+'T00:00:00');
+      var now = new Date();
+      var rows = v.rows.map(function(r){
+        var d = new Date(birth.getTime());
+        d.setMonth(d.getMonth()+r.m);
+        var passed = d <= now;
+        var ds = d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+        return {d:d, passed:passed, html:'<tr class="'+(passed?'past':'next')+'"><td>'+esc(r.ar)+'</td><td>'+esc(r.v)+'</td><td>'+esc(ds)+'</td></tr>'};
+      });
+      var next = rows.filter(function(r){ return !r.passed; })[0];
+      $('vacOut').innerHTML = '<div class="preview">'
+        + '<h3>'+esc(v.today)+'</h3>'
+        + '<p>'+(next ? esc(next.d.getDate()+'/'+(next.d.getMonth()+1)+'/'+next.d.getFullYear()+' — '+v.rows[rows.indexOf(next)].ar+' — '+v.rows[rows.indexOf(next)].v) : esc(v.none))+'</p>'
+        + '<h3>'+esc(v.rowsT)+'</h3>'
+        + '<table class="vac-table"><thead><tr><th>'+esc(ar?'السن':'Age')+'</th><th>'+esc(ar?'التطعيم':'Vaccine')+'</th><th>'+esc(ar?'التاريخ':'Date')+'</th></tr></thead><tbody>'
+        + rows.map(function(r){return r.html;}).join('') + '</tbody></table></div>';
+    };
+  },0);
+  return '<section class="view">'+head(v.t,'#/tools')+'<p class="muted">'+esc(v.d)+'</p>'+shareBar(v.t)+body+'</section>';
+}
+
+/* ================= ماذا أفعل لو ================= */
+function viewEmergency(){
+  var e = T(D.emergency);
+  var ar = state.lang==='ar';
+  var body = '<div class="warn"><div class="lbl">🚨</div>'+esc(e.callout)+'</div>'
+    + e.items.map(function(it){
+      return '<div class="card em-card"><h3>'+it.emoji+' '+esc(it.t)+'</h3>'+steps(it.steps)
+        + (it.danger ? '<div class="avoid"><div class="lbl">'+esc(ar?'روح الطوارئ فورًا لو':'Go to emergency now if')+'</div>'+bullets(it.danger)+'</div>' : '')
+        + '</div>';
+    }).join('');
+  return '<section class="view">'+head(e.t,'#/tools')+'<p class="muted">'+esc(e.d)+'</p>'+shareBar(e.t)+body+'</section>';
+}
+
+/* ================= أقسام نصية عامة ================= */
+function secCards(secs, ar){
+  return secs.map(function(s){
+    return '<div class="card"><h3>'+(s.emoji||'')+' '+esc(s.t)+'</h3>'
+      + (s.pts?bullets(s.pts):'')
+      + (s.danger?'<div class="avoid"><div class="lbl">'+esc(ar?'روح للطبيب فورًا لو':'See a doctor now if')+'</div>'+bullets(s.danger)+'</div>':'')
+      + '</div>';
+  }).join('');
+}
+function viewMothers(){
+  var m = T(D.mothers), ar = state.lang==='ar';
+  return '<section class="view">'+head(m.t,'#/tools')+'<p class="muted">'+esc(m.d)+'</p>'+shareBar(m.t)
+    + secCards(m.secs, ar) + '<h2>'+esc(ar?'نصايح سريعة':'Quick notes')+'</h2>'+bullets(m.tips)+'</section>';
+}
+function viewTeenTech(){
+  var m = T(D.teenTech), ar = state.lang==='ar';
+  return '<section class="view">'+head(m.t,'#/tools')+'<p class="muted">'+esc(m.d)+'</p>'+shareBar(m.t)
+    + secCards(m.secs, ar) + '<div class="note">'+bullets(m.rules)+'</div></section>';
+}
+function viewFather(){
+  var m = T(D.father), ar = state.lang==='ar';
+  return '<section class="view">'+head(m.t,'#/tools')+'<p class="muted">'+esc(m.d)+'</p>'+shareBar(m.t)
+    + secCards(m.secs, ar) + '<h2>'+esc(ar?'خد بالك من':'Watch out for')+'</h2>'+bullets(m.tips)+'</section>';
+}
+function viewAwkward(){
+  var m = T(D.awkward), ar = state.lang==='ar';
+  var body = '<div class="note"><b>'+esc(ar?'القاعدة':'The rule')+':</b> '+esc(m.rule)+'</div>'
+    + m.items.map(function(it){
+      return '<div class="card"><h3>'+esc(it.t)+'</h3><p style="margin:0">'+esc(it.a)+'</p></div>';
+    }).join('')
+    + '<h2>'+esc(ar?'نصايح':'Tips')+'</h2>'+bullets(m.tips);
+  return '<section class="view">'+head(m.t,'#/tools')+'<p class="muted">'+esc(m.d)+'</p>'+shareBar(m.t)+body+'</section>';
+}
+function viewProphets(){
+  var m = T(D.prophets), ar = state.lang==='ar';
+  var body = m.items.map(function(it){
+    return '<div class="card"><h3>'+it.emoji+' '+esc(it.t)+'</h3><p>'+esc(it.s)+'</p>'
+      + '<div class="note"><b>'+esc(ar?'الدرس':'The lesson')+':</b> '+esc(it.l)+'</div>'
+      + speakBtn(it.t+'. '+it.s, ar?'استمع':'Listen')+'</div>';
+  }).join('');
+  return '<section class="view">'+head(m.t,'#/tools')+'<p class="muted">'+esc(m.d)+'</p>'+shareBar(m.t)+body
+    + '<h2>'+esc(ar?'أسئلة بعد القصة':'Questions after the story')+'</h2>'+bullets(m.ask)
+    + '<p class="muted small">'+esc(m.note)+'</p></section>';
+}
+function viewPodcast(){
+  var p = T(D.podcast), ar = state.lang==='ar';
+  var body = '<div class="note">🎧 '+esc(p.soon)+'</div>'
+    + p.eps.map(function(e){
+      return '<div class="card"><h3>'+num(e.n)+'. '+esc(e.t)+'</h3><p>'+esc(e.s)+'</p>'
+        + speakBtn(e.t+'. '+e.s, p.play) + '</div>';
+    }).join('');
+  return '<section class="view">'+head(p.t,'#/tools')+'<p class="muted">'+esc(p.d)+'</p>'+shareBar(p.t)+body+'</section>';
+}
+
+/* ================= تحدي يومي ================= */
+function viewChallenge(){
+  var c = T(D.challenge), ar = state.lang==='ar';
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('ghars_challenge')||'{}'); }catch(e){ saved = {}; }
+  var dayIdx = Math.floor(Date.now()/86400000) % c.tasks.length;
+  var todayKey = new Date().toISOString().slice(0,10);
+  var doneToday = saved.last === todayKey;
+  var points = saved.points || 0;
+  var sticker = c.stickers[Math.min(c.stickers.length-1, Math.floor(points/10))];
+  var body = '<div class="preview" style="text-align:center">'
+    + '<div class="big-num">'+sticker+'</div>'
+    + '<p class="muted small">'+esc(c.total)+': '+num(points)+' '+esc(c.points)+'</p>'
+    + '<h3>'+esc(ar?'مهمة النهاردة':'Today\'s task')+'</h3>'
+    + '<p style="font-size:18px;font-weight:800;margin:6px 0">'+esc(c.tasks[dayIdx])+'</p>'
+    + '<button class="btn" id="chDone"'+(doneToday?' disabled':'')+'>'+(doneToday?'✅ '+esc(c.done):'+'+num(5)+' '+esc(c.points))+'</button>'
+    + '</div>'
+    + '<div class="share-row"><button class="btn ghost sm" onclick="printView()">'+esc(ar?'طباعة جدول التحدي':'Print the challenge chart')+'</button>'
+    + '<button class="btn ghost sm" id="chReset">'+esc(c.reset)+'</button></div>'
+    + '<h2>'+esc(ar?'كل مهام التحدي':'All challenge tasks')+'</h2>'
+    + '<div class="card">'+steps(c.tasks)+'</div>';
+  setTimeout(function(){
+    var b = $('chDone');
+    if(b) b.onclick = function(){
+      saved.points = (saved.points||0) + 5; saved.last = todayKey;
+      localStorage.setItem('ghars_challenge', JSON.stringify(saved));
+      toast(ar?'+٥ نقاط 🎉':'+5 points 🎉'); render();
+    };
+    var r = $('chReset');
+    if(r) r.onclick = function(){
+      if(!confirm(ar?'تبدأ من جديد وتصفّر النقاط؟':'Start over and clear the points?')) return;
+      localStorage.removeItem('ghars_challenge'); render();
+    };
+  },0);
+  return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
+}
+
+/* ================= خطة ٣٠ يوم ================= */
+function viewPlan30(){
+  var p = T(D.plan30), ar = state.lang==='ar';
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('ghars_plan30')||'{}'); }catch(e){ saved = {}; }
+  var days = saved.days || {};
+  var count = Object.keys(days).filter(function(k){return days[k];}).length;
+  var weeks = p.weeks.map(function(w, wi){
+    var grid = '';
+    for(var d=0; d<7; d++){
+      var k = String(wi*7+d);
+      grid += '<button class="day-box'+(days[k]?' on':'')+'" data-day="'+k+'">'+num(d+1)+'</button>';
+    }
+    return '<div class="card"><h3>'+esc(w.t)+'</h3>'+bullets(w.pts)+'<div class="day-grid">'+grid+'</div></div>';
+  }).join('');
+  var body = '<div class="tool-form"><div class="field"><label>'+esc(p.pickLbl)+'</label>'
+    + '<input id="p30beh" value="'+esc(saved.beh||'')+'" placeholder="'+esc(p.pickPh)+'"></div></div>'
+    + '<div class="preview"><b>'+esc(ar?'التقدم':'Progress')+':</b> '+num(count)+' / '+num(28)
+    + ' <span class="muted small">· '+esc(p.saved)+'</span></div>'
+    + weeks
+    + '<div class="share-row"><button class="btn ghost sm" onclick="printView()">'+esc(p.print)+'</button>'
+    + '<button class="btn ghost sm" id="p30reset">'+esc(ar?'تصفير':'Reset')+'</button></div>';
+  setTimeout(function(){
+    document.querySelectorAll('.day-box').forEach(function(b){
+      b.onclick = function(){
+        var k = b.getAttribute('data-day');
+        days[k] = !days[k];
+        localStorage.setItem('ghars_plan30', JSON.stringify({beh:(saved.beh||''), days:days}));
+        render();
+      };
+    });
+    var inp = $('p30beh');
+    if(inp) inp.oninput = function(){ saved.beh = inp.value; localStorage.setItem('ghars_plan30', JSON.stringify({beh:inp.value, days:days})); };
+    var r = $('p30reset');
+    if(r) r.onclick = function(){
+      if(!confirm(ar?'تصفّر كل التقدم؟':'Clear all progress?')) return;
+      localStorage.removeItem('ghars_plan30'); render();
+    };
+  },0);
+  return '<section class="view">'+head(p.t,'#/tools')+'<p class="muted">'+esc(p.d)+'</p>'+shareBar(p.t)+body+'</section>';
+}
 })();

@@ -1188,3 +1188,404 @@ DATA.islam = {
   open:'Open the Nour Allah app ↗',
   tips:['Example beats words: if they see you pray, they learn faster.','Keep prayer a time of love, not conflict.','Tie it to praise: "look how you prayed like the grown-ups".','Stories of the prophets build love before obligation.']}
 };
+/* ================= اختبار أسلوب التربية ================= */
+DATA.styleQuiz = {
+ id:'style', emoji:'🧭',
+ ar:{t:'اختبار أسلوبك في التربية', d:'١٠ مواقف من البيت. جاوب بصراحة من غير تفكير طويل، والنتيجة تقول لك أسلوبك وخطة أسبوع على المقاس.',
+  optA:'حاسم/صارم', optB:'متوازن', optC:'متساهل',
+  qs:[
+   {q:'طفلك بيرفض يلبس الصبح',a:'ألبّسه غصب وأعلي صوتي لو قاوم',b:'أديه اختيار بين توبين وأمشي بالروتين',c:'أسيبها وألبّسه في العربية أو أأجل'},
+   {q:'كسر حاجة في البيت',a:'عقاب فوري وسحب امتياز',b:'يشارك في إصلاحها أو تنظيفها بهدوء',c:'أقول «معلش» وأشتري غيرها'},
+   {q:'وقت الشاشات',a:'ممنوع تمامًا أو وقت محدد بحزم شديد',b:'اتفاق مكتوب ومؤقت مسموع',c:'مفتوح لأنه بيسكّتهم'},
+   {q:'غلط في المدرسة',a:'عقاب في البيت على طول',b:'أفهم السبب وأتفق مع المدرسة على خطة',c:'أدافع عنه وأقول المدرسة غلطانة'},
+   {q:'المدح',a:'قليل عشان ميتدلعش',b:'محدد على السلوك والجهد',c:'مدح كتير عام «إنت شاطر» دايمًا'},
+   {q:'الاستقلالية',a:'أنا بقرر كل حاجة',b:'اختيارات محدودة مناسبة للسن',c:'يعمل اللي هو عايزه'},
+   {q:'لما تغضب إنت',a:'صوتي يعلى بسرعة',b:'آخد نفس وأتكلم بعد ما أهدى',c:'أسيب الموقف وأخرج'},
+   {q:'الحدود في البيت',a:'كتير وصارمة',b:'قليلة وواضحة ومتفق عليها',c:'شبه مفيش'},
+   {q:'الروتين اليومي',a:'ثابت بالدقيقة',b:'ثابت بس مرن',c:'كل يوم شكل'},
+   {q:'لما يعترف بغلطته',a:'عقاب برضه عشان يتعلم',b:'أشكره على الصراحة وأعالج السلوك',c:'معلش، مفيش مشكلة'}],
+  styles:{
+   A:{t:'الأسلوب الحاسم (الصارم)',d:'النظام والوضوح عندك أقوى حاجة، وده بيخلي البيت منظم. المشكلة إن الطفل ممكن يطيع وهو خايف، أو يتمرد في المراهقة، وممكن يقل مدحه لنفسه.',
+     do:['استبدل «اعمل كده» بـ«إيه رأيك نعمل كده؟» في حاجة واحدة كل يوم.','امدح السلوك المحدد ٣ مرات على كل مرة تعاقب فيها.','اتفق على الحدود مع الطفل مش عليه: اكتب ٣ قواعد وعلّقها.','لما تغضب، قول «محتاج دقيقة وأرجع أكلمك» وارجع فعلًا.','خلي العقاب نتيجة منطقية مرتبطة بالسلوك (كسر = إصلاح).']},
+   B:{t:'الأسلوب المتوازن (الأفضل)',d:'ده أفضل أسلوب في الأبحاث: حدود واضحة + دفء + مشاركة في القرار. طفلك بيتعلم المسؤولية من غير ما يفقد الأمان.',
+     do:['كمّل: ٥ دقايق اهتمام كامل لكل طفل كل يوم.','راجع القواعد كل أسبوع في ١٠ دقايق «اجتماع عائلي».','زيد مساحة الاختيار مع السن (من توبين لخطة الأسبوع).','وثّق الاتفاقات المهمة كتابةً (شاشات، مصروف، مذاكرة).','علّم طفلك يسمّي مشاعره — ده بيقل الغضب.']},
+   C:{t:'الأسلوب المتساهل',d:'الحب والحضور عندك عالي، وده رصيد كبير. الناقص هو الحدود: الطفل اللي مفيش حدود بيفضل قلق ومش بيتعلم ينظم نفسه.',
+     do:['اختار ٣ قواعد بس (نوم، شاشة، احترام) وطبّقها بثبات.','استخدم «لما… يبقى…» بدل الأوامر: «لما تجهّز الشنطة يبقى نشغل الفيديو».','اتفق على النتائج مقدمًا مش وقت الغضب.','قول «لأ» وانت هادي، وبعدها اشرح السبب بجملة.','٥ دقايق لعب مع الطفل كل يوم يقلل طلبه للشاشة.']}}},
+ en:{t:'Your parenting-style quiz', d:'Ten everyday situations. Answer honestly and quickly; the result shows your style and a tailored one-week plan.',
+  optA:'Firm/strict', optB:'Balanced', optC:'Lenient',
+  qs:[
+   {q:'Your child refuses to get dressed in the morning',a:'Force it and raise my voice if they resist',b:'Offer a choice of two tops and follow the routine',c:'Let it go and dress them in the car or later'},
+   {q:'They break something at home',a:'Immediate punishment and losing a privilege',b:'They help repair or clean it calmly',c:'Say "never mind" and buy a new one'},
+   {q:'Screen time',a:'Banned completely, or very strict hours',b:'A written agreement and a visible timer',c:'Open, because it keeps them quiet'},
+   {q:'They misbehave at school',a:'Punish at home straight away',b:'Find the reason and agree a plan with the school',c:'Defend them and blame the school'},
+   {q:'Praise',a:'Rare, so they do not get spoiled',b:'Specific to behaviour and effort',c:'Lots of general "you are great"'},
+   {q:'Independence',a:'I decide everything',b:'Limited choices suited to their age',c:'They do whatever they want'},
+   {q:'When you get angry',a:'My voice rises quickly',b:'I take a breath and talk once calm',c:'I leave the room and walk away'},
+   {q:'Rules at home',a:'Many and strict',b:'Few, clear and agreed',c:'Almost none'},
+   {q:'The daily routine',a:'Fixed to the minute',b:'Fixed but flexible',c:'Different every day'},
+   {q:'When they admit a mistake',a:'Still punish, so they learn',b:'Thank them for honesty and deal with the behaviour',c:'Never mind, no problem'}],
+  styles:{
+   A:{t:'The firm (strict) style',d:'Structure and clarity are your strength and your home runs on them. The risk is a child who obeys out of fear, rebels in the teens, and praises themselves too little.',
+     do:['Swap one order a day for "what do you think about doing it this way?"','Praise specific behaviour three times for every consequence.','Agree the rules with the child, not on them: write three and post them.','When angry, say "I need a minute, I will come back" and do come back.','Make consequences logical and linked (break it, fix it).']},
+   B:{t:'The balanced style (best)',d:'Research points to this as the best style: clear limits plus warmth plus shared decisions. Your child learns responsibility without losing security.',
+     do:['Keep it up: five minutes of full attention per child every day.','Review the rules weekly in a ten-minute family meeting.','Widen choices with age (from two tops to planning their week).','Write down the important agreements (screens, pocket money, study).','Teach your child to name feelings, which lowers anger.']},
+   C:{t:'The lenient style',d:'Your love and presence are strong and that is a big asset. What is missing is limits: a child with no limits stays anxious and never learns self-control.',
+     do:['Pick just three rules (sleep, screens, respect) and hold them.','Use "when... then..." instead of orders: "when the bag is ready, then the video".','Agree consequences in advance, not in the heat of the moment.','Say no calmly, then explain in one sentence.','Five minutes of play daily reduces screen demands.']}}}
+};
+
+
+
+/* ================= أذكار بصوت ================= */
+DATA.athkarSets = [
+ {id:'morning', emoji:'🌅',
+  ar:{t:'أذكار الصباح', d:'بعد الفجر أو قبل المدرسة. اقرأها مع طفلك بصوت هادي.',
+   items:[{t:'آية الكرسي', b:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ…'},
+    {t:'سورة الإخلاص والمعوذتين (٣ مرات)', b:'قُلْ هُوَ اللَّهُ أَحَدٌ… قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ… قُلْ أَعُوذُ بِرَبِّ النَّاسِ…'},
+    {t:'أصبحنا وأصبح الملك لله', b:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا شَرِيكَ لَهُ'},
+    {t:'اللهم بك أصبحنا', b:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ'},
+    {t:'حسبي الله', b:'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (٧ مرات)'},
+    {t:'بسم الله الذي لا يضر', b:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (٣ مرات)'}]},
+  en:{t:'Morning remembrances', d:'After dawn or before school. Read them with your child in a calm voice.',
+   items:[{t:'Ayat al-Kursi', b:'Allahu la ilaha illa huwa al-Hayyu al-Qayyum...'},
+    {t:'Al-Ikhlas and the two Muawwidhat (three times)', b:'Qul huwa Allahu ahad... Qul a\'udhu bi rabbi al-falaq... Qul a\'udhu bi rabbi an-nas...'},
+    {t:'We have entered the morning', b:'Asbahna wa asbahal-mulku lillah, wal-hamdu lillah, la sharika lah'},
+    {t:'O Allah, by You we enter the morning', b:'Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namut, wa ilayka an-nushur'},
+    {t:'Allah is sufficient for me', b:'Hasbiyallahu la ilaha illa huwa alayhi tawakkaltu wa huwa rabbul-arshil-azeem (seven times)'},
+    {t:'In the name of Allah, nothing harms', b:'Bismillahil-ladhi la yadurru ma\'asmihi shay\'un fil-ardi wa la fis-sama\'i wa huwa as-Sami\'ul-Aleem (three times)'}]}},
+ {id:'evening', emoji:'🌆',
+  ar:{t:'أذكار المساء', d:'بعد المغرب أو قبل النوم. نفس الأذكار بروح المساء.',
+   items:[{t:'أمسينا وأمسى الملك لله', b:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا شَرِيكَ لَهُ'},
+    {t:'اللهم بك أمسينا', b:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ'},
+    {t:'المعوذتان والإخلاص (٣ مرات)', b:'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ… قُلْ أَعُوذُ بِرَبِّ النَّاسِ… قُلْ هُوَ اللَّهُ أَحَدٌ…'},
+    {t:'اللهم إني أسألك العافية', b:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ'},
+    {t:'أعوذ بكلمات الله التامات', b:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (٣ مرات)'},
+    {t:'اللهم صلِّ على محمد', b:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد (١٠ مرات)'}]},
+  en:{t:'Evening remembrances', d:'After sunset or before bed, with the evening wording.',
+   items:[{t:'We have entered the evening', b:'Amsayna wa amsal-mulku lillah, wal-hamdu lillah, la sharika lah'},
+    {t:'O Allah, by You we enter the evening', b:'Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namut, wa ilayka al-maseer'},
+    {t:'The two Muawwidhat and Al-Ikhlas (three times)', b:'Qul a\'udhu bi rabbi al-falaq... Qul a\'udhu bi rabbi an-nas... Qul huwa Allahu ahad...'},
+    {t:'O Allah, I ask You for wellbeing', b:'Allahumma inni as\'aluka al-afiyah fid-dunya wal-akhirah'},
+    {t:'I seek refuge in the perfect words of Allah', b:'A\'udhu bi kalimatillahit-tammati min sharri ma khalaq (three times)'},
+    {t:'Blessings on the Prophet', b:'Allahumma salli wa sallim ala nabiyyina Muhammad (ten times)'}]}},
+ {id:'sleep', emoji:'🌙',
+  ar:{t:'أذكار قبل النوم', d:'روتين النوم: وضوء، أذكار، دعاء، ثم نوم بدون شاشة.',
+   items:[{t:'آية الكرسي', b:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ…'},
+    {t:'المعوذتان والإخلاص في الكفّين', b:'تُقرأ الثلاث سور في الكفين ثم تُمسح بهما الجسد (٣ مرات)'},
+    {t:'باسمك اللهم أموت وأحيا', b:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'},
+    {t:'اللهم أسلمت نفسي إليك', b:'اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ'},
+    {t:'سبحان الله والحمد لله والله أكبر', b:'سُبْحَانَ اللَّهِ (٣٣)، الْحَمْدُ لِلَّهِ (٣٣)، اللَّهُ أَكْبَرُ (٣٤)'}]},
+  en:{t:'Remembrances before sleep', d:'A bedtime routine: wudu, remembrances, dua, then sleep with no screens.',
+   items:[{t:'Ayat al-Kursi', b:'Allahu la ilaha illa huwa al-Hayyu al-Qayyum...'},
+    {t:'The three surahs in the palms', b:'Recite Al-Ikhlas and the two Muawwidhat into the palms, then wipe the body (three times)'},
+    {t:'In Your name, O Allah, I die and live', b:'Bismika Allahumma amutu wa ahya'},
+    {t:'O Allah, I submit myself to You', b:'Allahumma aslamtu nafsi ilayk, wa wajjahtu wajhi ilayk, wa fawwadtu amri ilayk'},
+    {t:'Glory, praise and greatness', b:'SubhanAllah (33), alhamdulillah (33), Allahu akbar (34)'}]}},
+ {id:'daily', emoji:'🍽️',
+  ar:{t:'أذكار اليوم (أكل، خروج، بيت)', d:'جمل قصيرة الطفل يقدر يقولها لوحده من ٣ سنين.',
+   items:[{t:'قبل الأكل', b:'بِسْمِ اللَّهِ'},{t:'بعد الأكل', b:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا'},
+    {t:'عند الخروج من البيت', b:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'},
+    {t:'عند دخول البيت', b:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا'},
+    {t:'عند العطس', b:'الْحَمْدُ لِلَّهِ — ويردّ عليه: يَرْحَمُكَ اللَّهُ'}]},
+  en:{t:'Daily remembrances (food, leaving, home)', d:'Short lines a child can say alone from age three.',
+   items:[{t:'Before eating', b:'Bismillah'},{t:'After eating', b:'Alhamdulillahil-ladhi at\'amana wa saqana'},
+    {t:'Leaving home', b:'Bismillah, tawakkaltu alallah, wa la hawla wa la quwwata illa billah'},
+    {t:'Entering home', b:'Bismillahi walajna, wa bismillahi kharajna, wa alallahi rabbina tawakkalna'},
+    {t:'When sneezing', b:'Alhamdulillah, and the reply: yarhamukallah'}]}}
+];
+
+
+
+/* ================= التطعيمات ================= */
+DATA.vaccines = {
+ ar:{t:'جدول التطعيمات والتذكير', d:'حاسبة تعطيك مواعيد التطعيمات حسب تاريخ ميلاد طفلك، وقائمة قابلة للطباعة للحمل للعيادة.',
+  warn:'الجدول ده للتذكير العام فقط. المرجع النهائي هو كرت التطعيم وطبيب الأطفال، ومواعيد وزارة الصحة في بلدك.',
+  birthLbl:'تاريخ ميلاد الطفل', calc:'احسب المواعيد', print:'🖨️ طباعة القائمة', today:'التطعيم الجاي', none:'كل التطعيمات المسجلة عدّت — راجع الكرت للتأكد.',
+  rowsT:'المواعيد المتوقعة',
+  rows:[
+   {m:0,  ar:'عند الولادة', v:'درن (BCG) + التهاب الكبد ب — الجرعة الأولى'},
+   {m:2,  ar:'شهرين', v:'الخماسي/السداسي — الجرعة الأولى + شلل أطفال + روتا + مكورات رئوية'},
+   {m:4,  ar:'٤ أشهر', v:'الخماسي/السداسي — الجرعة الثانية + شلل أطفال + روتا + مكورات رئوية'},
+   {m:6,  ar:'٦ أشهر', v:'الخماسي/السداسي — الجرعة الثالثة + مكورات رئوية'},
+   {m:9,  ar:'٩ أشهر', v:'حسب بلدك (راجع الكرت) — بعض الدول تضيف جرعات هنا'},
+   {m:12, ar:'سنة', v:'MMR (حصبة/نكاف/حصبة ألمانية) + جرعة منشطة مكورات رئوية + جدري ماء'},
+   {m:18, ar:'سنة ونصف', v:'جرعة منشطة خماسي + MMR الثانية'},
+   {m:48, ar:'٤ – ٦ سنوات', v:'جرعة منشطة خماسي + شلل أطفال + MMR (حسب البلد)'}],
+  tips:['صوّر كرت التطعيم على الموبايل — لو ضاع، الصورة تنقذك.','سجّل تاريخ كل تطعيم في التقويم في الموبايل مع تنبيه قبل أسبوع.','الحرارة والخمول البسيط بعد التطعيم طبيعي؛ لو حرارة عالية أو تورم كبير راجع الطبيب.','لو فاتك موعد، متبدأش من الأول — راجع الطبيب يكمل من حيث توقف.']},
+ en:{t:'Vaccination schedule and reminder', d:'A calculator that gives the dates from your child\'s birthday, plus a printable list to take to the clinic.',
+  warn:'This table is a general reminder only. Your child\'s vaccination card and paediatrician are the final reference, along with your country\'s health ministry dates.',
+  birthLbl:'Child date of birth', calc:'Calculate dates', print:'🖨️ Print the list', today:'Next vaccination', none:'All listed vaccinations have passed — check the card.',
+  rowsT:'Expected dates',
+  rows:[
+   {m:0,  ar:'At birth', v:'BCG (TB) + hepatitis B — first dose'},
+   {m:2,  ar:'2 months', v:'Pentavalent/hexavalent dose 1 + polio + rotavirus + pneumococcal'},
+   {m:4,  ar:'4 months', v:'Pentavalent/hexavalent dose 2 + polio + rotavirus + pneumococcal'},
+   {m:6,  ar:'6 months', v:'Pentavalent/hexavalent dose 3 + pneumococcal'},
+   {m:9,  ar:'9 months', v:'Depends on your country (check the card) — some add doses here'},
+   {m:12, ar:'12 months', v:'MMR + pneumococcal booster + chickenpox'},
+   {m:18, ar:'18 months', v:'Pentavalent booster + second MMR'},
+   {m:48, ar:'4–6 years', v:'Pentavalent booster + polio + MMR (country dependent)'}],
+  tips:['Photograph the vaccination card — a picture saves you if it is lost.','Put each date in your phone calendar with a reminder a week before.','Mild fever and sleepiness after a vaccine are normal; high fever or a large swelling means see the doctor.','If you miss a date, do not start over — the doctor continues from where you stopped.']}
+};
+
+
+
+/* ================= ماذا أفعل لو… ================= */
+DATA.emergency = {
+ id:'emergency', emoji:'🚨',
+ ar:{t:'ماذا أفعل لو…؟', d:'مواقف مفاجئة تحتاج تصرف سريع وصح. كل بطاقة فيها خطوات مرتبة وعلامات لازم تروح بيها للطوارئ فورًا.',
+  callout:'في أي حالة خطر على التنفس أو الوعي: اتصل بالطوارئ فورًا (في السعودية ٩١١ أو ٩٩٧، وفي مصر ١٢٣).',
+  items:[
+   {id:'lost', emoji:'🛍️', t:'الطفل ضاع في المول أو الزحمة',
+    steps:['قبل الخروج: صوّر الطفل في الصبح بنفس هدومه — الصورة بتوفر وقت كبير.','علّمه قاعدة «قف مكانك»: لو مش لاقيني، قف في نفس المكان ومتتحركش.','علّمه يدور على «ماما عندها أطفال» أو راجل أمن بلبس رسمي، وميتكلمش مع حد تاني.','احفظه رقم موبايلك من ٤ سنين (أغنية بالرقم).','لو ضاع: بلّغ الأمن فورًا واطلب إذاعة الوصف، واقفل مداخل المول.','اسأل الكاشير وأمن الأبواب، مش المارة.','متسيبش المكان اللي اتقابلتوا فيه — الطفل غالبًا بيرجع له.']},
+   {id:'fever', emoji:'🌡️', t:'حرارة مفاجئة',
+    steps:['قيس الحرارة بميزان (تحت الإبط أو الشرج للأصغر).','اقلع الهدوم الزيادة، وسوائل كتير، وميه بالتدريج.','خافض حرارة بالجرعة حسب الوزن (باراسيتامول أو إيبوبروفين) — متخلطهمش من غير دكتور.','لو أقل من ٣ شهور: أي حرارة = طبيب فورًا، مفيش استثناء.','راقب علامات الخطر تحت.'],
+    danger:['حرارة ٤٠+ أو مستمرة أكتر من ٣ أيام','تشنج (جسمه بيتشنج)','رقبة متيبسة أو رفض الرضاعة تمامًا','طفح جلدي مش بيختفي لما تضغط عليه','صعوبة تنفس أو خمول شديد','قلة تبول أو عيون غايبة']},
+   {id:'choking', emoji:'😮', t:'اختناق (حاجة في الزور)',
+    steps:['لو بيسعل بقوة: سيبه يسعل — السعال أقوى من أي حاجة تعملها.','لو مش قادر يسعل أو يتنفس أو بيصدر صوت ضعيف: ابدأ فورًا.','طفل أقل من سنة: ٥ ضربات على الظهر بين الكتفين ووجهه لتحت + ٥ ضغطات على الصدر، وكرر.','طفل أكبر: ٥ ضربات على الظهر + ٥ ضغطات على البطن (هايمليك) من ورا، وكرر لحد ما يخرج الجسم.','لو فقد الوعي: ابدأ الإنعاش (CPR) واطلب الطوارئ فورًا.','متخلّيش صوابعك تدور جوه الزور بشكل أعمى — ممكن تزقّ الحاجة لجوه.'],
+    danger:['أي اختناق وقف التنفس','فقدان وعي','صوت صفير مستمر بعد خروج الحاجة']},
+   {id:'burn', emoji:'🔥', t:'حرق أو سكب ماء ساخن',
+    steps:['بعد عن مصدر الحرارة فورًا واقلع الهدوم المبلولة بالحاجة الساخنة (مش اللي لازقة في الجلد).','برّد بماء جاري فاتر لمدة ٢٠ دقيقة — ده أهم خطوة.','متحطش تلج ولا معجون ولا زيت ولا قهوة.','غطّي بمنديل نضيف أو بلاستيك غذائي مش لازق.','لو أكبر من كف إيد الطفل، أو في الوجه/الكف/المفاصل، أو فقاعات: طبيب فورًا.'],
+    danger:['حرق واسع أو عميق','حرق في الوجه أو مجرى التنفس','كهرباء أو مواد كيماوية','أي حرق في طفل أقل من سنة']},
+   {id:'poison', emoji:'☠️', t:'بلع دواء أو مادة كيماوية',
+    steps:['شيل المادة من إيده، وخد العلبة أو صورة المادة معاك.','متحاولش تخلّيه يستفرغ من نفسك.','متديش لبن أو ميه إلا لو الطبيب قال.','اتصل بمركز السموم أو الطوارئ فورًا واسأل عن الإجراء.','لو المادة على الجلد أو العين: اغسل بماء جاري ١٥ دقيقة.'],
+    danger:['أي بلع لدواء أو كلور أو منظفات أو بطاريات','قيء أو نعاس أو تشنج','حرقان في الفم أو الزور']},
+   {id:'head', emoji:'🤕', t:'وقع على راسه',
+    steps:['اطمنه وحضنه، وحط كمادة باردة ١٠ دقايق.','راقبه ساعتين: هل بيلعب ويتكلم طبيعي؟','متسيبهوش ينام لوحده في أول ساعتين لو الضربة قوية.'],
+    danger:['قيء متكرر','نعاس غير طبيعي أو صعوبة إيقاظه','بؤبؤ عين مختلف عن التانية','سائل شفاف أو دم من الأنف أو الودن','تشنج أو ضعف في طرف','فقدان وعي ولو ثواني']},
+   {id:'seizure', emoji:'⚡', t:'تشنج / كحة أو حرارة عالية',
+    steps:['سيبه على الأرض في مكان آمن بعيد عن الحواف.','لفه على جنبه بعد ما يهدى عشان الممرات الهوائية.','متثبتش جسمه ومتحطش حاجة في بقه.','احسب المدة بالساعة — المدة مهمة للطبيب.','لو أول مرة أو أكتر من ٥ دقايق: طوارئ.']},
+   {id:'bite', emoji:'🦷', t:'الطفل بيعضّ في الحضانة',
+    steps:['افصل بينهم بهدوء من غير صراخ، وطمّن الطفل اللي اتعض.','حط كمادة باردة على مكان العضة.','اتكلم مع الطفل البايعض بعيد عن الأطفال: «إنت زعلان؟ إيدك متضربش، إحنا بنقول بالكلام».','دور على السبب: تعب، سنة، زحمة، طفل واخد لعبته، أو حاجة في الضروس.','اتفق مع الحضانة على نفس الرد ونفس الكلمات.','متخلّيش العض أسلوب للفت النظر — زوّد المدح في اللحظات الهادية.']},
+   {id:'nose', emoji:'🩸', t:'رعاف (دم من الأنف)',
+    steps:['خليه يقعد ويوطّي راسه لقدام (مش لفوق).','اقبض على الجزء الطري من الأنف ١٠ دقايق من غير ما تسيبه.','كمادة باردة على الجبهة أو الرقبة.','لو استمر أكتر من ٢٠ دقيقة أو بعد ضربة قوية: طبيب.']}
+  ]},
+ en:{t:'What do I do if...?', d:'Sudden situations that need fast, correct action. Each card has ordered steps and the signs that mean go to emergency now.',
+  callout:'Any danger to breathing or consciousness: call emergency services immediately (911 or 997 in Saudi Arabia, 123 in Egypt).',
+  items:[
+   {id:'lost', emoji:'🛍️', t:'Your child is lost in a mall or crowd',
+    steps:['Before leaving home, photograph the child in the morning in the clothes they are wearing — it saves time.','Teach the "stand still" rule: if you cannot find me, stay in the same place and do not move.','Teach them to look for a mother with children or uniformed security, and talk to no one else.','Teach your phone number from age four (a little song works).','If lost: alert security at once, ask for an announcement with the description, and close the exits.','Ask cashiers and door security, not passers-by.','Do not leave the spot where you separated — children usually come back to it.']},
+   {id:'fever', emoji:'🌡️', t:'Sudden fever',
+    steps:['Measure with a thermometer (under the arm, or rectal for the youngest).','Remove extra clothes, give plenty of fluids, water in small amounts.','A fever reducer at the dose for their weight (paracetamol or ibuprofen) — do not mix them without a doctor.','Under three months: any fever means a doctor now, no exception.','Watch for the danger signs below.'],
+    danger:['40C or above, or lasting more than three days','A seizure','Stiff neck or refusing all feeds','A rash that does not fade when pressed','Difficulty breathing or unusual drowsiness','Very little urine or sunken eyes']},
+   {id:'choking', emoji:'😮', t:'Choking (something in the throat)',
+    steps:['If they are coughing strongly: leave them to cough — a cough clears better than anything you do.','If they cannot cough, breathe or make a sound: start now.','Under one year: five back blows between the shoulder blades head-down plus five chest thrusts, repeat.','Older child: five back blows plus five abdominal thrusts (Heimlich) from behind, repeat until it comes out.','If they become unconscious: start CPR and call emergency services at once.','Do not blindly finger-sweep the throat — it can push the object deeper.'],
+    danger:['Any choking that stops breathing','Loss of consciousness','Persistent wheeze after it comes out']},
+   {id:'burn', emoji:'🔥', t:'A burn or scalding',
+    steps:['Move away from the heat at once and remove clothing soaked in the hot liquid (not clothing stuck to skin).','Cool with running lukewarm water for 20 minutes — the most important step.','No ice, toothpaste, oil or coffee.','Cover with a clean cloth or non-stick cling film.','Bigger than the child\'s palm, or on the face, hand or joints, or any blister: see a doctor now.'],
+    danger:['A large or deep burn','A burn on the face or airway','Electrical or chemical burns','Any burn in a child under one year']},
+   {id:'poison', emoji:'☠️', t:'Swallowed medicine or a chemical',
+    steps:['Take the substance away and bring the container or a photo with you.','Do not make them vomit on your own.','Do not give milk or water unless a doctor says so.','Call poison control or emergency services at once and ask what to do.','On skin or in the eye: rinse with running water for 15 minutes.'],
+    danger:['Any swallowed medicine, bleach, cleaner or battery','Vomiting, drowsiness or a seizure','Burning in the mouth or throat']},
+   {id:'head', emoji:'🤕', t:'A fall on the head',
+    steps:['Comfort and hug them, and hold a cold pack for ten minutes.','Watch for two hours: are they playing and talking normally?','Do not let them sleep alone in the first two hours after a hard knock.'],
+    danger:['Repeated vomiting','Unusual drowsiness or hard to wake','One pupil different from the other','Clear fluid or blood from the nose or ear','A seizure or weakness on one side','Any loss of consciousness, even seconds']},
+   {id:'seizure', emoji:'⚡', t:'A seizure (with fever or without)',
+    steps:['Lay them on the floor somewhere safe, away from edges.','Turn them on their side once it stops, to protect the airway.','Do not restrain the body and put nothing in the mouth.','Time it — the duration matters to the doctor.','First ever seizure, or longer than five minutes: emergency.']},
+   {id:'bite', emoji:'🦷', t:'Your child bites at nursery',
+    steps:['Separate them calmly without shouting, and comfort the child who was bitten.','Hold a cold pack on the bite.','Talk to the biting child away from the others: "you were upset? hands do not hit, we use words".','Look for the reason: tiredness, teething, crowding, a toy taken, or back teeth coming.','Agree the same response and the same words with the nursery.','Do not let biting become the way to get attention — increase praise in calm moments.']},
+   {id:'nose', emoji:'🩸', t:'A nosebleed',
+    steps:['Sit them up and lean the head forward (not back).','Pinch the soft part of the nose for ten minutes without letting go.','A cold pack on the forehead or neck.','More than 20 minutes, or after a hard knock: see a doctor.']}
+  ]}
+};
+
+
+
+/* ================= قسم الأمهات ================= */
+DATA.mothers = {
+ id:"mothers", emoji:"🤰",
+ ar:{t:"قسم الأمهات", d:"الحمل، الرضاعة، الفطام، وتدريب الحمام — خطوات عملية من غير كلام كتير.",
+  secs:[
+   {emoji:"🤰", t:"الحمل: أساسيات مهمة", pts:["حمض الفوليك من قبل الحمل وأول ٣ شهور (حسب وصف الطبيب).","متابعة منتظمة: تحاليل، سونار، وسكر حمل في وقته.","أكل متوازن + حديد + كالسيوم، وتقليل الكافيين.","حركة خفيفة يوميًا (مشي ٢٠–٣٠ دقيقة) لو الطبيب سمح.","نوم كافي ورفع الرجلين لو تورم بسيط."]},
+   {emoji:"🤱", t:"الرضاعة الطبيعية", pts:["البداية الصح: فم الطفل واسع وشفايفه مقلوبة، ودقه في الفم مش الحلمة بس.","الرضاعة عند الطلب في أول أسابيع — ٨–١٢ مرة في اليوم طبيعي.","علامات كفاية اللبن: بلل ٦+ حفاضات، زيادة وزن، وهدوء بعد الرضعة.","تشققات: لبنة من آخر الرضعة + تصحيح الوضعية + تهوية.","احتقان: كمادات دافية قبل وبعد، ورضاعة متكررة.","الأم محتاجة ميه ونوم ومساعدة — الرضاعة مش مسؤولية الأم لوحدها."]},
+   {emoji:"🥣", t:"الفطام وإدخال الأكل", pts:["البداية عند ٦ شهور مع علامات الاستعداد (يقعد بمساعدة، يهتم بالأكل، لسانه ميدفعش).","ابدأ بأكل مطحون/مهروس مرة في اليوم وكميات صغيرة.","كل ٣–٤ أيام نوع جديد لمراقبة الحساسية.","ممنوع العسل قبل سنة، وممنوع الملح والسكر المضاف.","اللبن البقري مش شراب أساسي قبل سنة (زبادي وجبنة مسموح).","الرضاعة تفضل أساس التغذية لحد سنة، والأكل تدريب."]},
+   {emoji:"🚽", t:"تدريب الحمام", pts:["ابدأ بين ٢ و٣ سنين، مع علامات الاستعداد: يجلس هادي، يعلّمك إنه عمل، يقلّد.","اشترِ قاعدة حمام صغيرة وخليه يختارها.","خطة ٣ أيام: هدوم قطنية، مواعيد كل ساعة، ومفيش عقاب على الحادثة.","امدح المحاولة مش بس النتيجة.","الحوادث طبيعية لشهور — نضّف بهدوء وقول «الجاي أحسن».","متستخدمش الحمام كعقاب أو مكافأة كبيرة."]}
+  ],
+  tips:["كل طفل مختلف: الجدول الزمني دليل مش امتحان.","لو حاسة بقلق أو اكتئاب بعد الولادة، ده حقيقي ومحتاج دعم — اتكلمي مع طبيب.","اطلبي مساعدة عملية من الشريك والأهل، مش نصائح بس."]},
+ en:{t:"Mothers section", d:"Pregnancy, breastfeeding, weaning and potty training — practical steps without the noise.",
+  secs:[
+   {emoji:"🤰", t:"Pregnancy: what matters", pts:["Folic acid before pregnancy and through the first three months (as your doctor advises).","Regular check-ups: blood tests, ultrasound, and gestational diabetes screening on time.","A balanced diet plus iron and calcium, and less caffeine.","Light daily movement (a 20–30 minute walk) if your doctor agrees.","Enough sleep and legs raised for mild swelling."]},
+   {emoji:"🤱", t:"Breastfeeding", pts:["A good start: a wide mouth, lips flanged, and the nipple deep in the mouth, not just the tip.","Feed on demand in the first weeks — 8–12 times a day is normal.","Signs of enough milk: six or more wet nappies, weight gain, and calm after feeds.","Cracked nipples: a little milk at the end of the feed, fix the latch, air-dry.","Engorgement: warm compresses before and after, and frequent feeding.","A mother needs water, sleep and help — feeding is not hers alone."]},
+   {emoji:"🥣", t:"Weaning and starting solids", pts:["Start at six months with readiness signs (sits with support, interested in food, tongue no longer pushes it out).","Begin with one mashed meal a day and small amounts.","One new food every 3–4 days to watch for allergy.","No honey before one year, and no added salt or sugar.","Cow's milk is not a main drink before one year (yoghurt and cheese are fine).","Milk stays the main nutrition to one year; food is practice."]},
+   {emoji:"🚽", t:"Potty training", pts:["Start between two and three, with readiness signs: can sit calmly, tells you they have been, copies you.","Buy a small potty and let the child choose it.","A three-day plan: cotton clothes, a trip every hour, no punishment for accidents.","Praise the attempt, not only the result.","Accidents are normal for months — clean up calmly and say \"next time is better\".","Never use the potty as punishment or a big reward."]}
+  ],
+  tips:["Every child differs: the timeline is a guide, not an exam.","If you feel anxious or low after birth, that is real and needs support — talk to a doctor.","Ask for practical help from your partner and family, not just advice."]}
+};
+
+/* ================= المراهقون والأجهزة ================= */
+DATA.teenTech = {
+ id:"teenTech", emoji:"📱",
+ ar:{t:"المراهقون والأجهزة والألعاب", d:"حدود وحوار بدون معارك. القاعدة: اتفاق مكتوب + بديل حقيقي + حوار مفتوح.",
+  secs:[
+   {emoji:"🤝", t:"اتفاق مكتوب (أهم خطوة)", pts:["اكتب الاتفاق مع المراهق مش عليه: وقت الاستخدام، الأماكن الممنوعة (وقت الأكل والنوم)، ووقت العائلة.","الحدود بالنتائج المتفق عليها مش بالتهديد.","الأجهزة بره الغرفة وقت النوم — للكل، الكبار كمان.","خصوصية مقابل أمان: «مش هفتش جهازك، لكن لو في خطر (تهديد/تحرش/إيذاء) هنتدخل ونتكلم»."]},
+   {emoji:"🎮", t:"الألعاب: كيف تتعامل", pts:["العب معاه لعبة واحدة — ده يفتح باب الحوار أكتر من ١٠٠ محاضرة.","اتفق على وقت الجلسة قبل بدايتها، وبلّغ قبل النهاية بـ١٠ دقايق.","العصبية بعد الخسارة طبيعية — علّمه يوقف ٥ دقايق بدل ما يكسر الحاجات.","ممنوع الشراء داخل اللعبة بدون موافقة مكتوبة.","احترس من اللعب الليلي الممتد: النوم أولوية."]},
+   {emoji:"📵", t:"علامات تحتاج تدخل", pts:["سحب من العيلة والأصدقاء، ونوم مقلوب، ودرجات بتنزل فجأة.","كلام عن إيذاء نفسه أو انتحار — ده مش دلع، ده نداء. اتكلم بهدوء واطلب مختص فورًا.","تحرش أو تهديد أو ابتزاز إلكتروني: خد سكرين شوت، بلّغ، ومتحذفش الدليل.","محتوى عنيف أو إباحي متكرر: مش محاضرة — حوار عن الاحترام والحدود."]},
+   {emoji:"💬", t:"جمل تفتح الحوار", pts:["«إيه أحسن حاجة حصلت في اللعبة النهاردة؟»","«مين أكتر حد بتحب تلعب معاه؟»","«إيه الحاجة اللي في الموبايل بتخليك مش قادر تسيبه؟»","«أنا مش فاهم اللعبة دي، علمني.»","وقت الحوار: في العربية أو وانت بتعمل حاجة — مش عين في عين على الترابيزة."]}
+  ],
+  rules:["القدوة: لو إنت على الموبايل ٤ ساعات، الكلام مش هيمشي.","ممنوع السخرية أو المقارنة بأخواته.","الحدود تتكلم في وقت هادي، والنتيجة تنفّذ بهدوء.","المراهق اللي حاسس إنه مسموع بيقلّ اللجوء للشاشة."]},
+ en:{t:"Teens, devices and games", d:"Limits and dialogue without battles. The rule: a written agreement plus a real alternative plus open talk.",
+  secs:[
+   {emoji:"🤝", t:"A written agreement (the most important step)", pts:["Write it with the teen, not on them: usage time, off-limits places (meals and sleep), and family time.","Limits carry agreed consequences, not threats.","Devices outside the bedroom at night — for everyone, adults included.","Privacy in exchange for safety: \"I will not search your phone, but if there is real danger (threats, abuse, harm) we step in and talk\"."]},
+   {emoji:"🎮", t:"Games: how to handle them", pts:["Play one game with them — that opens more doors than a hundred lectures.","Agree the session length before it starts, and give a ten-minute warning.","Anger after losing is normal — teach a five-minute pause instead of breaking things.","No in-game purchases without written agreement.","Watch late-night sessions: sleep comes first."]},
+   {emoji:"📵", t:"Signs that need action", pts:["Withdrawing from family and friends, a flipped sleep pattern, grades dropping suddenly.","Talk of self-harm or suicide is not attention seeking, it is a call. Stay calm and get professional help now.","Online abuse, threats or blackmail: take screenshots, report, and do not delete the evidence.","Repeated violent or pornographic content: not a lecture — a conversation about respect and limits."]},
+   {emoji:"💬", t:"Lines that open a conversation", pts:["\"What was the best thing that happened in the game today?\"","\"Who do you most like playing with?\"","\"What is it about the phone that makes it hard to put down?\"","\"I do not understand this game, teach me.\"","Talk in the car or while doing something — not eye to eye across a table."]}
+  ],
+  rules:["Example first: if you are on your phone four hours a day, words will not work.","No sarcasm and no comparing them with siblings.","Discuss limits in a calm moment; apply consequences calmly.","A teen who feels heard turns to the screen less."]}
+};
+
+/* ================= الأسئلة المحرجة ================= */
+DATA.awkward = {
+ id:'awkward', emoji:'🙈',
+ ar:{t:'الأسئلة المحرجة اللي بيسألها الأطفال', d:'إزاي ترد على كل سؤال حسب السن — إجابة قصيرة وصادقة على قد السؤال، من غير كذب ومن غير محاضرة.',
+  rule:'القاعدة الذهبية: اسأله الأول «إنت فاكر إيه؟» — غالبًا السؤال أبسط مما تتخيل. جاوب على قد السؤال، وبصدق، وبعدها اسكت.',
+  items:[
+   {t:'«أنا جيت منين؟» (٣–٥ سنوات)', a:'«إنت كنت في بطن ماما، وكبرت لحد ما بقيت جاهز تخرج، وربنا خلّاك.» كفاية جدًا في السن ده. لو سأل تاني: «تعالى نقرأ الكتاب ده مع بعض».'},
+   {t:'نفس السؤال (٦–٩ سنوات)', a:'أضف الحقيقة العلمية بشكل بسيط: «ماما وبابا بيحبوا بعض، وربنا بيخلق البيبي جوه بطن ماما.» ومتفصّلش أكتر من سؤاله.'},
+   {t:'نفس السؤال (١٠–١٣)', a:'جاوب علميًا وبهدوء وبأسماء صح: «البيبي بيكبر من خلية من الأب والأم.» واستخدم كتاب أو فيديو تعليمي مناسب بدل محاضرة.'},
+   {t:'«ليه حد مات؟ فين بيروح؟»', a:'«لما حد يموت جسمه بيقف عن الشغل، وإحنا بنفتقده. عندنا إيمان إن اللي بيحبهم ربنا في مكان أحسن.» اسمح له يعيط ويسأل. متقولش «سافر» — الطفل بيستنى رجوعه.'},
+   {t:'«إنتو هتتطلقوا؟»', a:'«إحنا بنختلف أحيانًا، بس إحنا مسؤولين عنك ومش هنسيبك.» متوعدش بحاجة مش مضمونة، وطمنه إنه مش السبب.'},
+   {t:'«ليه في ناس فقيرة وناس غنية؟»', a:'«الفلوس بتختلف من حد لحد، وده مش معناه إن حد أحسن من حد. إحنا نقدر نساعد.» اربطها بفعل: صدقة أو مساعدة جار.'},
+   {t:'«ربنا فين؟ ليه مش شايفه؟»', a:'«ربنا مش زي أي حاجة إحنا شايفينها، بس هو قريب وبيسمعنا.» متستخدمش الخوف أبدًا في الكلام عن ربنا.'},
+   {t:'«إيه ده؟» (ويسأل عن جسمه)', a:'سمّي الأعضاء بأسمائها الصح من غير خجل: «ده عضو خاص، محدش يلمسه غيرك أو الدكتور.» وعلّمه قاعدة الجسد: مفيش سرّ في اللمس.'},
+   {t:'«ليه لازم أطيعك؟»', a:'«مش عشان أنا أقوى، عشان أنا مسؤول عن أمانك. ولما تكبر هتفهم السبب أكتر.» ده أفضل من «عشان أنا قلت».'},
+   {t:'«إنت بتحب أخويا أكتر مني؟»', a:'«بحبكم كلكم، وكل واحد فيكم ليه حاجة بحبها فيه.» وبلاش تشرح كتير — الحضن أهم.'}],
+  tips:['لو مش عارف الإجابة: «سؤال حلو، خليني أفكر وأرد عليك بكرة» — وارجع له فعلًا.','لو حسيت بالحرج: خد نفس، والحرج بتاعك مش هيبان لو جاوبت بجملة قصيرة.','الطفل اللي بيسأل ومش بيتخض، بيرجع يسأل وانت أكبر سند له في المراهقة.']},
+ en:{t:'The awkward questions children ask', d:'How to answer by age — short, honest, only as much as the question needs, with no lies and no lecture.',
+  rule:'The golden rule: ask first "what do you think?" — the question is usually simpler than you imagine. Answer only what was asked, honestly, then stop.',
+  items:[
+   {t:'"Where did I come from?" (ages 3–5)', a:'"You were in mummy\'s tummy, you grew until you were ready to come out, and Allah made you." That is plenty at this age. If they ask again: "let us read this book together."'},
+   {t:'The same question (ages 6–9)', a:'Add the simple science: "mummy and daddy love each other, and Allah creates the baby inside mummy\'s tummy." Do not go further than the question.'},
+   {t:'The same question (ages 10–13)', a:'Answer scientifically and calmly with correct names: "a baby grows from a cell from the father and a cell from the mother." Use a suitable book or educational video instead of a lecture.'},
+   {t:'"Why did someone die? Where do they go?"', a:'"When someone dies their body stops working, and we miss them. We believe that those God loves are in a better place." Let them cry and ask. Never say "they travelled" — the child waits for them to come back.'},
+   {t:'"Are you going to divorce?"', a:'"We disagree sometimes, but we are responsible for you and we will not leave you." Do not promise something you cannot guarantee, and reassure them it is not their fault.'},
+   {t:'"Why are some people poor and some rich?"', a:'"Money is different from one person to another, and that does not make anyone better. We can help." Tie it to an action: a donation or helping a neighbour.'},
+   {t:'"Where is God? Why can I not see Him?"', a:'"God is not like anything we can see, but He is near and hears us." Never use fear when talking about God.'},
+   {t:'"What is this?" (asking about their body)', a:'Name body parts correctly without shame: "that is a private part; nobody touches it except you or a doctor." Teach the body rule: no secrets about touch.'},
+   {t:'"Why should I obey you?"', a:'"Not because I am stronger, because I am responsible for your safety. When you are older you will understand more." Better than "because I said so".'},
+   {t:'"Do you love my brother more than me?"', a:'"I love all of you, and each of you has something I love." Do not over-explain — a hug matters more.'}],
+  tips:['If you do not know: "good question, let me think and answer tomorrow" — and do come back to it.','If you feel embarrassed: breathe; your embarrassment will not show if you answer in one short sentence.','A child who asks and is not shut down keeps asking — and that is your best asset in the teen years.']}
+};
+
+
+
+/* ================= نصائح للأب ================= */
+DATA.father = {
+ id:"father", emoji:"👨",
+ ar:{t:"نصائح للأب", d:"دورك مش «مساعد» — إنت شريك كامل. الحضور مش ساعات طويلة، حضور مركّز.",
+  secs:[
+   {emoji:"⏱️", t:"١٥ دقيقة تركيز كامل", pts:["١٥ دقيقة كل يوم بدون موبايل وبإهتمام كامل تساوي ساعات مشتتة.","خليها في نفس الوقت كل يوم (قبل النوم أو بعد العصر).","الطفل هو اللي يختار اللعبة — ده اللي بيبني الثقة."]},
+   {emoji:"🤼", t:"اللعب الخشن الآمن", pts:["العرض والزحلقة واللعب الخشن المنضبط بيبني الثقة والتنظيم الحسي.","قواعد: مفيش ضرب، ولو الطفل قال «كفاية» نقف فورًا — ده تدريب على الموافقة والحدود.","متبدأش لعب خشن قبل النوم."]},
+   {emoji:"🤝", t:"الاتساق مع الأم", pts:["اتفقوا على ٣ قواعد أساسية وطبقوها بنفس الشكل.","متصححش كلام الأم قدام الطفل — اتفقوا بعدين.","الخلاف بين الأبوين قدام الطفل بيقل أمانه أكتر من أي عقاب."]},
+   {emoji:"💬", t:"الكلام والاحترام", pts:["كلّم بنتك عن جسمها وحدودها من غير خجل — ده بيحميها.","ابنك محتاج يشوفك بتعتذر لما تغلط.","اسأل «إيه رأيك؟» في قرارات تخصه من ٦ سنين.","ممنوع السخرية أو التقليل من الأم قدام الأطفال — ولو هزار."]},
+   {emoji:"🌙", t:"الروتين اللي بيفرق", pts:["حصة الحكاية قبل النوم بتاعتك — ١٠ دقايق تبني علاقة عمر.","المدرسة والواجب: وجودك في المتابعة مش في العقاب.","يوم في الأسبوع للطفل لوحده معاك."]}
+  ],
+  tips:["الحضور الذهني أهم من عدد الساعات.","الأب اللي بيتكلم عن مشاعره بيعلّم ابنه إن الرجولة مش كتمان.","لو مسافر أو مشغول: مكالمة فيديو ثابتة كل يوم في نفس الوقت.","مقارنة الأبناء ببعض بتدمر الأخوة — امدح كل واحد في حاجة خاصة بيه."]},
+ en:{t:"Notes for fathers", d:"You are not a helper, you are a full partner. Presence is not long hours, it is focused attention.",
+  secs:[
+   {emoji:"⏱️", t:"Fifteen focused minutes", pts:["Fifteen minutes a day with no phone and full attention beats hours of distraction.","Keep it at the same time each day (before bed or after work).","Let the child pick the game — that is what builds trust."]},
+   {emoji:"🤼", t:"Safe rough play", pts:["Wrestling, swinging and controlled rough play build trust and sensory regulation.","Rules: no hitting, and when the child says \"enough\" you stop at once — that teaches consent and limits.","No rough play right before bed."]},
+   {emoji:"🤝", t:"Consistency with the mother", pts:["Agree three core rules and apply them the same way.","Do not correct the mother in front of the child — agree afterwards.","Conflict between parents in front of a child erodes security more than any punishment."]},
+   {emoji:"💬", t:"Talk and respect", pts:["Talk to your daughter about her body and boundaries without shame — it protects her.","Your son needs to see you apologise when you are wrong.","Ask \"what do you think?\" about decisions that concern them from age six.","No sarcasm or belittling of the mother in front of the children, even as a joke."]},
+   {emoji:"🌙", t:"Routines that matter", pts:["The bedtime story is yours — ten minutes builds a lifetime bond.","School and homework: be present in the follow-up, not in the punishment.","One day a week alone with each child."]}
+  ],
+  tips:["Mental presence matters more than the number of hours.","A father who names his feelings teaches his son that strength is not silence.","If you travel or work late: a fixed video call at the same time daily.","Comparing siblings destroys brotherhood — praise each for something of their own."]}
+};
+
+/* ================= قصص الأنبياء والصحابة ================= */
+DATA.prophets = {
+ id:'prophets', emoji:'📜',
+ ar:{t:'قصص الأنبياء والصحابة للأطفال', d:'حكايات مبسطة بالكلام السهل، وفي آخر كل قصة «الدرس» اللي الطفل ياخده معاه. بدون أي تصوير للأنبياء.',
+  note:'القصص مختصرة بأسلوب تعليمي للأطفال، والتفاصيل الكاملة في القرآن والسيرة.',
+  items:[
+   {emoji:'🌍', t:'آدم عليه السلام — أول إنسان', s:'ربنا خلق آدم من طين، وعلّمه أسماء كل حاجة، وأمر الملائكة تسجد له. آدم عاش في الجنة هو وزوجته حواء، وبعدين غلط غلطة، وربنا علّمه كلمات استغفر بيها، فغفر له وبدأت الحياة على الأرض.', l:'الغلط مش نهاية الحكاية — الاعتذار والاستغفار باب دايماً مفتوح.'},
+   {emoji:'🚢', t:'نوح عليه السلام — السفينة', s:'نوح فضل يدعو قومه ٩٥٠ سنة بصبر، وقليل هم اللي آمنوا. ربنا أمره يبني سفينة كبيرة، وشال فيها المؤمنين ومن كل الحيوانات زوجين. وجاء الطوفان، ونجا اللي في السفينة.', l:'الصبر سنين طويلة بيفرق، واللي بيعمل الصح مش لازم يكون كتير.'},
+   {emoji:'🕋', t:'إبراهيم عليه السلام — البحث عن الحق', s:'إبراهيم كان بيفكر في مين خلق الكون. شاف الشمس والقمر والنجوم، وفهم إنهم كلهم بيغيبوا، فمش ممكن يكونوا هم الإله. وقرر يعبد الله وحده، ووقف في وش القوم اللي بيعبدوا الأصنام لوحده.', l:'التفكير والعقل هدية — استخدمهم في الوصول للحق.'},
+   {emoji:'🌊', t:'موسى عليه السلام — البحر بينشق', s:'موسى كبر في قصر فرعون، وربنا كلّمه وطلب منه يواجه فرعون بالكلام اللين. فرعون رفض، وجمع جيشه. موسى مشى بالبحر، وربنا أمر البحر ينشق طريق، فعبر المؤمنون ونجوا.', l:'الخوف طبيعي، لكن الثقة في ربنا بتخليك تكمل.'},
+   {emoji:'🌙', t:'يوسف عليه السلام — من البئر للقصر', s:'يوسف كان صغير، وأخواته رمُوه في البئر من الغيرة. اتلقّط واتبيع، واتهموه ظلمًا، ودخل السجن سنين وهو بريء. صبر، وفي الآخر ربنا رفعه وبقى مسؤول عن خزائن مصر، وسامح أخواته.', l:'الأمانة والصبر بيرفعوا الإنسان، والمسامحة قوة مش ضعف.'},
+   {emoji:'🕊️', t:'محمد ﷺ — الصادق الأمين', s:'النبي محمد اتولد في مكة، واتعرف بالصدق والأمانة حتى قبل ما يبقى نبي. نزل عليه القرآن في غار حراء، وبدأ يدعو الناس للتوحيد والأخلاق، وصبر على الأذى، وبعدين دخل مكة فاتحًا وقال لأهلها «اذهبوا فأنتم طلقاء».', l:'الصدق والأخلاق قبل أي حاجة، والقوة الحقيقية إنك تقدر تسامح.'},
+   {emoji:'🕌', t:'أبو بكر الصديق — أول من صدّق', s:'لما الناس كذّبوا النبي، أبو بكر قال: «لو قال فقد صدق». صحبه في الهجرة، وكان بيصدق بأمواله كلها في سبيل الله.', l:'الصداقة الحقيقية إنك تقف مع صاحبك وقت الصعب.'},
+   {emoji:'⚖️', t:'عمر بن الخطاب — العدل', s:'عمر كان شديد في الحق، ولما بقى خليفة كان بيمشي بالليل يتفقد الناس، وسمّوه «الفاروق» لأنه بيفرق بين الحق والباطل.', l:'القوة الحقيقية إنك تستخدمها في العدل والرحمة.'},
+   {emoji:'🎙️', t:'بلال بن رباح — الصوت اللي مبيتعبش', s:'بلال كان عبدًا، وعُذّب في مكة عشان إيمانه، ووقف يقول «أحد أحد». اشتراه أبو بكر وأعتقه، وبعدين بقى أول مؤذن في الإسلام، وصوته وصل من فوق الكعبة.', l:'الكرامة مش في اللون أو الحال — في المبدأ اللي بتمسك بيه.'},
+   {emoji:'📚', t:'سلمان الفارسي — رحلة البحث', s:'سلمان ساب بلده ودار بين البلاد يدور على الحق، لحد ما وصل للمدينة والتقى النبي، وآمن. النبي قال عنه «سلمان منا أهل البيت».', l:'البحث عن الحق رحلة، ومش عيب تسأل وتدور.'}],
+  ask:['«إيه أكتر حاجة عجبتك في القصة؟»','«إيه اللي كان صعب على النبي في القصة؟»','«إحنا نقدر نعمل زي إيه في بيتنا من الدرس؟»']},
+ en:{t:'Stories of the prophets and companions', d:'Simple stories in easy language, each ending with the lesson the child keeps. No depictions of prophets.',
+  note:'The stories are short and educational; the full details are in the Quran and the biography.',
+  items:[
+   {emoji:'🌍', t:'Adam — the first human', s:'God created Adam from clay, taught him the names of all things, and asked the angels to bow to him. Adam lived in paradise with Eve, then made a mistake. God taught him words of forgiveness, he repented, and life on earth began.', l:'A mistake is not the end of the story — saying sorry stays open.'},
+   {emoji:'🚢', t:'Nuh — the ark', s:'Nuh called his people for 950 years with patience, and few believed. God told him to build a great ark and take the believers and a pair of every animal. The flood came, and those in the ark were saved.', l:'Patience over long years matters, and doing right does not need a crowd.'},
+   {emoji:'🕋', t:'Ibrahim — searching for the truth', s:'Ibrahim thought about who created the universe. He saw the sun, the moon and the stars and understood that they all set, so they cannot be God. He chose to worship God alone and stood against the idols by himself.', l:'A thinking mind is a gift — use it to reach the truth.'},
+   {emoji:'🌊', t:'Musa — the sea splits', s:'Musa grew up in Pharaoh\'s palace, and God spoke to him and asked him to face Pharaoh with gentle words. Pharaoh refused and gathered his army. Musa walked to the sea, God parted it into a path, and the believers crossed and were saved.', l:'Fear is normal; trust is what lets you keep going.'},
+   {emoji:'🌙', t:'Yusuf — from the well to the palace', s:'Yusuf was young when his brothers threw him in a well out of jealousy. He was found and sold, was accused unfairly, and spent years in prison innocent. He was patient, and in the end God raised him to be in charge of Egypt\'s stores, and he forgave his brothers.', l:'Honesty and patience lift a person, and forgiveness is strength, not weakness.'},
+   {emoji:'🕊️', t:'Muhammad ﷺ — the truthful and trustworthy', s:'The Prophet Muhammad was born in Mecca and was known for honesty before prophethood. The Quran came to him in the cave of Hira, and he called people to one God and good character. He was patient under harm, and when he entered Mecca he said to its people: "go, you are free".', l:'Honesty and character come before everything, and real strength is being able to forgive.'},
+   {emoji:'🕌', t:'Abu Bakr — the first to believe', s:'When people denied the Prophet, Abu Bakr said: "if he said it, he spoke the truth". He travelled with him in the migration and spent his wealth for the faith.', l:'A real friend stands with you in the hard times.'},
+   {emoji:'⚖️', t:'Umar — justice', s:'Umar was firm for the truth. When he became leader he walked the streets at night checking on people, and was called al-Faruq, the one who separates truth from falsehood.', l:'Real strength is using power for justice and mercy.'},
+   {emoji:'🎙️', t:'Bilal — the voice that never tired', s:'Bilal was enslaved and tortured in Mecca for his faith, repeating "one, one". Abu Bakr bought and freed him, and he became the first to call the prayer, his voice reaching out from above the Kaaba.', l:'Dignity is not in colour or status — it is in the principle you hold.'},
+   {emoji:'📚', t:'Salman the Persian — a search for truth', s:'Salman left his homeland and travelled between lands searching for the truth until he reached Medina, met the Prophet and believed. The Prophet said of him: "Salman is one of us".', l:'Seeking truth is a journey, and asking is never shameful.'}],
+  ask:['"What did you like most in the story?"','"What was hard for the prophet in the story?"','"What could we do at home from the lesson?"']}
+};
+
+
+
+/* ================= بودكاست غرس ================= */
+DATA.podcast = {
+ id:'podcast', emoji:'🎧',
+ ar:{t:'بودكاست غرس', d:'كل حلقة نصيحة واحدة في دقيقتين. النص مكتوب تحت كل حلقة — اسمعه من غير شاشة وانت في العربية.',
+  soon:'النسخة الصوتية بتتسجل حاليًا — النص جاهز تحت كل حلقة.',
+  play:'استمع (قارئ الصوت)', stop:'وقف',
+  eps:[
+   {n:1, t:'الوصية اللي بتغيّر البيت: امدح ٣ مرات', s:'النهاردة هنتكلم عن حاجة واحدة بس: قاعدة ٣ مقابل ١. كل مرة تعاقب فيها طفلك، لازم تكون مدحته ٣ مرات على سلوك صح. ليه؟ لأن الطفل اللي بيسمع «لأ» أكتر من «برافو» بيقفل ودانه. جرب بكرة: قبل ما تقول «متعملش كده»، قول «شكرًا إنك عملت كذا». وامدح السلوك المحدد، مش «إنت شاطر» — «إنت رتبت اللعب لوحدك، ده تنظيم حلو». في آخر اليوم، عُد: كام مرة مدح وكام مرة عتاب؟ لو المدح أقل، ده الرقم اللي هتشتغل عليه الأسبوع ده.'},
+   {n:2, t:'الغضب: إيه اللي بيحصل في دماغ طفلك', s:'وقت الغضب، الجزء المسؤول عن التفكير في دماغ الطفل بيقفل تقريبًا، والجزء المسؤول عن المشاعر بيشتغل. معنى ده إن المحاضرة في لحظة الغضب مش بتوصل. الحل: اسمّي المشاعر، واقعد جنبه، ومتتكلمش كتير. جملة واحدة تكفي: «إنت زعلان عشان اللعبة اتكسرت». بعد ما يهدى — وده ممكن ياخد ١٠ دقايق — ابدأ الكلام. لو حاولت تعلّمه وقت الغضب، هتزود الغضب مش هتقلله.'},
+   {n:3, t:'النوم: ٣ حاجات بتفرق أكتر من أي حاجة', s:'لو طفلك مش بينام، ابدأ بالتلاتة دول: وقت نوم ثابت كل يوم حتى الجمعة، وروتين ٢٠ دقيقة قبل النوم (حمام، بيجامة، حكاية)، وممنوع شاشة قبل النوم بساعة. الشاشة بتأخر النوم لأن الضوء بيمنع هرمون النوم. ومتخليش النوم معركة: لو خرج من السرير، رجّعه بهدوء من غير كلام كتير، كل مرة بنفس الطريقة. الثبات أهم من أي حيلة.'},
+   {n:4, t:'الشاشات: الاتفاق أهم من المنع', s:'المنع المطلق بيعمل صراع يومي، والفتح المطلق بيعمل طفل مش قادر ينظم نفسه. الحل في النص: اتفاق مكتوب. اكتب مع طفلك: امتى، قد إيه، وفين ممنوع (الأكل والنوم). وحدد النتيجة مقدمًا لو الوقت خلص والجهاز فضل مفتوح. وأهم حاجة: بديل حقيقي — لو شلت الشاشة ومفيش بديل، هيرجع لها. عشرة دقايق لعب معاك أقوى من ساعة فيديو.'},
+   {n:5, t:'كلمة «لأ» من غير معركة', s:'كلمة «لأ» محتاجة تكون قليلة وواضحة وثابتة. قولها مرة واحدة، بهدوء، وبعدها اشرح سبب واحد بجملة. لو الطفل زنّ، متكررش «لأ» خمس مرات — كل تكرار بيعلّمه إن أول أربع مرات مش جد. وقدم اختيارين مقبولين: «مش هتشتري الحلاوة، تحب تاخد عصير ولا فاكهة؟» الاختيار بيقل الصراع وبيعلّم القرار.'},
+   {n:6, t:'المراهق: ٣ جمل تفتح الباب', s:'المراهق مش بيكرهك، هو بيدور على مساحة. جرّب التلات جمل دول: «إيه رأيك؟» في قرار يخصه، و«أنا مش فاهم الحكاية دي، علّمني»، و«أنا موجود لو حبيت تتكلم». واختار الوقت الصح: في العربية، أو وانت بتعمل حاجة — مش عين في عين. والحدود اتفق عليها في وقت هادي، مش وقت الخناق.'},
+   {n:7, t:'الأب: ١٥ دقيقة تساوي ساعات', s:'لو انت أب ومشغول، متحاولش تعوّض بالهدايا. ١٥ دقيقة تركيز كامل — بدون موبايل — كل يوم، في نفس الوقت، والطفل هو اللي يختار اللعبة. ده اللي بيبني الثقة. وكلمة أخيرة: ابنك بيتعلم منك إزاي تعتذر لما تغلط، أكتر مما بيتعلم من أي محاضرة.'},
+   {n:8, t:'لما تغلط: الاعتذار للطفل', s:'الاعتذار للطفل مش بيقلل من مكانتك — ده أقوى درس في المسؤولية. جملة واحدة تكفي: «أنا زعقت امبارح وده مش صح، أنا آسف». من غير «بس انت كمان عملت». الطفل اللي بيشوف أبوه بيعتذر بيتعلم إن الغلط مش عيب، والاعتذار مش ضعف. وده بالظبط اللي عايزينه في مراهقته.'}]},
+ en:{t:'The Ghars podcast', d:'Each episode is one tip in two minutes. The script is under each episode — listen without a screen while driving.',
+  soon:'Audio versions are being recorded — the script is ready under each episode.',
+  play:'Listen (voice reader)', stop:'Stop',
+  eps:[
+   {n:1, t:'The rule that changes a home: praise three times', s:'One rule today: three to one. For every consequence you give, praise three specific behaviours. A child who hears "no" more than "well done" stops listening. Try tomorrow: before "stop doing that", say "thank you for doing this". Praise the behaviour, not "you are great" — "you tidied the toys yourself, that is good organising". At night, count: how many praises, how many corrections? If praise is lower, that is your number for the week.'},
+   {n:2, t:'Anger: what happens in your child\'s brain', s:'During a meltdown the thinking part of a child\'s brain is mostly offline and the emotion part is running. That means a lecture during a meltdown does not arrive. Instead: name the feeling, sit beside them, and talk less. One sentence is enough: "you are upset because the toy broke". Once calm — which can take ten minutes — start the teaching. Teach during anger and you raise the anger instead of lowering it.'},
+   {n:3, t:'Sleep: three things that matter most', s:'If your child will not sleep, start with these three: the same bedtime every day including weekends, a 20-minute wind-down (bath, pyjamas, story), and no screens for an hour before bed, because the light delays the sleep hormone. And do not turn sleep into a battle: if they leave the bed, walk them back calmly with few words, the same way every time. Consistency beats any trick.'},
+   {n:4, t:'Screens: the agreement beats the ban', s:'A total ban creates a daily fight; total freedom creates a child who cannot self-regulate. The middle path is a written agreement: when, how long, and where it is off-limits (meals and sleep), with the consequence agreed in advance. Most important: a real alternative. Take the screen away with nothing to replace it and it comes back. Ten minutes of play with you beats an hour of video.'},
+   {n:5, t:'Saying no without a battle', s:'A "no" should be rare, clear and consistent. Say it once, calmly, then give one sentence of reason. If the child pushes, do not repeat "no" five times — each repeat teaches them the first four are not serious. Offer two acceptable choices: "we are not buying sweets; juice or fruit?" A choice reduces the fight and teaches decisions.'},
+   {n:6, t:'Teens: three lines that open the door', s:'Your teen does not hate you; they are looking for space. Try these three: "what do you think?" about a decision of theirs, "I do not understand this, teach me", and "I am here if you want to talk". Pick the right moment: in the car, or while doing something together, not eye to eye. Agree limits in a calm moment, never mid-argument.'},
+   {n:7, t:'Fathers: fifteen minutes beats hours', s:'If you are a busy father, do not try to compensate with gifts. Fifteen minutes of full attention, no phone, same time daily, with the child choosing the game — that is what builds trust. And one last thing: your son learns more from watching you apologise than from any lecture.'},
+   {n:8, t:'When you are wrong: apologising to your child', s:'Apologising to your child does not lower you — it is the strongest lesson in responsibility. One sentence is enough: "I shouted yesterday and that was wrong, I am sorry", with no "but you also". A child who sees a parent apologise learns that mistakes are not shameful and apology is not weakness — exactly what you want in the teen years.'}]}
+};
+
+
+
+/* ================= تحدي يومي ================= */
+DATA.challenge = {
+ id:'challenge', emoji:'🎯',
+ ar:{t:'تحدي غرس اليومي', d:'مهمة صغيرة كل يوم للطفل + نقاط وستيكرز. علّم على المهمة لما تخلص، والنقاط بتتحفظ على جهازك.',
+  points:'نقطة', done:'المهمة خلصت', reset:'ابدأ من جديد', total:'مجموع نقاطك',
+  stickers:['🌟','🏅','🎖️','🥇','🦁','🚀','🌈','💎','🧠','❤️'],
+  tasks:['قول «صباح الخير» لكل حد في البيت','رتّب سريرك لوحدك','ساعد في تجهيز السفرة','قول ٣ حاجات إنت شاكر لها','العب ٢٠ دقيقة بدون شاشة','اقرأ صفحة من كتاب','اسأل حد في البيت «إزاي يومك؟»','غسل سنانك مرتين النهاردة','نظّم شنطة المدرسة لوحدك','قول «شكرًا» لحد ساعدك','مهمة رياضية: ٢٠ نقلة على رجل واحدة','ساعد أخوك/أختك في حاجة','متكلمش صوت عالي النهاردة','اسمع حد في البيت لحد ما يخلص كلامه','مهمة ذوق: بلّغ سلام لحد من العيلة','رتّب رف اللعب','قول «أنا آسف» لو غلطت','اعمل حاجة حلوة من غير ما حد يطلب','اكل خضار أو فاكهة النهاردة','قفل الشاشة في الوقت المتفق عليه','اكتب أو ارسم حاجة إنت فخور بيها','قول حاجة إنت بتحبها في كل فرد في البيت','ساعد في تنضيف حاجة في البيت','مهمة صبر: استنى دورك من غير ما تزعق','قول «أنا محتاج مساعدة» بدل ما تزعق','علّم حد حاجة إنت بتعرفها','مهمة هدوء: ٥ دقايق من غير صوت','قول «الحمد لله» ٣ مرات','مهمة شجاعة: جرّب حاجة جديدة','يوم كامل من غير خناق مع أخواتك']},
+ en:{t:'The Ghars daily challenge', d:'One small task a day for the child plus points and stickers. Tick the task when done; points are saved on your device.',
+  points:'point', done:'Task done', reset:'Start over', total:'Your total points',
+  stickers:['🌟','🏅','🎖️','🥇','🦁','🚀','🌈','💎','🧠','❤️'],
+  tasks:['Say "good morning" to everyone at home','Make your bed yourself','Help set the table','Say three things you are thankful for','Play for 20 minutes with no screen','Read one page of a book','Ask someone at home "how was your day?"','Brush your teeth twice today','Pack your school bag yourself','Say "thank you" to someone who helped you','Movement task: 20 hops on one leg','Help your brother or sister with something','No shouting today','Let someone finish talking before you speak','Kindness task: pass a greeting to a relative','Tidy the toy shelf','Say "I am sorry" if you make a mistake','Do something nice without being asked','Eat vegetables or fruit today','Turn the screen off at the agreed time','Write or draw something you are proud of','Say something you love about each person at home','Help clean something at home','Patience task: wait your turn without shouting','Say "I need help" instead of shouting','Teach someone something you know','Quiet task: five minutes of no sound','Say "alhamdulillah" three times','Brave task: try something new','A whole day with no fighting with your siblings']}
+};
+
+
+
+/* ================= خطة ٣٠ يوم ================= */
+DATA.plan30 = {
+ id:'plan30', emoji:'📅',
+ ar:{t:"خطة ٣٠ يوم لتعديل سلوك واحد", d:"اختار سلوك واحد بس، وامشي على الخطة ٤ أسابيع. علّم كل يوم خلص، والموقع بيحفظ تقدمك.", pickLbl:"السلوك اللي عايز تغيّره", pickPh:"مثال: الصراخ وقت المذاكرة", print:"🖨️ طباعة الخطة", saved:"التقدم محفوظ على جهازك",
+  weeks:[
+   {t:"الأسبوع ١: راقب من غير ما تعاقب", pts:["اكتب السلوك بدقة: امتى بيحصل؟ قبله إيه؟ بعده إيه؟","سجّل كل يوم مرة أو مرتين في ورقة صغيرة.","متغيّرش حاجة الأسبوع ده — بس راقب.","اختار وقت هادي واتكلم مع الطفل: «عايزين نخلي المذاكرة أسهل».","حدّد مكافأة صغيرة أسبوعية متفق عليها.","شيل عامل واحد مسبب (نوم قليل، جوع، ضوضاء).","راجع الورقة: إيه أكتر وقت بيحصل فيه؟"]},
+   {t:"الأسبوع ٢: قاعدة واحدة + بديل", pts:["اكتب قاعدة واحدة بكلام إيجابي: «المذاكرة بتبدأ بعد المغرب بـ١٠ دقايق راحة».","علّق القاعدة في مكان واضح.","قسّم المهمة لأجزاء صغيرة (١٠ دقايق لكل جزء).","امدح كل جزء خلص فورًا.","طبّق النتيجة المتفق عليها بهدوء، مرة واحدة.","ثبّت الروتين: نفس الوقت كل يوم.","راجع: كام يوم مشي صح من ٧؟"]},
+   {t:"الأسبوع ٣: ثبّت وزوّد المسؤولية", pts:["كمّل نفس القاعدة بدون تغيير.","خلي الطفل يعلّم على الجدول بنفسه.","زوّد مسؤولية صغيرة (يجهّز أدواته لوحده).","امدح الجهد مش النتيجة.","لو حصل تراجع، متغيّرش الخطة — رجّع القاعدة بس.","٥ دقايق كلام يومي عن يومه.","راجع: إيه اللي لسه صعب؟"]},
+   {t:"الأسبوع ٤: التثبيت والاحتفال", pts:["كمّل القاعدة والنتائج زي ما هي.","احتفل بالإنجاز: حاجة بيحبها، مش بالضرورة فلوس.","اتكلم مع الطفل: «إيه اللي ساعدك أكتر؟»","شيل أي حاجة في البيئة بتسهّل السلوك القديم.","اكتب خطة لو رجع تاني (خطة الرجوع).","راجع الشهر كله واكتب ٣ حاجات اتحسنت.","اختار السلوك الجاي — واحد بس."]}
+  ]},
+ en:{t:"A 30-day plan to change one behaviour", d:"Pick one behaviour only and follow the plan for four weeks. Tick each day; your progress is saved.", pickLbl:"The behaviour you want to change", pickPh:"e.g. shouting during homework", print:"🖨️ Print the plan", saved:"Progress is saved on your device",
+  weeks:[
+   {t:"Week 1: observe without punishing", pts:["Write the behaviour precisely: when does it happen? What comes before and after?","Log it once or twice a day on a small sheet.","Change nothing this week — just observe.","In a calm moment say: \"let us make homework easier\".","Agree a small weekly reward together.","Remove one trigger (little sleep, hunger, noise).","Review the log: what time of day is worst?"]},
+   {t:"Week 2: one rule plus one alternative", pts:["Write one rule positively: \"homework starts 10 minutes after Maghrib break\".","Post the rule somewhere visible.","Break the task into small parts (10 minutes each).","Praise each finished part immediately.","Apply the agreed consequence calmly, once.","Hold the routine: same time daily.","Review: how many of seven days went well?"]},
+   {t:"Week 3: hold it and add responsibility", pts:["Keep the same rule unchanged.","Let the child tick the chart themselves.","Add one small responsibility (prepare their own tools).","Praise effort, not results.","If there is a setback, do not change the plan — just restore the rule.","Five minutes of daily talk about their day.","Review: what is still hard?"]},
+   {t:"Week 4: lock it in and celebrate", pts:["Keep the rule and consequences as they are.","Celebrate: something they love, not necessarily money.","Ask the child: \"what helped you most?\"","Remove anything in the environment that makes the old behaviour easy.","Write a comeback plan in case it returns.","Review the month and write three improvements.","Pick the next behaviour — one only."]}
+  ]}
+};

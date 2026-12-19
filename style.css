@@ -703,3 +703,17 @@ html[data-theme="dark"] .brand-sub{color:#d8f5e1}
   .brand-en{font-size:13.5px}
   .brand-sub{font-size:13px;max-width:260px}
 }
+
+/* ===== إضافات: مشاركة، صوت، جداول ===== */
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ath-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.ath-t{font-weight:800;margin-bottom:4px}
+.ath-b{font-size:15px;line-height:1.9;margin-bottom:8px}
+.vac-table{width:100%;border-collapse:collapse;font-size:13px}
+.vac-table th,.vac-table td{border:1px solid var(--line);padding:6px 8px;text-align:start}
+.vac-table tr.past{opacity:.55}
+.vac-table tr.next{font-weight:800}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.day-box{padding:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
+.day-box.on{background:#1fa94b;color:#fff;border-color:#1fa94b}
+.em-card h3{margin-top:0}
