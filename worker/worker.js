@@ -5,6 +5,7 @@
  */
 
 const ALLOWED = [
+  'https://ghars.itqan-ifrs.com',
   'https://elsayed1334.github.io',
   'http://localhost:8765',
   'http://localhost:8000',

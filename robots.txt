@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://elsayed1334.github.io/ghars/sitemap.xml
+Sitemap: https://ghars.itqan-ifrs.com/sitemap.xml
