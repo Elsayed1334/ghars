@@ -1069,6 +1069,103 @@ function viewHabit(){
   try{ saved = JSON.parse(localStorage.getItem('ghars_habit')||'{}'); }catch(e){ saved = {}; }
   st.habitId = saved.id || 'sleep';
   var done = saved.days || [];
+  var startD = saved.start || null;
+  var h = D.habits.filter(function(x){return x.id===st.habitId;})[0] || D.habits[0];
+  function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function dayLabel(i){
+    if(!startD) return num(i+1);
+    var p = startD.split('-');
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]) + i);
+    return num(i+1) + '<br><span style="font-size:9px;opacity:.65">' + num(d.getDate()) + '/' + num(d.getMonth()+1) + '</span>';
+  }
+  function streak(){
+    var n=0; for(var i=0;i<21;i++){ if(done.indexOf(i)>=0) n++; else break; } return n;
+  }
+  var sn = streak();
+  var msg = sn>=21 ? (state.lang==='ar'?'🎉 كملت ٢١ يوم — العادة بقت جزء من يومك.':'🎉 Twenty-one days complete.') :
+            sn>=14 ? (state.lang==='ar'?'🔥 أسبوعين متصلين — فاضل أسبوع واحد.':'🔥 Two weeks straight, one to go.') :
+            sn>=7  ? (state.lang==='ar'?'👏 أسبوع كامل متصل — كمّل.':'👏 A full week in a row.') : '';
+  function grid(){
+    var cells='';
+    for(var i=0;i<21;i++){
+      var on = done.indexOf(i)>=0;
+      cells += '<button class="chip hCell '+(on?'on':'')+'" data-i="'+i+'" style="min-width:44px;height:52px;padding:2px;font-size:12px;line-height:1.15">'+(on?'✓':dayLabel(i))+'</button>';
+    }
+    return '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">'+cells+'</div>';
+  }
+  var body = '<div class="tool-form"><div class="field"><label>'+esc(L().habit_pick)+'</label><select id="hSel">'
+    + D.habits.map(function(x){ return '<option value="'+x.id+'" '+(x.id===st.habitId?'selected':'')+'>'+x.emoji+' '+esc(state.lang==='ar'?x.ar:x.en)+'</option>'; }).join('')
+    + '</select></div></div>'
+    + '<div class="preview"><h3>'+esc(L().habit_progress)+'</h3><div class="big-num" id="hProg">'+num(done.length)+' / '+num(21)+'</div>'
+    + '<div id="hMsg" style="font-weight:700;color:#1f7a3d;min-height:20px;margin:4px 0 8px">'+esc(msg)+'</div>'
+    + grid()+'</div>'
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+    + '<button class="btn ghost" id="hPrint">'+esc(state.lang==='ar'?'🖨️ طباعة المتابعة':'🖨️ Print the tracker')+'</button>'
+    + '<button class="btn ghost" id="hReset">'+esc(L().habit_reset)+'</button></div>';
+  setTimeout(function(){
+    var sel=$('hSel');
+    function save(){ localStorage.setItem('ghars_habit', JSON.stringify({id:st.habitId, days:done, start:startD})); }
+    if(sel) sel.onchange = function(){ done=[]; startD=null; st.habitId=sel.value; save(); render(); };
+    document.querySelectorAll('.hCell').forEach(function(b){
+      b.onclick = function(){
+        var i = Number(b.getAttribute('data-i'));
+        if(!startD) startD = todayISO();
+        var k = done.indexOf(i);
+        if(k>=0) done.splice(k,1); else done.push(i);
+        save(); render();
+      };
+    });
+    var p=$('hPrint'); if(p) p.onclick=function(){ window.print(); };
+    var r=$('hReset');
+    if(r) r.onclick = function(){ done=[]; startD=null; save(); render(); };
+  },0);
+  return '<section class="view">'+head(L().habit_t,'#/tools')+'<p class="muted">'+esc(L().habit_d)+'</p>'+body+'</section>';
+}
+
+function viewWeek(){
+  var W = window.WEEKPLAN; if(!W) return viewHome();
+  var x = state.lang==='ar' ? W.ar : W.en;
+  var key = 'ghars_week';
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ saved={}; }
+  var done = saved.days || [];
+  function body(){
+    return '<div class="preview" style="margin-top:6px"><div class="big-num">'+num(done.length)+' / '+num(7)+'</div>'
+      + x.days.map(function(d,i){
+          var on = done.indexOf(i)>=0;
+          return '<div class="card" style="margin:8px 0;padding:12px 14px;'+(on?'border:2px solid #1f7a3d;':'')+'">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+            + '<b>'+esc(d.d)+' — '+esc(d.theme)+'</b>'
+            + '<button class="chip wCell '+(on?'on':'')+'" data-i="'+i+'" style="min-width:64px;height:40px">'+(on?'✓ '+esc(x.done):esc(x.done))+'</button></div>'
+            + '<p style="margin:8px 0 4px">'+esc(d.task)+'</p>'
+            + '<p class="muted" style="margin:0;font-size:13px">'+esc(d.why)+'</p></div>';
+        }).join('')
+      + '<p class="muted" style="font-size:13px">'+esc(x.tip)+'</p></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+      + '<button class="btn" id="wPrint">'+esc(x.print)+'</button>'
+      + '<button class="btn ghost" id="wReset">'+esc(x.reset)+'</button></div>';
+  }
+  setTimeout(function(){
+    function save(){ localStorage.setItem(key, JSON.stringify({days:done})); }
+    document.querySelectorAll('.wCell').forEach(function(b){
+      b.onclick = function(){
+        var i = Number(b.getAttribute('data-i'));
+        var k = done.indexOf(i);
+        if(k>=0) done.splice(k,1); else done.push(i);
+        save(); render();
+      };
+    });
+    var p=$('wPrint'); if(p) p.onclick = function(){ window.print(); };
+    var r=$('wReset'); if(r) r.onclick = function(){ done=[]; save(); render(); };
+  },0);
+  return '<section class="view">'+head(x.t,'#/tools')+'<p class="muted">'+esc(x.d)+'</p>'+body()+'</section>';
+}
+function viewHabit(){
+  var st = state.tool;
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('ghars_habit')||'{}'); }catch(e){ saved = {}; }
+  st.habitId = saved.id || 'sleep';
+  var done = saved.days || [];
   var h = D.habits.filter(function(x){return x.id===st.habitId;})[0] || D.habits[0];
   function grid(){
     var cells='';
