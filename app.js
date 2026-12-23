@@ -741,6 +741,7 @@ function viewPlan(){
     + '<div class="field"><label>'+esc(L().plan_age)+'</label><input id="pAge" type="number" min="0" max="18" value="'+esc(st.planAge)+'"></div>'
     + '<div class="field"><label>'+esc(L().plan_prob)+'</label><select id="pProb">'+opts+'</select></div>'
     + '<button class="btn sm" id="pBuild">'+esc(L().plan_build)+'</button></div>'
+    + '<div class="card" style="margin:10px 0"><b>'+esc(state.lang==='ar'?'خطة أسبوعية جاهزة':'A ready weekly plan')+'</b><p class="muted" style="margin:6px 0">'+esc(state.lang==='ar'?'سبعة أيام، مهمة واحدة في اليوم، مع طباعة.':'Seven days, one task a day, printable.')+'</p><a class="btn sm" href="#/week">'+esc(state.lang==='ar'?'افتح خطة الأسبوع':'Open the weekly plan')+'</a></div>'
     + '<div id="planOut"></div>';
   setTimeout(function(){
     var age=$('pAge'), prob=$('pProb'), b=$('pBuild');
@@ -1024,6 +1025,44 @@ function viewStories(){
     + '</section>';
 }
 
+function viewWeek(){
+  var W = window.WEEKPLAN; if(!W) return viewHome();
+  var x = state.lang==='ar' ? W.ar : W.en;
+  var key = 'ghars_week';
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ saved={}; }
+  var done = saved.days || [];
+  function body(){
+    return '<div class="preview" style="margin-top:6px"><div class="big-num">'+num(done.length)+' / '+num(7)+'</div>'
+      + x.days.map(function(d,i){
+          var on = done.indexOf(i)>=0;
+          return '<div class="card" style="margin:8px 0;padding:12px 14px;'+(on?'border:2px solid #1f7a3d;':'')+'">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+            + '<b>'+esc(d.d)+' — '+esc(d.theme)+'</b>'
+            + '<button class="chip wCell '+(on?'on':'')+'" data-i="'+i+'" style="min-width:64px;height:40px">'+(on?'✓ '+esc(x.done):esc(x.done))+'</button></div>'
+            + '<p style="margin:8px 0 4px">'+esc(d.task)+'</p>'
+            + '<p class="muted" style="margin:0;font-size:13px">'+esc(d.why)+'</p></div>';
+        }).join('')
+      + '<p class="muted" style="font-size:13px">'+esc(x.tip)+'</p></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+      + '<button class="btn" id="wPrint">'+esc(x.print)+'</button>'
+      + '<button class="btn ghost" id="wReset">'+esc(x.reset)+'</button></div>';
+  }
+  setTimeout(function(){
+    function save(){ localStorage.setItem(key, JSON.stringify({days:done})); }
+    document.querySelectorAll('.wCell').forEach(function(b){
+      b.onclick = function(){
+        var i = Number(b.getAttribute('data-i'));
+        var k = done.indexOf(i);
+        if(k>=0) done.splice(k,1); else done.push(i);
+        save(); render();
+      };
+    });
+    var p=$('wPrint'); if(p) p.onclick = function(){ window.print(); };
+    var r=$('wReset'); if(r) r.onclick = function(){ done=[]; save(); render(); };
+  },0);
+  return '<section class="view">'+head(x.t,'#/tools')+'<p class="muted">'+esc(x.d)+'</p>'+body()+'</section>';
+}
 function viewHabit(){
   var st = state.tool;
   var saved = {};
@@ -1290,6 +1329,7 @@ function render(){
     case 'activity': html = viewActivity(r.id); break;
     case 'stories': html = viewStories(); break;
     case 'habit': html = viewHabit(); break;
+    case 'week': html = viewWeek(); break;
     case 'newborn': html = viewNewborn(); break;
     case 'age-calc': html = viewAgeCalc(); break;
     case 'growth': html = viewGrowth(); break;
