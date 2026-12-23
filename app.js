@@ -33,6 +33,9 @@ var UI = {
     normal:'اللي طبيعي في السن ده', do:'إيه اللي تعمله', play:'أنشطة بسيطة', flags:'علامات تحتاج مختص',
     back:'‹ رجوع', print:'🖨️ طباعة', copy:'نسخ', copied:'تم النسخ',
     ages_intro:'اختار السن عشان تشوف إيه الطبيعي، وإيه اللي تعمله، وعلامات تحتاج مختص.',
+    years_h:'سنة بسنة من ٠ لـ١٨',
+    years_d:'دليل سريع لكل سنة: إيه الطبيعي، وإيه اللعب المناسب، وإيه اللي تعمله، وعلامة تحتاج مختص.',
+    y_expect:'إيه الطبيعي في السن ده', y_play:'اللعب المناسب', y_guide:'إيه اللي تعمله', y_flag:'علامة تحتاج مختص',
     problems_intro:'اكتب كلمة أو اختار قسم. كل مشكلة فيها: ليه بتحصل، خطة ٥–٦ خطوات، جمل تقولها، ومتى تحتاج مختص.',
     tools_intro:'أدوات مجانية تطبعها وتستخدمها في البيت: روتين، جدول نجوم، عقد شاشات، حاسبة نوم، سجل سلوك، وقائمة مختص.',
     articles_intro:'مقالات قصيرة ومركزة على أساسيات التربية اليومية.',
@@ -109,6 +112,9 @@ var UI = {
     normal:'What is normal at this age', do:'What to do', play:'Simple activities', flags:'Signs that need a specialist',
     back:'‹ Back', print:'🖨️ Print', copy:'Copy', copied:'Copied',
     ages_intro:'Pick an age to see what is normal, what to do, and the signs that need a specialist.',
+    years_h:'Year by year, 0 to 18',
+    years_d:'A quick guide for each year: what is normal, what to play, what to do, and the sign that needs a specialist.',
+    y_expect:'What is normal this year', y_play:'Play that fits', y_guide:'What to do', y_flag:'Sign that needs a specialist',
     problems_intro:'Type a word or pick a topic. Each problem gives: why it happens, a 5–6 step plan, what to say, and when to see a specialist.',
     tools_intro:'Free tools to print and use at home: routine, star chart, screen contract, sleep calculator, behaviour log, specialist checklist.',
     articles_intro:'Short, focused articles on everyday parenting.',
@@ -237,8 +243,32 @@ function viewHome(){
 }
 
 function viewAges(){
+  var Y = window.AGEYEARS || [];
+  var chips = Y.map(function(y){
+    var t = state.lang==='ar' ? y.ar.t : y.en.t;
+    return '<a class="chip" href="#/age-year/'+y.n+'" style="min-width:52px;justify-content:center">'+num(y.n)+'</a>';
+  }).join('');
   return '<section class="view">'+'<h1>'+esc(L().nav_ages)+'</h1><p class="muted">'+esc(L().ages_intro)+'</p>'
     + D.ages.map(function(a){ return cardLink('#/age/'+a.id, a.emoji, T(a).title, state.lang==='ar'?a.ageAr:a.ageEn); }).join('')
+    + '<h2 style="margin-top:22px">'+esc(L().years_h)+'</h2><p class="muted">'+esc(L().years_d)+'</p>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px">'+chips+'</div>'
+    + '</section>';
+}
+function viewAgeYear(n){
+  var Y = (window.AGEYEARS||[]).filter(function(y){return String(y.n)===String(n);})[0];
+  if(!Y) return viewAges();
+  var x = state.lang==='ar' ? Y.ar : Y.en;
+  function bl(k){ return (x[k]||[]).map(function(i){return '<li>'+esc(i)+'</li>';}).join(''); }
+  return '<section class="view">'+head(x.t, '#/ages')
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px">'
+    + (Y.n>0?'<a class="chip" href="#/age-year/'+(Y.n-1)+'">← '+num(Y.n-1)+'</a>':'')
+    + (Y.n<18?'<a class="chip" href="#/age-year/'+(Y.n+1)+'">'+num(Y.n+1)+' →</a>':'')
+    + '</div>'
+    + '<h2>'+esc(L().y_expect)+'</h2><ul>'+bl('expect')+'</ul>'
+    + '<h2>'+esc(L().y_play)+'</h2><ul>'+bl('play')+'</ul>'
+    + '<h2>'+esc(L().y_guide)+'</h2><ul>'+bl('guide')+'</ul>'
+    + '<div class="warn"><div class="lbl">'+esc(L().y_flag)+'</div><ul>'+bl('flag')+'</ul></div>'
+    + shareBar(x.t)
     + '</section>';
 }
 
@@ -1242,6 +1272,7 @@ function render(){
     case 'home': html = viewHome(); break;
     case 'ages': html = viewAges(); break;
     case 'age': html = viewAge(r.id); break;
+    case 'age-year': html = viewAgeYear(r.id); break;
     case 'problems': html = viewProblems(); break;
     case 'problem': html = viewProblem(r.id); break;
     case 'tools': html = viewTools(); break;
