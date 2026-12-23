@@ -1072,11 +1072,15 @@ function viewHabit(){
   var startD = saved.start || null;
   var h = D.habits.filter(function(x){return x.id===st.habitId;})[0] || D.habits[0];
   function todayISO(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function dayLabel(i){
     if(!startD) return num(i+1);
     var p = startD.split('-');
     var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]) + i);
-    return num(i+1) + '<br><span style="font-size:9px;opacity:.65">' + num(d.getDate()) + '/' + num(d.getMonth()+1) + '</span>';
+    var mn = (state.lang==='ar' ? MONTHS_AR : MONTHS_EN)[d.getMonth()];
+    /* صيغة بلا لبس: رقم اليوم ثم اسم الشهر — الرقم والشرطة المائلة كانوا بيتقلبوا في العرض RTL */
+    return num(i+1) + '<br><span dir="'+(state.lang==='ar'?'rtl':'ltr')+'" style="font-size:9px;opacity:.7;white-space:nowrap">' + num(d.getDate()) + ' ' + mn + '</span>';
   }
   function streak(){
     var n=0; for(var i=0;i<21;i++){ if(done.indexOf(i)>=0) n++; else break; } return n;
