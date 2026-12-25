@@ -1017,7 +1017,7 @@ function viewActivity(id){
 }
 
 function viewStories(){
-  var url='https://elsayed1334.github.io/mamlakat-alhawadit/';
+  var url='https://hawadit.itqan-ifrs.com/';
   return '<section class="view">'+head(L().stories_t,'#/tools')+'<p class="muted">'+esc(L().stories_d)+'</p>'
     + '<div class="card"><h3>'+esc(L().stories_open)+'</h3><p class="muted small">'+esc(state.lang==='ar'?'مملكة الحواديت — قصص مصورة بالعربي مع قراءة صوتية.':'Mamlakat al-Hawadit — illustrated Arabic stories with voice narration.')+'</p>'
     + '<a class="btn" href="'+url+'" target="_blank" rel="noopener">'+esc(L().stories_open)+' ↗</a></div>'
@@ -1318,7 +1318,7 @@ function viewIslam(){
     + c.byAge.map(function(b){ return '<div class="card"><h3>'+esc(b.a)+'</h3><p style="margin:0">'+esc(b.p)+'</p></div>'; }).join('')
     + '<h2>'+esc(c.adhkarT)+'</h2>'+bullets(c.adhkar)
     + '<div class="card"><h3>'+esc(c.linkT)+'</h3><p class="muted small">'+esc(c.linkD)+'</p>'
-    + '<a class="btn" href="https://elsayed1334.github.io/nour-allah/" target="_blank" rel="noopener">'+esc(c.open)+'</a></div>'
+    + '<a class="btn" href="https://nour.itqan-ifrs.com/" target="_blank" rel="noopener">'+esc(c.open)+'</a></div>'
     + '<div class="note">'+bullets(c.tips)+'</div>';
   return '<section class="view">'+head(c.t,'#/tools')+'<p class="muted">'+esc(c.d)+'</p>'+body+'</section>';
 }
